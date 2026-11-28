@@ -1,5 +1,11 @@
 -- Appended to a scratch copy of the expedition by the live QA runner.
 local productionTick = Weir.OnTick
+local showLine = Weir.ShowHeavyLine
+function Weir:ShowHeavyLine(near, finish)
+    showLine(self, near, finish)
+    self.testShots = (self.testShots or 0) + 1
+    self.testHit = finish
+end
 local function input(name, down, value)
     local id = InputEventNotificationId(name)
     if down then InputEventNotificationBus.Event.OnPressed(id, value or 1)
@@ -25,6 +31,27 @@ function Weir:OnTick(dt)
     local n=self.step or 1
     if self.clock<0.8 or n>18 then return end
     local p=CharacterControllerRequestBus.Event.GetBasePosition(self.body)
+    if not self.lineChecked then
+        if not self.testShots then
+            if aim(self,Vector3(0,.22,-1)) then
+                input("HeavyLine",true)
+                assert(self.testShots==1 and math.abs(self.testHit.z-2.4)<.02, "line must stop at the start deck")
+                InputEventNotificationBus.Event.OnHeld(InputEventNotificationId("HeavyLine"),1)
+                input("HeavyLine",false);input("HeavyLine",true);input("HeavyLine",false)
+                assert(self.testShots==1, "recovery must reject the second press")
+                Debug.Log(string.format("WEIR_LINE_DECK %.3f %.3f %.3f",self.testHit.x,self.testHit.y,self.testHit.z))
+            end
+        elseif self.testShots==1 then
+            if self.lineCooldown==0 and aim(self,Vector3(0,.24,1)) then
+                input("HeavyLine",true);input("HeavyLine",false)
+                local span=(self.testHit-TransformBus.Event.GetWorldTranslation(self.eye)):GetLength()
+                assert(self.testShots==2 and math.abs(span-45)<.02, "unobstructed line must stop at its range")
+                assert(self.stage==1 and self.charge==1, "heavy line changed scanner or relay state")
+                Debug.Log(string.format("WEIR_LINE_SKY %.3f",span))
+            end
+        elseif aim(self,Vector3(0,1,0)) then self.lineChecked=true end
+        return
+    end
     local done=false
     if n==1 then input("Pulse",true);done=self.charge==0 and self.stage==1
     elseif n==2 then done=route(self,p,0,-10) and self.charge==1

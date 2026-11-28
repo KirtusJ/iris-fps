@@ -57,6 +57,9 @@ def main():
     source_reference(input_ref, "input/walk.inputbindings")
     bindings = ElementTree.parse(ROOT / "Input/walk.inputbindings")
     actions = {item.get("value") for item in bindings.findall(".//*[@field='Event Name']")}
+    line = next(group for group in bindings.findall(".//Class[@name='InputEventGroup']")
+                if group.find("Class[@field='Event Name']").get("value") == "HeavyLine")
+    assert line.find(".//Class[@field='Input Name']").get("value") == "mouse_button_left"
     assert {"Forward", "Back", "Left", "Right", "Jump", "Reset", "MouseX", "MouseY"} <= actions
     brake = next(group for group in bindings.findall(".//Class[@name='InputEventGroup']")
                  if group.find("Class[@field='Event Name']").get("value") == "Brake")

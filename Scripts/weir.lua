@@ -4,6 +4,7 @@ local Weir = { Properties = {} }
 local relays = { Vector3(-2.8, -2.4, 4.0), Vector3(2.8, 17, 4.25) }
 local pads = { Vector3(0, -10, 2.4), Vector3(6, -1.2, 0), Vector3(1.3, 10, 2.4) }
 local white, cyan, violet = Color(1, 1, 1, 1), Color(0.3, 0.88, 1, 1), Color(0.8, 0.4, 1, 1)
+local lineRange, lineRecovery = 45, 0.5
 
 function Weir:Notice(text)
     self.notice, self.noticeTime = text, 2.2
@@ -12,6 +13,7 @@ end
 
 function Weir:Restart()
     self.stage, self.charge, self.quiet, self.onPad = 1, 1, false, false
+    self.lineCooldown = 0
     self:Notice("Follow the causeway. Scan both marked relays, then reach the crown.")
 end
 
@@ -19,11 +21,37 @@ function Weir:OnActivate()
     self.eye = TransformBus.Event.GetParentId(self.entityId)
     self.body = TransformBus.Event.GetParentId(self.eye)
     self.pulseListener = { OnPressed = function() self:Pulse() end }
+    self.lineListener = { OnPressed = function() self:FireHeavyLine() end }
     self.resetListener = { OnPressed = function() self:Restart() end }
     self.pulse = InputEventNotificationBus.Connect(self.pulseListener, InputEventNotificationId("Pulse"))
+    self.line = InputEventNotificationBus.Connect(self.lineListener, InputEventNotificationId("HeavyLine"))
     self.reset = InputEventNotificationBus.Connect(self.resetListener, InputEventNotificationId("Reset"))
     self:Restart()
     self.tick = TickBus.Connect(self)
+end
+
+function Weir:FireHeavyLine()
+    if self.lineCooldown > 0 then return end
+    local physics = GetPhysicsSystem()
+    local scene = physics and physics:GetScene(physics:GetSceneHandle(DefaultPhysicsSceneName))
+    if not scene then return end
+    local view = TransformBus.Event.GetWorldTM(self.eye)
+    local eye = view:GetTranslation()
+    local aim = view:GetBasisY():GetNormalized()
+    local ray = RayCastRequest()
+    ray.Start, ray.Direction, ray.Distance = eye, aim, lineRange
+    ray.QueryType = 0 -- AzPhysics::SceneQuery::QueryType::Static
+    local result = scene:QueryScene(ray)
+    local hits = result.HitArray
+    local finish = #hits > 0 and hits[1].Position or eye + aim * lineRange
+    local near = eye + view:GetBasisX():GetNormalized() * 0.18 + Vector3(0,0,-0.16)
+    self.lineCooldown = lineRecovery
+    self:ShowHeavyLine(near, finish)
+end
+
+function Weir:ShowHeavyLine(near, finish)
+    DebugDrawRequestBus.Broadcast.DrawLineLocationToLocation(near, finish, Color(0.34,0.80,1,1), 0.22)
+    DebugDrawRequestBus.Broadcast.DrawSphereAtLocation(finish, 0.09, Color(0.85,0.96,1,1), 0.22)
 end
 
 function Weir:Pulse()
@@ -49,6 +77,7 @@ function Weir:Pulse()
 end
 
 function Weir:OnTick(dt)
+    self.lineCooldown = math.max(0, self.lineCooldown - dt)
     local p = CharacterControllerRequestBus.Event.GetBasePosition(self.body)
     local onPad = false
     for _, pad in ipairs(pads) do
@@ -71,7 +100,7 @@ function Weir:OnTick(dt)
     local hint = self.noticeTime > 0 and self.notice or
         (p.z < 1.5 and "East steps lead back up." or "Blue pads refill. West overlook optional.")
     -- The stock DebugDraw overlay uses a fixed font size and left margin.
-    local lines = {status, ""}
+    local lines = {status, "LMB  HEAVY LINE", ""}
     for word in hint:gmatch("%S+") do
         local line = lines[#lines]
         if #line + #word + 1 > 23 then
@@ -86,6 +115,7 @@ end
 function Weir:OnDeactivate()
     self.tick:Disconnect()
     self.pulse:Disconnect()
+    self.line:Disconnect()
     self.reset:Disconnect()
 end
 return Weir
