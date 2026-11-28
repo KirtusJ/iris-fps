@@ -168,7 +168,8 @@
           "$type": "EditorEntitySortComponent",
           "Id": 4,
           "Child Entity Order": [
-            "Entity_[1004]"
+            "Entity_[1004]",
+            "Entity_[8500]"
           ]
         }
       }
@@ -5175,15 +5176,19 @@
           "Parent Entity": "ContainerEntity",
           "Transform Data": {
             "Translate": [
-              3.32,
+              3.92,
               24.85,
               3.29
             ]
           }
         },
         "Component_[2]": {
-          "$type": "EditorStaticRigidBodyComponent",
-          "Id": 2
+          "$type": "EditorRigidBodyComponent",
+          "Id": 2,
+          "Configuration": {
+            "Kinematic": true,
+            "Gravity Enabled": false
+          }
         },
         "Component_[3]": {
           "$type": "EditorColliderComponent",
@@ -5202,6 +5207,26 @@
           "Child Entity Order": [
             "Entity_[8403]"
           ]
+        },
+        "Component_[5]": {
+          "$type": "ScriptEditorComponent",
+          "Id": 5,
+          "ScriptComponent": {
+            "Script": {
+              "assetId": {
+                "guid": "{00359011-E9C7-5802-8BBE-52F3FEF89109}",
+                "subId": 1
+              },
+              "assetHint": "scripts/crownpatrol.luac"
+            }
+          },
+          "ScriptAsset": {
+            "assetId": {
+              "guid": "{00359011-E9C7-5802-8BBE-52F3FEF89109}",
+              "subId": 1
+            },
+            "assetHint": "scripts/crownpatrol.luac"
+          }
         }
       }
     },
@@ -5270,6 +5295,419 @@
                   }
                 }
               ]
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8500]": {
+      "Id": "Entity_[8500]",
+      "Name": "Iris body",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[1003]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{A1707FAE-2882-5BEC-A224-19E4B2238633}",
+                  "subId": 278692362
+                },
+                "assetHint": "objects/irisbody/torsoblock.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Component_[5]": {
+          "$type": "ScriptEditorComponent",
+          "Id": 5,
+          "ScriptComponent": {
+            "Script": {
+              "assetId": {
+                "guid": "{2866E8BD-1F12-59D9-8047-3104B9E05B65}",
+                "subId": 1
+              },
+              "assetHint": "scripts/irisbody.luac"
+            }
+          },
+          "ScriptAsset": {
+            "assetId": {
+              "guid": "{2866E8BD-1F12-59D9-8047-3104B9E05B65}",
+              "subId": 1
+            },
+            "assetHint": "scripts/irisbody.luac"
+          }
+        },
+        "Component_[10]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 10,
+          "Child Entity Order": [
+            "Entity_[8510]",
+            "Entity_[8520]"
+          ]
+        }
+      }
+    },
+    "Entity_[8510]": {
+      "Id": "Entity_[8510]",
+      "Name": "Left hip",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8500]",
+          "Transform Data": {
+            "Translate": [
+              -0.115,
+              -0.038,
+              0.84
+            ]
+          }
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{2A8F83CF-03F8-5DBA-915E-74B268B198D2}",
+                  "subId": 280513243
+                },
+                "assetHint": "objects/irisbody/thighblock.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Component_[10]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 10,
+          "Child Entity Order": [
+            "Entity_[8511]"
+          ]
+        }
+      }
+    },
+    "Entity_[8511]": {
+      "Id": "Entity_[8511]",
+      "Name": "Left knee",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8510]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.023,
+              -0.38
+            ]
+          }
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{A1CC95D2-C967-58DD-A40C-F1B87880B6E1}",
+                  "subId": 281040787
+                },
+                "assetHint": "objects/irisbody/shinblock.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Component_[10]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 10,
+          "Child Entity Order": [
+            "Entity_[8512]"
+          ]
+        }
+      }
+    },
+    "Entity_[8512]": {
+      "Id": "Entity_[8512]",
+      "Name": "Left boot",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8511]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.004,
+              -0.46
+            ]
+          }
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{BF8AD42D-6C13-59D0-8FF2-010545E60878}",
+                  "subId": 270736511
+                },
+                "assetHint": "objects/irisbody/bootblock.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8520]": {
+      "Id": "Entity_[8520]",
+      "Name": "Right hip",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8500]",
+          "Transform Data": {
+            "Translate": [
+              0.115,
+              -0.038,
+              0.84
+            ]
+          }
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{2A8F83CF-03F8-5DBA-915E-74B268B198D2}",
+                  "subId": 280513243
+                },
+                "assetHint": "objects/irisbody/thighblock.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Component_[10]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 10,
+          "Child Entity Order": [
+            "Entity_[8521]"
+          ]
+        }
+      }
+    },
+    "Entity_[8521]": {
+      "Id": "Entity_[8521]",
+      "Name": "Right knee",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8520]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.023,
+              -0.38
+            ]
+          }
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{A1CC95D2-C967-58DD-A40C-F1B87880B6E1}",
+                  "subId": 281040787
+                },
+                "assetHint": "objects/irisbody/shinblock.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Component_[10]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 10,
+          "Child Entity Order": [
+            "Entity_[8522]"
+          ]
+        }
+      }
+    },
+    "Entity_[8522]": {
+      "Id": "Entity_[8522]",
+      "Name": "Right boot",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8521]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.004,
+              -0.46
+            ]
+          }
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{BF8AD42D-6C13-59D0-8FF2-010545E60878}",
+                  "subId": 270736511
+                },
+                "assetHint": "objects/irisbody/bootblock.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
             }
           }
         }

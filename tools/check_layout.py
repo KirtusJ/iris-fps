@@ -68,7 +68,11 @@ def main():
     for stand_in, platform in (("Overlook placeholder", "West quiet bay"), ("Crown placeholder", "Terminal dais")):
         body, mesh = expedition[stand_in], expedition[stand_in + " mesh"]
         shape = one(body, "EditorColliderComponent")["ShapeConfiguration"]["Capsule"]
-        assert one(body, "EditorStaticRigidBodyComponent")
+        if stand_in == "Crown placeholder":
+            assert one(body, "EditorRigidBodyComponent")["Configuration"]["Kinematic"]
+            source_reference(one(body, "ScriptEditorComponent")["ScriptAsset"], "scripts/crownpatrol.lua", 1)
+        else:
+            assert one(body, "EditorStaticRigidBodyComponent")
         assert parent(mesh) == body["Id"] and position(mesh) == [0, 0, -shape["Height"] / 2]
         deck = expedition[platform]
         size = one(deck, "EditorColliderComponent")["ShapeConfiguration"]["Box"]["Configuration"]
@@ -85,6 +89,16 @@ def main():
             material = slot["Value"]["MaterialAsset"]
             source_reference(material, material["assetHint"].replace(".azmaterial", ".material"))
     mount = expedition["Expedition instruments"]
+    rig = expedition["Iris body"]
+    assert parent(rig) == expedition["Player"]["Id"]
+    source_reference(one(rig, "ScriptEditorComponent")["ScriptAsset"], "scripts/irisbody.lua", 1)
+    for side in ("Left", "Right"):
+        joint = rig
+        for part in ("hip", "knee", "boot"):
+            child = expedition[f"{side} {part}"]
+            assert parent(child) == joint["Id"] and not any("Collider" in c["$type"] for c in components(child))
+            assert one(child, "EditorMeshComponent")
+            joint = child
     assert parent(mount) == expedition["Eye"]["Id"]
     for part in ("Heavy line breech", "Heavy line inner runner", "Heavy line outer runner", "Armored forearm"):
         entity = expedition[part]
@@ -151,6 +165,9 @@ def main():
                     "autoexec.cfg", "game.cfg",
                     "passes/lowendrenderpipeline.azasset"]
         products.extend(["levels/weir/weir.spawnable", "scripts/weir.luac"])
+        products.extend(["scripts/irisbody.luac", "scripts/crownpatrol.luac"])
+        products.extend(f"objects/irisbody/{part}.gltf.azmodel"
+                        for part in ("torsoblock", "thighblock", "shinblock", "bootblock"))
         products.extend(["objects/courtpeer.gltf.azmodel", "objects/courtpeer_lod0.gltf.azlod",
                          "objects/courtpeer_lod1.gltf.azlod"])
         products.extend(f"materials/{p.stem}.azmaterial" for p in (ROOT / "Materials").glob("*.material"))

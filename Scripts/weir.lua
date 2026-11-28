@@ -43,10 +43,17 @@ function Weir:FireHeavyLine()
     local aim = view:GetBasisY():GetNormalized()
     local ray = RayCastRequest()
     ray.Start, ray.Direction, ray.Distance = eye, aim, lineRange
-    ray.QueryType = 0 -- AzPhysics::SceneQuery::QueryType::Static
+    -- Include the kinematic patrol. The eye begins inside Iris's own capsule.
+    ray.ReportMultipleHits = true
     local result = scene:QueryScene(ray)
     local hits = result.HitArray
-    local finish = #hits > 0 and hits[1].Position or eye + aim * lineRange
+    local nearest, finish = lineRange, eye + aim * lineRange
+    for i = 1, #hits do
+        local hit = hits[i]
+        if hit.EntityId ~= self.body and hit.Distance < nearest then
+            nearest, finish = hit.Distance, hit.Position
+        end
+    end
     -- The two visible guides end at this camera-local point in the Weir prefab.
     local model = TransformBus.Event.GetWorldTM(self.entityId)
     local near = model:GetTranslation() + model:GetBasisX()*0.220 + model:GetBasisY()*0.917 - model:GetBasisZ()*0.125
