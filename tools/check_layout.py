@@ -4,7 +4,9 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import struct
 import uuid
+import zlib
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +30,21 @@ def source_reference(reference, source, sub_id=0):
     assert uuid.UUID(reference["assetId"]["guid"]) == uuid.UUID(bytes=digest, version=5)
     assert reference["assetId"].get("subId", 0) == sub_id
     assert (ROOT / (source[0].upper() + source[1:])).is_file(), source
+
+
+def check_cooked_placeholder(path):
+    # O3DE's binary ObjectStream stores the model AABB as two named Vector3s.
+    # Check the engine-space product: the source glTF itself is Y-up.
+    model = path.read_bytes()
+    vector3 = uuid.UUID("8379eb7d-01fa-4538-b64b-a6543b4be73d").bytes
+    bounds = []
+    for name in (b"min", b"max"):
+        field = struct.pack(">I", zlib.crc32(name)) + vector3 + bytes([12])
+        assert model.count(field) == 1, f"Expected one {name!r} Vector3 in {path}"
+        bounds.append(struct.unpack_from(">fff", model, model.index(field) + len(field)))
+    (xmin, ymin, zmin), (xmax, ymax, zmax) = bounds
+    assert 0 <= zmin < 0.06 and 1.70 < zmax <= 1.78, f"Expected upright foot-origin mesh: {bounds}"
+    assert all(-0.32 <= lo < 0 < hi <= 0.32 for lo, hi in ((xmin, xmax), (ymin, ymax)))
 
 
 def main():
@@ -153,6 +170,7 @@ def main():
         assert any((ROOT / "Cache" / name).is_file() and name.startswith(args.cache + "/") for name, in matches), matches
         for product in products:
             assert (cache / product).stat().st_size > 0, product
+        check_cooked_placeholder(cache / "objects/courtpeer.gltf.azmodel")
     print(f"{path.stem}: {len(boxes)} matching meshes and colliders; checked controls, assets and routes")
 
 
