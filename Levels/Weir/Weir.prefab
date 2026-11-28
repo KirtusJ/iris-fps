@@ -233,7 +233,15 @@
           "Child Entity Order": [
             "Entity_[8001]",
             "Entity_[8002]",
-            "Entity_[8003]"
+            "Entity_[8003]",
+            "Entity_[8076]",
+            "Entity_[8077]",
+            "Entity_[8078]",
+            "Entity_[8079]",
+            "Entity_[8080]",
+            "Entity_[8081]",
+            "Entity_[8082]",
+            "Entity_[8083]"
           ]
         }
       }
@@ -286,9 +294,9 @@
           "Parent Entity": "Entity_[1004]",
           "Transform Data": {
             "Translate": [
-              0.19,
-              0.42,
-              -0.135
+              0.122,
+              0.34,
+              -0.146
             ]
           }
         },
@@ -296,9 +304,9 @@
           "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
           "Id": 2,
           "NonUniformScale": [
-            0.085,
-            0.22,
-            0.075
+            0.016,
+            0.1,
+            0.047
           ]
         },
         "Component_[3]": {
@@ -346,9 +354,9 @@
           "Parent Entity": "Entity_[1004]",
           "Transform Data": {
             "Translate": [
-              0.19,
-              0.57,
-              -0.118
+              0.119,
+              0.355,
+              -0.116
             ]
           }
         },
@@ -356,9 +364,9 @@
           "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
           "Id": 2,
           "NonUniformScale": [
-            0.045,
-            0.12,
-            0.038
+            0.014,
+            0.063,
+            0.012
           ]
         },
         "Component_[3]": {
@@ -4096,6 +4104,486 @@
                       "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
                     },
                     "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8076]": {
+      "Id": "Entity_[8076]",
+      "Name": "Heavy line breech",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[1004]",
+          "Transform Data": {
+            "Translate": [
+              0.197,
+              0.335,
+              -0.154
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.139,
+            0.27,
+            0.101
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8077]": {
+      "Id": "Entity_[8077]",
+      "Name": "Heavy line upper casing",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[1004]",
+          "Transform Data": {
+            "Translate": [
+              0.197,
+              0.381,
+              -0.099
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.123,
+            0.19,
+            0.022
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                    },
+                    "assetHint": "materials/blue.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8078]": {
+      "Id": "Entity_[8078]",
+      "Name": "Heavy line rear band",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[1004]",
+          "Transform Data": {
+            "Translate": [
+              0.197,
+              0.29,
+              -0.095
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.14,
+            0.031,
+            0.037
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8079]": {
+      "Id": "Entity_[8079]",
+      "Name": "Heavy line inner runner",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[1004]",
+          "Transform Data": {
+            "Translate": [
+              0.15,
+              0.565,
+              -0.122
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.028,
+            0.34,
+            0.049
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8080]": {
+      "Id": "Entity_[8080]",
+      "Name": "Heavy line outer runner",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[1004]",
+          "Transform Data": {
+            "Translate": [
+              0.244,
+              0.565,
+              -0.122
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.028,
+            0.34,
+            0.049
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8081]": {
+      "Id": "Entity_[8081]",
+      "Name": "Heavy line inner guide",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[1004]",
+          "Transform Data": {
+            "Translate": [
+              0.15,
+              0.578,
+              -0.094
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.019,
+            0.31,
+            0.009
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8082]": {
+      "Id": "Entity_[8082]",
+      "Name": "Heavy line outer guide",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[1004]",
+          "Transform Data": {
+            "Translate": [
+              0.244,
+              0.578,
+              -0.094
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.019,
+            0.31,
+            0.009
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                    },
+                    "assetHint": "materials/blue.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8083]": {
+      "Id": "Entity_[8083]",
+      "Name": "Heavy line heel",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[1004]",
+          "Transform Data": {
+            "Translate": [
+              0.212,
+              0.21,
+              -0.202
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.104,
+            0.15,
+            0.084
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                    },
+                    "assetHint": "materials/blue.azmaterial"
                   }
                 }
               }

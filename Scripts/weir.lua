@@ -44,7 +44,8 @@ function Weir:FireHeavyLine()
     local result = scene:QueryScene(ray)
     local hits = result.HitArray
     local finish = #hits > 0 and hits[1].Position or eye + aim * lineRange
-    local near = eye + view:GetBasisX():GetNormalized() * 0.18 + Vector3(0,0,-0.16)
+    -- The two visible guides end at this camera-local point in the Weir prefab.
+    local near = eye + view:GetBasisX() * 0.197 + aim * 0.736 - view:GetBasisZ() * 0.119
     self.lineCooldown = lineRecovery
     self:ShowHeavyLine(near, finish)
 end

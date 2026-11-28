@@ -47,6 +47,12 @@ def main():
     assert len(names) == len(tree)
     parent = lambda e: one(e, " TransformComponent")["Parent Entity"]
     position = lambda e: one(e, " TransformComponent")["Transform Data"]["Translate"]
+    expedition = {e["Name"]: e for e in district["Entities"].values()}
+    for part in ("Heavy line breech", "Heavy line inner runner", "Heavy line outer runner"):
+        entity = expedition[part]
+        assert parent(entity) == expedition["Eye"]["Id"]
+        assert one(entity, "EditorMeshComponent")
+        assert not any("Collider" in c["$type"] for c in components(entity))
     for key, entry in tree.items():
         assert key == entry["Id"]
         assert parent(entry) in tree or parent(entry) == prefab["ContainerEntity"]["Id"]

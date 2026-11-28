@@ -2,7 +2,7 @@
 
 **Weir** is a short first-person expedition in O3DE 26.10. Start on the southern terrace with a charged placeholder scanner. Face the marked relay and press **E** within nine metres. Each pulse spends one charge. Blue floor pads refill it, including after a miss. Activate both relays and walk through the northern crown to finish.
 
-Left-click fires a placeholder railgun from the current aim. The pale-blue line ends at the nearest static surface or at 45 metres in clear space. Each press fires once, with half a second of recovery. E operates the relay scanner independently.
+The placeholder railgun sits low on the right of the first-person view. Left-click sends a pale-blue line from between its twin guides toward the point under your aim. The line ends at the nearest static surface or at 45 metres in clear space. Each press fires once, with half a second of recovery. E operates the relay scanner independently.
 
 The upper walk crosses a gap. A fall leads to a lower channel with a recharge pad and striped recovery stairs. The west overlook is an optional quiet detour. There is no time limit. **R** restarts the expedition. The scanner and stationary relay proxies are provisional.
 
