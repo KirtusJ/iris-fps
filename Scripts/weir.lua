@@ -2,6 +2,7 @@ local Weir = { Properties = {} }
 
 -- Scanner targets are deliberately short-range. Both are on exposed posts.
 local relays = { Vector3(-2.8, -2.4, 4.0), Vector3(2.8, 17, 4.25) }
+local objectives = { "SOUTH RELAY / ONE BAND", "NORTH RELAY / TWO BANDS", "REACH THE CROWN", "WEIR OPEN   R RESTART" }
 local pads = { Vector3(0, -10, 2.4), Vector3(6, -1.2, 0), Vector3(1.3, 10, 2.4) }
 local white, cyan, violet = Color(1, 1, 1, 1), Color(0.3, 0.88, 1, 1), Color(0.8, 0.4, 1, 1)
 local lineRange, lineRecovery = 45, 0.5
@@ -19,6 +20,7 @@ end
 
 function Weir:OnActivate()
     self.grip = require("Scripts.railpose").new()
+    self.restPosition = TransformBus.Event.GetLocalTranslation(self.entityId)
     self.eye = TransformBus.Event.GetParentId(self.entityId)
     self.body = TransformBus.Event.GetParentId(self.eye)
     self.pulseListener = { OnPressed = function() self:Pulse() end }
@@ -84,7 +86,7 @@ function Weir:OnTick(dt)
     self.lineCooldown = math.max(0, self.lineCooldown - dt)
     local p = CharacterControllerRequestBus.Event.GetBasePosition(self.body)
     local grounded = CharacterGameplayRequestBus.Event.IsOnGround(self.body)
-    TransformBus.Event.SetLocalTranslation(self.entityId, self.grip:Step(p, grounded, dt))
+    TransformBus.Event.SetLocalTranslation(self.entityId, self.restPosition + self.grip:Step(p, grounded, dt))
     local onPad = false
     for _, pad in ipairs(pads) do
         if math.abs(p.x-pad.x) <= 0.95 and math.abs(p.y-pad.y) <= 0.95 and math.abs(p.z-pad.z) <= 0.45 then onPad = true end
@@ -99,14 +101,12 @@ function Weir:OnTick(dt)
         self:Notice("Expedition complete. The weir is open.")
     end
     self.noticeTime = math.max(0, self.noticeTime - dt)
-    local target = relays[self.stage]
-    if target then DebugDrawRequestBus.Broadcast.DrawTextAtLocation(target + Vector3(0,0,0.7), "RELAY " .. self.stage, violet, 0) end
-    local objective = self.stage <= 2 and ("RELAY " .. self.stage .. "/2") or "CROWN"
-    local status = self.stage == 4 and "WEIR OPEN   R RESTART" or (objective .. "  E PULSE  " .. self.charge .. "/1")
+    local awake = math.min(self.stage - 1, #relays)
     local hint = self.noticeTime > 0 and self.notice or
         (p.z < 1.5 and "East steps lead back up." or "Blue pads refill. West overlook optional.")
     -- The stock DebugDraw overlay uses a fixed font size and left margin.
-    local lines = {status, "LMB  HEAVY LINE", ""}
+    local lines = { "RELAYS AWAKE  " .. awake .. "/" .. #relays, objectives[self.stage],
+                    "E PULSE  " .. self.charge .. "/1", "LMB  HEAVY LINE", "" }
     for word in hint:gmatch("%S+") do
         local line = lines[#lines]
         if #line + #word + 1 > 23 then
