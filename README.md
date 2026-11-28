@@ -1,6 +1,10 @@
 # Iris
 
-**Spillway** is the playable O3DE 26.10 grey room for Iris. Start on the high deck. Jump the two-metre break onto the receiving ledge and follow it to the pale threshold. A missed jump drops into the channel. Stairs on the east side lead back to the landing.
+**Weir** is a short first-person expedition in O3DE 26.10. Start on the southern terrace with a charged placeholder scanner. Face the marked relay and press **E** within nine metres. Each pulse spends one charge. Blue floor pads refill it, including after a miss. Activate both relays and walk through the northern crown to finish.
+
+The upper walk crosses a gap. A fall leads to a lower channel with a recharge pad and striped recovery stairs. The west overlook is an optional quiet detour. There is no time limit. **R** restarts the expedition. The scanner and stationary relay proxies are provisional.
+
+**Spillway** remains available as the original movement test. Enter `LoadLevel spillway` in the game console to visit it, or `LoadLevel weir` to return.
 
 ## Controls
 

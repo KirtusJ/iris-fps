@@ -1,0 +1,4108 @@
+{
+  "ContainerEntity": {
+    "Id": "ContainerEntity",
+    "Name": "Weir",
+    "Components": {
+      "Component_[1]": {
+        "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+        "Id": 1,
+        "Parent Entity": ""
+      },
+      "Component_[2]": {
+        "$type": "EditorPrefabComponent",
+        "Id": 2
+      },
+      "Component_[3]": {
+        "$type": "EditorEntitySortComponent",
+        "Id": 3,
+        "Child Entity Order": [
+          "Entity_[1001]",
+          "Entity_[1002]",
+          "Entity_[1003]",
+          "Entity_[8004]",
+          "Entity_[8006]",
+          "Entity_[8008]",
+          "Entity_[8010]",
+          "Entity_[8012]",
+          "Entity_[8014]",
+          "Entity_[8016]",
+          "Entity_[8018]",
+          "Entity_[8020]",
+          "Entity_[8022]",
+          "Entity_[8024]",
+          "Entity_[8026]",
+          "Entity_[8028]",
+          "Entity_[8030]",
+          "Entity_[8032]",
+          "Entity_[8034]",
+          "Entity_[8036]",
+          "Entity_[8038]",
+          "Entity_[8040]",
+          "Entity_[8042]",
+          "Entity_[8044]",
+          "Entity_[8046]",
+          "Entity_[8048]",
+          "Entity_[8050]",
+          "Entity_[8052]",
+          "Entity_[8054]",
+          "Entity_[8056]",
+          "Entity_[8058]",
+          "Entity_[8060]",
+          "Entity_[8062]",
+          "Entity_[8064]",
+          "Entity_[8066]",
+          "Entity_[8068]",
+          "Entity_[8070]",
+          "Entity_[8072]",
+          "Entity_[8074]"
+        ]
+      }
+    }
+  },
+  "Entities": {
+    "Entity_[1001]": {
+      "Id": "Entity_[1001]",
+      "Name": "Workshop daylight",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Rotate": [
+              -52,
+              0,
+              -32
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "AZ::Render::EditorDirectionalLightComponent",
+          "Id": 2,
+          "Controller": {
+            "Configuration": {
+              "Intensity": 3.0,
+              "ShadowEnabled": true
+            }
+          }
+        }
+      }
+    },
+    "Entity_[1002]": {
+      "Id": "Entity_[1002]",
+      "Name": "Ambient fill",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {}
+        },
+        "Component_[2]": {
+          "$type": "AZ::Render::EditorImageBasedLightComponent",
+          "Id": 2,
+          "Controller": {
+            "Configuration": {
+              "diffuseImageAsset": {
+                "assetId": {
+                  "guid": "{3FD09945-D0F2-55C8-B9AF-B2FD421FE3BE}",
+                  "subId": 3000
+                },
+                "assetHint": "lightingpresets/highcontrast/goegap_4k_iblglobalcm_ibldiffuse.exr.streamingimage"
+              },
+              "specularImageAsset": {
+                "assetId": {
+                  "guid": "{3FD09945-D0F2-55C8-B9AF-B2FD421FE3BE}",
+                  "subId": 2000
+                },
+                "assetHint": "lightingpresets/highcontrast/goegap_4k_iblglobalcm_iblspecular.exr.streamingimage"
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[1003]": {
+      "Id": "Entity_[1003]",
+      "Name": "Player",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              0,
+              -12,
+              2.45
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{F361E19D-34C7-4E70-BF1B-909F48305702} EditorCharacterControllerComponent",
+          "Id": 2,
+          "Configuration": {
+            "StepHeight": 0.31
+          },
+          "ShapeConfig": {
+            "ShapeType": 2,
+            "Capsule": {
+              "Height": 1.78,
+              "Radius": 0.32
+            }
+          }
+        },
+        "Component_[3]": {
+          "$type": "{3BA7C3CB-C471-4230-8EC9-9EC4C529436F} EditorCharacterGameplayComponent",
+          "Id": 3,
+          "GameplayConfig": {
+            "GravityMultiplier": 0.0
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[1004]"
+          ]
+        }
+      }
+    },
+    "Entity_[1004]": {
+      "Id": "Entity_[1004]",
+      "Name": "Eye",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[1003]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              1.62
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{CA11DA46-29FF-4083-B5F6-E02C3A8C3A3D} EditorCameraComponent",
+          "Id": 2,
+          "Controller": {
+            "Configuration": {
+              "Field of View": 74.0,
+              "MakeActiveViewOnActivation": true
+            }
+          }
+        },
+        "Component_[3]": {
+          "$type": "ScriptEditorComponent",
+          "Id": 3,
+          "ScriptComponent": {
+            "Script": {
+              "assetId": {
+                "guid": "{A763C378-19E2-50AD-9FAB-6285B72F4878}",
+                "subId": 1
+              },
+              "assetHint": "scripts/walk.luac"
+            }
+          },
+          "ScriptAsset": {
+            "assetId": {
+              "guid": "{A763C378-19E2-50AD-9FAB-6285B72F4878}",
+              "subId": 1
+            },
+            "assetHint": "scripts/walk.luac"
+          }
+        },
+        "Component_[4]": {
+          "$type": "GenericComponentWrapper",
+          "Id": 4,
+          "m_template": {
+            "$type": "InputConfigurationComponent",
+            "Input Event Bindings": {
+              "assetId": {
+                "guid": "{51C2207B-5558-5F73-99F7-A04CFF2751AE}"
+              },
+              "assetHint": "input/walk.inputbindings"
+            }
+          }
+        },
+        "Component_[5]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 5,
+          "Child Entity Order": [
+            "Entity_[8001]",
+            "Entity_[8002]",
+            "Entity_[8003]"
+          ]
+        }
+      }
+    },
+    "Entity_[8001]": {
+      "Id": "Entity_[8001]",
+      "Name": "Expedition instruments",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[1004]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "ScriptEditorComponent",
+          "Id": 2,
+          "ScriptComponent": {
+            "Script": {
+              "assetId": {
+                "guid": "{DA9F9A3D-2E39-51B7-9989-42CD7750F0A2}",
+                "subId": 1
+              },
+              "assetHint": "scripts/weir.luac"
+            }
+          },
+          "ScriptAsset": {
+            "assetId": {
+              "guid": "{DA9F9A3D-2E39-51B7-9989-42CD7750F0A2}",
+              "subId": 1
+            },
+            "assetHint": "scripts/weir.luac"
+          }
+        }
+      }
+    },
+    "Entity_[8002]": {
+      "Id": "Entity_[8002]",
+      "Name": "Scanner grip",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[1004]",
+          "Transform Data": {
+            "Translate": [
+              0.19,
+              0.42,
+              -0.135
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.085,
+            0.22,
+            0.075
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8003]": {
+      "Id": "Entity_[8003]",
+      "Name": "Scanner sight",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[1004]",
+          "Transform Data": {
+            "Translate": [
+              0.19,
+              0.57,
+              -0.118
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.045,
+            0.12,
+            0.038
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{FC1C46FA-EC65-5587-B20F-173C2C414AFB}"
+                    },
+                    "assetHint": "materials/violet.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8004]": {
+      "Id": "Entity_[8004]",
+      "Name": "Channel bed",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              0,
+              6,
+              -0.325
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                20,
+                40,
+                0.65
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8005]"
+          ]
+        }
+      }
+    },
+    "Entity_[8005]": {
+      "Id": "Entity_[8005]",
+      "Name": "Channel bed mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8004]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            20,
+            40,
+            0.65
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{F224058C-0556-5AD2-B450-A8C9A7276F49}"
+                    },
+                    "assetHint": "materials/concrete.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8006]": {
+      "Id": "Entity_[8006]",
+      "Name": "Launch terrace",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              0,
+              -9.0,
+              1.2
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                18,
+                10,
+                2.4
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8007]"
+          ]
+        }
+      }
+    },
+    "Entity_[8007]": {
+      "Id": "Entity_[8007]",
+      "Name": "Launch terrace mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8006]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            18,
+            10,
+            2.4
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8008]": {
+      "Id": "Entity_[8008]",
+      "Name": "Receiving walk",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              0,
+              3.5,
+              1.2
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                4,
+                11,
+                2.4
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8009]"
+          ]
+        }
+      }
+    },
+    "Entity_[8009]": {
+      "Id": "Entity_[8009]",
+      "Name": "Receiving walk mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8008]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            4,
+            11,
+            2.4
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8010]": {
+      "Id": "Entity_[8010]",
+      "Name": "Return landing",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              3,
+              9,
+              1.2
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                8,
+                3,
+                2.4
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8011]"
+          ]
+        }
+      }
+    },
+    "Entity_[8011]": {
+      "Id": "Entity_[8011]",
+      "Name": "Return landing mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8010]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            8,
+            3,
+            2.4
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8012]": {
+      "Id": "Entity_[8012]",
+      "Name": "North causeway",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              0,
+              16,
+              1.2
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                4,
+                14,
+                2.4
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8013]"
+          ]
+        }
+      }
+    },
+    "Entity_[8013]": {
+      "Id": "Entity_[8013]",
+      "Name": "North causeway mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8012]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            4,
+            14,
+            2.4
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8014]": {
+      "Id": "Entity_[8014]",
+      "Name": "Terminal dais",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              0,
+              23.5,
+              1.2
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                9,
+                4,
+                2.4
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8015]"
+          ]
+        }
+      }
+    },
+    "Entity_[8015]": {
+      "Id": "Entity_[8015]",
+      "Name": "Terminal dais mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8014]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            9,
+            4,
+            2.4
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8016]": {
+      "Id": "Entity_[8016]",
+      "Name": "West quiet bay",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              -5,
+              13,
+              1.2
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                6,
+                6,
+                2.4
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8017]"
+          ]
+        }
+      }
+    },
+    "Entity_[8017]": {
+      "Id": "Entity_[8017]",
+      "Name": "West quiet bay mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8016]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            6,
+            6,
+            2.4
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                    },
+                    "assetHint": "materials/blue.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8018]": {
+      "Id": "Entity_[8018]",
+      "Name": "West connecting step",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              -2.6,
+              13,
+              1.2
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                2,
+                2,
+                2.4
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8019]"
+          ]
+        }
+      }
+    },
+    "Entity_[8019]": {
+      "Id": "Entity_[8019]",
+      "Name": "West connecting step mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8018]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            2,
+            2,
+            2.4
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8020]": {
+      "Id": "Entity_[8020]",
+      "Name": "North sill",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              0,
+              26,
+              2.5
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                20,
+                0.5,
+                5
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8021]"
+          ]
+        }
+      }
+    },
+    "Entity_[8021]": {
+      "Id": "Entity_[8021]",
+      "Name": "North sill mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8020]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            20,
+            0.5,
+            5
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8022]": {
+      "Id": "Entity_[8022]",
+      "Name": "South sill",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              0,
+              -14.3,
+              2.0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                20,
+                0.5,
+                4
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8023]"
+          ]
+        }
+      }
+    },
+    "Entity_[8023]": {
+      "Id": "Entity_[8023]",
+      "Name": "South sill mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8022]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            20,
+            0.5,
+            4
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8024]": {
+      "Id": "Entity_[8024]",
+      "Name": "Boundary -10",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              -10,
+              6,
+              2.0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.4,
+                40,
+                4
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8025]"
+          ]
+        }
+      }
+    },
+    "Entity_[8025]": {
+      "Id": "Entity_[8025]",
+      "Name": "Boundary -10 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8024]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.4,
+            40,
+            4
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8026]": {
+      "Id": "Entity_[8026]",
+      "Name": "Boundary 10",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              10,
+              6,
+              2.0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.4,
+                40,
+                4
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8027]"
+          ]
+        }
+      }
+    },
+    "Entity_[8027]": {
+      "Id": "Entity_[8027]",
+      "Name": "Boundary 10 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8026]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.4,
+            40,
+            4
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8028]": {
+      "Id": "Entity_[8028]",
+      "Name": "Recovery step 1",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              6,
+              0.45,
+              0.12
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                2.4,
+                0.75,
+                0.24
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8029]"
+          ]
+        }
+      }
+    },
+    "Entity_[8029]": {
+      "Id": "Entity_[8029]",
+      "Name": "Recovery step 1 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8028]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            2.4,
+            0.75,
+            0.24
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                    },
+                    "assetHint": "materials/blue.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8030]": {
+      "Id": "Entity_[8030]",
+      "Name": "Recovery step 2",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              6,
+              1.2,
+              0.24
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                2.4,
+                0.75,
+                0.48
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8031]"
+          ]
+        }
+      }
+    },
+    "Entity_[8031]": {
+      "Id": "Entity_[8031]",
+      "Name": "Recovery step 2 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8030]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            2.4,
+            0.75,
+            0.48
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8032]": {
+      "Id": "Entity_[8032]",
+      "Name": "Recovery step 3",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              6,
+              1.95,
+              0.36
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                2.4,
+                0.75,
+                0.72
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8033]"
+          ]
+        }
+      }
+    },
+    "Entity_[8033]": {
+      "Id": "Entity_[8033]",
+      "Name": "Recovery step 3 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8032]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            2.4,
+            0.75,
+            0.72
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                    },
+                    "assetHint": "materials/blue.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8034]": {
+      "Id": "Entity_[8034]",
+      "Name": "Recovery step 4",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              6,
+              2.7,
+              0.48
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                2.4,
+                0.75,
+                0.96
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8035]"
+          ]
+        }
+      }
+    },
+    "Entity_[8035]": {
+      "Id": "Entity_[8035]",
+      "Name": "Recovery step 4 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8034]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            2.4,
+            0.75,
+            0.96
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8036]": {
+      "Id": "Entity_[8036]",
+      "Name": "Recovery step 5",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              6,
+              3.45,
+              0.6
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                2.4,
+                0.75,
+                1.2
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8037]"
+          ]
+        }
+      }
+    },
+    "Entity_[8037]": {
+      "Id": "Entity_[8037]",
+      "Name": "Recovery step 5 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8036]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            2.4,
+            0.75,
+            1.2
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                    },
+                    "assetHint": "materials/blue.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8038]": {
+      "Id": "Entity_[8038]",
+      "Name": "Recovery step 6",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              6,
+              4.2,
+              0.72
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                2.4,
+                0.75,
+                1.44
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8039]"
+          ]
+        }
+      }
+    },
+    "Entity_[8039]": {
+      "Id": "Entity_[8039]",
+      "Name": "Recovery step 6 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8038]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            2.4,
+            0.75,
+            1.44
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8040]": {
+      "Id": "Entity_[8040]",
+      "Name": "Recovery step 7",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              6,
+              4.95,
+              0.84
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                2.4,
+                0.75,
+                1.68
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8041]"
+          ]
+        }
+      }
+    },
+    "Entity_[8041]": {
+      "Id": "Entity_[8041]",
+      "Name": "Recovery step 7 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8040]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            2.4,
+            0.75,
+            1.68
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                    },
+                    "assetHint": "materials/blue.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8042]": {
+      "Id": "Entity_[8042]",
+      "Name": "Recovery step 8",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              6,
+              5.7,
+              0.96
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                2.4,
+                0.75,
+                1.92
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8043]"
+          ]
+        }
+      }
+    },
+    "Entity_[8043]": {
+      "Id": "Entity_[8043]",
+      "Name": "Recovery step 8 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8042]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            2.4,
+            0.75,
+            1.92
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8044]": {
+      "Id": "Entity_[8044]",
+      "Name": "Recovery step 9",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              6,
+              6.45,
+              1.08
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                2.4,
+                0.75,
+                2.16
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8045]"
+          ]
+        }
+      }
+    },
+    "Entity_[8045]": {
+      "Id": "Entity_[8045]",
+      "Name": "Recovery step 9 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8044]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            2.4,
+            0.75,
+            2.16
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                    },
+                    "assetHint": "materials/blue.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8046]": {
+      "Id": "Entity_[8046]",
+      "Name": "Recovery step 10",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              6,
+              7.2,
+              1.2
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                2.4,
+                0.75,
+                2.4
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8047]"
+          ]
+        }
+      }
+    },
+    "Entity_[8047]": {
+      "Id": "Entity_[8047]",
+      "Name": "Recovery step 10 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8046]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            2.4,
+            0.75,
+            2.4
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8048]": {
+      "Id": "Entity_[8048]",
+      "Name": "South proxy stem",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              -2.8,
+              -2.4,
+              1.85
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.22,
+                0.22,
+                3.7
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8049]"
+          ]
+        }
+      }
+    },
+    "Entity_[8049]": {
+      "Id": "Entity_[8049]",
+      "Name": "South proxy stem mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8048]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.22,
+            0.22,
+            3.7
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8050]": {
+      "Id": "Entity_[8050]",
+      "Name": "South proxy",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              -2.8,
+              -2.4,
+              4.0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.72,
+                0.72,
+                0.6
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8051]"
+          ]
+        }
+      }
+    },
+    "Entity_[8051]": {
+      "Id": "Entity_[8051]",
+      "Name": "South proxy mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8050]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.72,
+            0.72,
+            0.6
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{FC1C46FA-EC65-5587-B20F-173C2C414AFB}"
+                    },
+                    "assetHint": "materials/violet.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8052]": {
+      "Id": "Entity_[8052]",
+      "Name": "North proxy stem",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              2.8,
+              17,
+              1.975
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.22,
+                0.22,
+                3.95
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8053]"
+          ]
+        }
+      }
+    },
+    "Entity_[8053]": {
+      "Id": "Entity_[8053]",
+      "Name": "North proxy stem mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8052]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.22,
+            0.22,
+            3.95
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8054]": {
+      "Id": "Entity_[8054]",
+      "Name": "North proxy",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              2.8,
+              17,
+              4.25
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.72,
+                0.72,
+                0.6
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8055]"
+          ]
+        }
+      }
+    },
+    "Entity_[8055]": {
+      "Id": "Entity_[8055]",
+      "Name": "North proxy mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8054]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.72,
+            0.72,
+            0.6
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{FC1C46FA-EC65-5587-B20F-173C2C414AFB}"
+                    },
+                    "assetHint": "materials/violet.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8056]": {
+      "Id": "Entity_[8056]",
+      "Name": "Launch recharge pad",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              0,
+              -10,
+              2.4175
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                1.6,
+                1.5,
+                0.035
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8057]"
+          ]
+        }
+      }
+    },
+    "Entity_[8057]": {
+      "Id": "Entity_[8057]",
+      "Name": "Launch recharge pad mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8056]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            1.6,
+            1.5,
+            0.035
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                    },
+                    "assetHint": "materials/blue.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8058]": {
+      "Id": "Entity_[8058]",
+      "Name": "Lower recharge pad",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              6,
+              -1.2,
+              0.0175
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                1.6,
+                1.5,
+                0.035
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8059]"
+          ]
+        }
+      }
+    },
+    "Entity_[8059]": {
+      "Id": "Entity_[8059]",
+      "Name": "Lower recharge pad mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8058]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            1.6,
+            1.5,
+            0.035
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                    },
+                    "assetHint": "materials/blue.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8060]": {
+      "Id": "Entity_[8060]",
+      "Name": "Upper recharge pad",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              1.3,
+              10,
+              2.4175
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                1.6,
+                1.5,
+                0.035
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8061]"
+          ]
+        }
+      }
+    },
+    "Entity_[8061]": {
+      "Id": "Entity_[8061]",
+      "Name": "Upper recharge pad mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8060]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            1.6,
+            1.5,
+            0.035
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                    },
+                    "assetHint": "materials/blue.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8062]": {
+      "Id": "Entity_[8062]",
+      "Name": "Terminal upright -2.8",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              -2.8,
+              23,
+              4.4
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.46,
+                0.65,
+                4
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8063]"
+          ]
+        }
+      }
+    },
+    "Entity_[8063]": {
+      "Id": "Entity_[8063]",
+      "Name": "Terminal upright -2.8 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8062]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.46,
+            0.65,
+            4
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                    },
+                    "assetHint": "materials/blue.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8064]": {
+      "Id": "Entity_[8064]",
+      "Name": "Terminal upright 2.8",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              2.8,
+              23,
+              4.4
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.46,
+                0.65,
+                4
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8065]"
+          ]
+        }
+      }
+    },
+    "Entity_[8065]": {
+      "Id": "Entity_[8065]",
+      "Name": "Terminal upright 2.8 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8064]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.46,
+            0.65,
+            4
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                    },
+                    "assetHint": "materials/blue.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8066]": {
+      "Id": "Entity_[8066]",
+      "Name": "Terminal crown",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              0,
+              23,
+              6.61
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                6.05,
+                0.65,
+                0.42
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8067]"
+          ]
+        }
+      }
+    },
+    "Entity_[8067]": {
+      "Id": "Entity_[8067]",
+      "Name": "Terminal crown mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8066]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            6.05,
+            0.65,
+            0.42
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{FC1C46FA-EC65-5587-B20F-173C2C414AFB}"
+                    },
+                    "assetHint": "materials/violet.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8068]": {
+      "Id": "Entity_[8068]",
+      "Name": "Recovery stripe 0",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              4.3,
+              -1.4,
+              0.0325
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.25,
+                1,
+                0.045
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8069]"
+          ]
+        }
+      }
+    },
+    "Entity_[8069]": {
+      "Id": "Entity_[8069]",
+      "Name": "Recovery stripe 0 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8068]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.25,
+            1,
+            0.045
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8070]": {
+      "Id": "Entity_[8070]",
+      "Name": "Recovery stripe 1",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              4.95,
+              -1.4,
+              0.0325
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.25,
+                1,
+                0.045
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8071]"
+          ]
+        }
+      }
+    },
+    "Entity_[8071]": {
+      "Id": "Entity_[8071]",
+      "Name": "Recovery stripe 1 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8070]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.25,
+            1,
+            0.045
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8072]": {
+      "Id": "Entity_[8072]",
+      "Name": "Recovery stripe 2",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              5.6,
+              -1.4,
+              0.0325
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.25,
+                1,
+                0.045
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8073]"
+          ]
+        }
+      }
+    },
+    "Entity_[8073]": {
+      "Id": "Entity_[8073]",
+      "Name": "Recovery stripe 2 mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8072]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.25,
+            1,
+            0.045
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8074]": {
+      "Id": "Entity_[8074]",
+      "Name": "Quiet overlook bench",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              -6.4,
+              14,
+              2.64
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                1.3,
+                0.5,
+                0.48
+              ]
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8075]"
+          ]
+        }
+      }
+    },
+    "Entity_[8075]": {
+      "Id": "Entity_[8075]",
+      "Name": "Quiet overlook bench mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8074]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            1.3,
+            0.5,
+            0.48
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

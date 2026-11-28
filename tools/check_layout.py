@@ -34,10 +34,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", choices=["pc", "linux"], help="also check the processed asset products")
     args = parser.parse_args()
-    path, = (ROOT / "Levels").glob("*/*.prefab")
+    path = ROOT / "Levels/Spillway/Spillway.prefab"
     prefab = read(path)
     tree = prefab["Entities"]
-    assert (ROOT / "autoexec.cfg").read_text().split() == ["LoadLevel", path.stem.lower()]
+    assert (ROOT / "autoexec.cfg").read_text().split() == ["LoadLevel", "weir"]
+    district = read(ROOT / "Levels/Weir/Weir.prefab")
+    district_names = {e["Name"] for e in district["Entities"].values()}
+    assert {"Expedition instruments", "Scanner grip", "South proxy", "North proxy", "West quiet bay",
+            "Recovery step 10", "Launch recharge pad", "Lower recharge pad", "Upper recharge pad",
+            "Terminal crown"} <= district_names
     names = {entry["Name"]: entry for entry in tree.values()}
     assert len(names) == len(tree)
     parent = lambda e: one(e, " TransformComponent")["Parent Entity"]
@@ -98,6 +103,7 @@ def main():
         products = [f"levels/{level}/{level}.spawnable", "scripts/walk.luac", "input/walk.inputbindings",
                     "autoexec.cfg", "game.cfg",
                     "passes/lowendrenderpipeline.azasset"]
+        products.extend(["levels/weir/weir.spawnable", "scripts/weir.luac"])
         products.extend(f"materials/{p.stem}.azmaterial" for p in (ROOT / "Materials").glob("*.material"))
         # PrimitiveAssets is part of the SDK. Resolve the mesh using the same
         # asset id as the launcher because product names can change across SDKs.

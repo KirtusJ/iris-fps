@@ -22,6 +22,7 @@ def prepare(destination):
             target = destination / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, target)
+    (destination / "autoexec.cfg").write_text("LoadLevel spillway\n", encoding="utf-8")
     script = destination / "Scripts/walk.lua"
     source = script.read_text(encoding="utf-8")
     if not source.rstrip().endswith("return Walk"):
