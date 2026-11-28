@@ -4,6 +4,8 @@
 
 The placeholder railgun sits low on the right of the first-person view. Left-click sends a pale-blue line from between its twin guides toward the point under your aim. The line ends at the nearest static surface or at 45 metres in clear space. Each press fires once, with half a second of recovery. E operates the relay scanner independently.
 
+Two stationary enemy placeholders stand on the west overlook and just beyond the eastern crown upright. Each has a slate body and a pale outline. At distance the pale edge widens inward. Stepping behind the upright hides the figure, and the railgun trace stops on the first static collider it reaches. Both scanner relays retain their distinct bands.
+
 The upper walk crosses a gap. A fall leads to a lower channel with a recharge pad and striped recovery stairs. The west overlook is an optional quiet detour. There is no time limit. **R** restarts the expedition. The scanner and stationary relay proxies are provisional.
 
 **Spillway** remains available as the original movement test. Enter `LoadLevel spillway` in the game console to visit it, or `LoadLevel weir` to return.

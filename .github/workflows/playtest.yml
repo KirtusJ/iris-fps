@@ -28,7 +28,7 @@ jobs:
         id: assets
         with:
           path: Cache
-          key: o3de-2610-linux-v1-${{ hashFiles('project.json', 'Levels/**', 'ShaderLib/**', 'Registry/**', 'Materials/**', 'Scripts/**', 'Config/**', 'Input/**', 'autoexec.cfg', 'game.cfg') }}
+          key: o3de-2610-linux-v1-${{ hashFiles('project.json', 'Levels/**', 'Objects/**', 'ShaderLib/**', 'Registry/**', 'Materials/**', 'Scripts/**', 'Config/**', 'Input/**', 'autoexec.cfg', 'game.cfg') }}
           restore-keys: o3de-2610-linux-v1-
       - name: Build and process room
         run: xvfb-run -a python3 tools/play.py --engine "$ENGINE" --prepare
@@ -36,7 +36,7 @@ jobs:
         if: steps.assets.outputs.cache-hit != 'true'
         with:
           path: Cache
-          key: o3de-2610-linux-v1-${{ hashFiles('project.json', 'Levels/**', 'ShaderLib/**', 'Registry/**', 'Materials/**', 'Scripts/**', 'Config/**', 'Input/**', 'autoexec.cfg', 'game.cfg') }}
+          key: o3de-2610-linux-v1-${{ hashFiles('project.json', 'Levels/**', 'Objects/**', 'ShaderLib/**', 'Registry/**', 'Materials/**', 'Scripts/**', 'Config/**', 'Input/**', 'autoexec.cfg', 'game.cfg') }}
       - name: Check compiled level, input and Lua assets
         run: |
           python3 tools/check_layout.py --cache linux

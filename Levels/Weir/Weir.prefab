@@ -54,7 +54,9 @@
           "Entity_[8068]",
           "Entity_[8070]",
           "Entity_[8072]",
-          "Entity_[8074]"
+          "Entity_[8074]",
+          "Entity_[8400]",
+          "Entity_[8402]"
         ]
       }
     }
@@ -5048,6 +5050,226 @@
                   }
                 }
               }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8400]": {
+      "Id": "Entity_[8400]",
+      "Name": "Overlook placeholder",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              -5.7,
+              14.85,
+              3.29
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 2,
+            "Capsule": {
+              "Height": 1.78,
+              "Radius": 0.32
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8401]"
+          ]
+        }
+      }
+    },
+    "Entity_[8401]": {
+      "Id": "Entity_[8401]",
+      "Name": "Overlook placeholder mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8400]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              -0.89
+            ]
+          }
+        },
+        "Component_[8]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 8,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{0BCC4507-AC17-563A-B17E-3AE9E1DDDF73}",
+                  "subId": 275130420
+                },
+                "assetHint": "objects/courtpeer.gltf.azmodel"
+              },
+              "QualityDecayRate": 0.06
+            }
+          }
+        },
+        "Component_[9]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 9,
+          "Controller": {
+            "Configuration": {
+              "materials": [
+                {
+                  "Key": {
+                    "materialSlotStableId": 2609202983
+                  },
+                  "Value": {
+                    "MaterialAsset": {
+                      "assetId": {
+                        "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                      },
+                      "assetHint": "materials/gunmetal.azmaterial"
+                    }
+                  }
+                },
+                {
+                  "Key": {
+                    "materialSlotStableId": 2681640874
+                  },
+                  "Value": {
+                    "MaterialAsset": {
+                      "assetId": {
+                        "guid": "{718637A5-509C-5AAF-AB1E-59E4EB56C1F1}"
+                      },
+                      "assetHint": "materials/ice.azmaterial"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8402]": {
+      "Id": "Entity_[8402]",
+      "Name": "Crown placeholder",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              3.32,
+              24.85,
+              3.29
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 2
+        },
+        "Component_[3]": {
+          "$type": "EditorColliderComponent",
+          "Id": 3,
+          "ShapeConfiguration": {
+            "ShapeType": 2,
+            "Capsule": {
+              "Height": 1.78,
+              "Radius": 0.32
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 4,
+          "Child Entity Order": [
+            "Entity_[8403]"
+          ]
+        }
+      }
+    },
+    "Entity_[8403]": {
+      "Id": "Entity_[8403]",
+      "Name": "Crown placeholder mesh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8402]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              -0.89
+            ]
+          }
+        },
+        "Component_[8]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 8,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{0BCC4507-AC17-563A-B17E-3AE9E1DDDF73}",
+                  "subId": 275130420
+                },
+                "assetHint": "objects/courtpeer.gltf.azmodel"
+              },
+              "QualityDecayRate": 0.06
+            }
+          }
+        },
+        "Component_[9]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 9,
+          "Controller": {
+            "Configuration": {
+              "materials": [
+                {
+                  "Key": {
+                    "materialSlotStableId": 2609202983
+                  },
+                  "Value": {
+                    "MaterialAsset": {
+                      "assetId": {
+                        "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                      },
+                      "assetHint": "materials/gunmetal.azmaterial"
+                    }
+                  }
+                },
+                {
+                  "Key": {
+                    "materialSlotStableId": 2681640874
+                  },
+                  "Value": {
+                    "MaterialAsset": {
+                      "assetId": {
+                        "guid": "{718637A5-509C-5AAF-AB1E-59E4EB56C1F1}"
+                      },
+                      "assetHint": "materials/ice.azmaterial"
+                    }
+                  }
+                }
+              ]
             }
           }
         }

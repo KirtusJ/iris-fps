@@ -48,6 +48,25 @@ def main():
     parent = lambda e: one(e, " TransformComponent")["Parent Entity"]
     position = lambda e: one(e, " TransformComponent")["Transform Data"]["Translate"]
     expedition = {e["Name"]: e for e in district["Entities"].values()}
+    for stand_in, platform in (("Overlook placeholder", "West quiet bay"), ("Crown placeholder", "Terminal dais")):
+        body, mesh = expedition[stand_in], expedition[stand_in + " mesh"]
+        shape = one(body, "EditorColliderComponent")["ShapeConfiguration"]["Capsule"]
+        assert one(body, "EditorStaticRigidBodyComponent")
+        assert parent(mesh) == body["Id"] and position(mesh) == [0, 0, -shape["Height"] / 2]
+        deck = expedition[platform]
+        size = one(deck, "EditorColliderComponent")["ShapeConfiguration"]["Box"]["Configuration"]
+        x, y, z = position(body)
+        dx, dy, dz = position(deck)
+        assert abs(x-dx) + shape["Radius"] < size[0]/2 and abs(y-dy) + shape["Radius"] < size[1]/2
+        assert math.isclose(z - shape["Height"]/2, dz + size[2]/2)
+        renderer = one(mesh, "EditorMeshComponent")["Controller"]["Configuration"]
+        source_reference(renderer["ModelAsset"], "objects/courtpeer.gltf", 275130420)
+        assert renderer["QualityDecayRate"] == 0.06
+        slots = one(mesh, "EditorMaterialComponent")["Controller"]["Configuration"]["materials"]
+        assert len(slots) == 2
+        for slot in slots:
+            material = slot["Value"]["MaterialAsset"]
+            source_reference(material, material["assetHint"].replace(".azmaterial", ".material"))
     mount = expedition["Expedition instruments"]
     assert parent(mount) == expedition["Eye"]["Id"]
     for part in ("Heavy line breech", "Heavy line inner runner", "Heavy line outer runner", "Armored forearm"):
@@ -115,6 +134,8 @@ def main():
                     "autoexec.cfg", "game.cfg",
                     "passes/lowendrenderpipeline.azasset"]
         products.extend(["levels/weir/weir.spawnable", "scripts/weir.luac"])
+        products.extend(["objects/courtpeer.gltf.azmodel", "objects/courtpeer_lod0.gltf.azlod",
+                         "objects/courtpeer_lod1.gltf.azlod"])
         products.extend(f"materials/{p.stem}.azmaterial" for p in (ROOT / "Materials").glob("*.material"))
         # PrimitiveAssets is part of the SDK. Resolve the mesh using the same
         # asset id as the launcher because product names can change across SDKs.
