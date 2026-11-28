@@ -1,4 +1,5 @@
-local Patrol = { Properties = { Travel = 5.8, Speed = 2.2 } }
+local Patrol = { Properties = {} }
+local travel, speed = 5.8, 2.2
 
 function Patrol:OnActivate()
     self.start = TransformBus.Event.GetWorldTranslation(self.entityId)
@@ -12,10 +13,8 @@ function Patrol:OnPressed()
 end
 
 function Patrol:OnTick(dt)
-    local span = self.Properties.Travel
-    if span <= 0 then return end
-    self.distance = (self.distance + self.Properties.Speed * dt) % (2 * span)
-    local offset = math.min(self.distance, 2 * span - self.distance)
+    self.distance = (self.distance + speed * dt) % (2 * travel)
+    local offset = math.min(self.distance, 2 * travel - self.distance)
     local target = Transform.CreateTranslation(self.start - Vector3(offset, 0, 0))
     RigidBodyRequestBus.Event.SetKinematicTarget(self.entityId, target)
 end

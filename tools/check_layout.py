@@ -166,8 +166,9 @@ def main():
                     "passes/lowendrenderpipeline.azasset"]
         products.extend(["levels/weir/weir.spawnable", "scripts/weir.luac"])
         products.extend(["scripts/irisbody.luac", "scripts/crownpatrol.luac"])
-        products.extend(f"objects/irisbody/{part}.gltf.azmodel"
-                        for part in ("torsoblock", "thighblock", "shinblock", "bootblock"))
+        for part in ("torsoblock", "thighblock", "shinblock", "bootblock"):
+            products.extend([f"objects/irisbody/{part}.gltf.azmodel",
+                             f"objects/irisbody/{part}_lod0_uv0.gltf.azbuffer"])
         products.extend(["objects/courtpeer.gltf.azmodel", "objects/courtpeer_lod0.gltf.azlod",
                          "objects/courtpeer_lod1.gltf.azlod"])
         products.extend(f"materials/{p.stem}.azmaterial" for p in (ROOT / "Materials").glob("*.material"))
