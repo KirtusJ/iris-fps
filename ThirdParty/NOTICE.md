@@ -1,0 +1,1 @@
+The shader includes, configuration and CMake engine discovery files come from Open 3D Engine 26.10.0. The prefab and input serialization follow its published examples. See [the upstream source](https://github.com/o3de/o3de/tree/b6122815be0e5cd2a76d91d58773e744229f1e81) and the accompanying O3DE MIT license.

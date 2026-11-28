@@ -1,0 +1,42 @@
+# Iris
+
+**Spillway** is the playable O3DE 26.10 grey room for Iris. Start on the high deck. Jump the two-metre break onto the receiving ledge and follow it to the pale threshold. A missed jump drops into the channel. Stairs on the east side lead back to the landing.
+
+## Controls
+
+Walk with WASD, look with the mouse or arrow keys, and jump with Space. R returns you to spawn.
+
+Jump while moving and turn your view. Holding or releasing the takeoff direction carries you along the original line. Press a new WASD direction, or release and press the same key again, to steer toward the heading you are looking at when you press it. Let go of all directions to coast. Hold **Left Shift** in the air to slow down. Releasing the brake preserves the speed you have left. On landing, WASD follows the camera again.
+
+The default movement speed is **5 m/s**. In three PhysX jumps from about one metre before the deck edge, the capsule first touched down 1.33 m inside the receiving ledge. From about 2.5 m before the edge, 4 m/s dropped Iris into the channel, 5 m/s caught the lip, and 6 m/s cleared it by 0.70 m. A quarter-turn of the camera and release of forward followed every takeoff.
+
+## Run from source
+
+Install the O3DE 26.10 prebuilt SDK for Windows x64 or Linux x86-64, register the engine and install its Python dependencies. With Python 3, CMake 3.24 or newer, Ninja and a Vulkan-capable graphics driver available, run the following from this checkout.
+
+```sh
+python tools/play.py --engine "/path/to/O3DE"
+```
+
+The first run prepares the launcher and processes the assets. Use `--launch-only` for subsequent runs with the same build and assets. Open `Levels/Spillway/Spillway.prefab` in the O3DE Editor to edit the scene.
+
+## Validation
+
+Run `python tools/check_layout.py` to check the scene, colliders and input bindings. Run `lua tools/controller.test` from the project root to check the controller, including steering, braking and reset. The Windows package workflow produces a standalone playtest. Open `O3DE.GameLauncher.exe` from the extracted package to play.
+
+### Repeat the live physics test
+
+Create a separate test project from this checkout, then launch it with the SDK. Use a new directory in the first command.
+
+```sh
+python tools/air_scene.py prepare ../momentum-test
+python ../momentum-test/tools/play.py --engine "/path/to/O3DE"
+```
+
+Keep the game window free of player input while the six jumps run. When `IRIS_MOTION_DONE` appears in the test project's `user/log/Game.log`, close the launcher and check the recorded capsule positions.
+
+```sh
+python tools/air_scene.py check ../momentum-test/user/log/Game.log
+```
+
+The test sends actions through the engine input bus and samples the PhysX capsule, ground contact and camera direction. It checks a straight jump, a camera turn with forward held, release to coast, steering on a fresh press, airborne braking and movement after landing. The playable build uses the regular controller.

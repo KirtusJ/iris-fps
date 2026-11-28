@@ -1,0 +1,80 @@
+-- Test-only driver. All actions use O3DE's input notification bus. The room's
+-- production OnTick remains responsible for submitting motion to PhysX.
+local normalTick = Walk.OnTick
+local trials = { "straight", "look_held", "look_release", "steer", "brake", "ground_after" }
+local function send(name, pressed, value)
+    local id = InputEventNotificationId(name)
+    if pressed then
+        InputEventNotificationBus.Event.OnPressed(id, value or 1)
+    else
+        InputEventNotificationBus.Event.OnReleased(id, 0)
+    end
+end
+
+function Walk:OnTick(dt)
+    local test = self.sceneTest
+    if not test then
+        test = { number = 1, phase = "settle", clock = 0, quiet = 0, flags = {}, samples = {} }
+        self.sceneTest = test
+        Debug.Log("IRIS_MOTION_START")
+    end
+    if test.phase == "done" then
+        normalTick(self, dt)
+        return
+    end
+    local position = CharacterControllerRequestBus.Event.GetBasePosition(self.body)
+    local grounded = CharacterGameplayRequestBus.Event.IsOnGround(self.body)
+    local forward = TransformBus.Event.GetWorldTM(self.entityId):GetBasisY()
+    local name = trials[test.number]
+    if test.phase == "settle" then
+        test.quiet = grounded and (test.quiet + math.min(dt, 0.10)) or 0
+        if test.quiet >= 0.75 then
+            send("Forward", true)
+            test.phase, test.clock = "run", 0
+        end
+    elseif test.phase == "run" and test.clock >= 0.20 then
+        send("Jump", true)
+        test.phase, test.clock = "flight", 0
+    elseif test.phase == "flight" then
+        if not grounded then test.left = true end
+        if test.clock >= 0.12 and not test.flags.turn then
+            if name ~= "straight" then send("MouseX", true, -math.pi / (2 * 0.0025)) end
+            test.flags.turn = true
+        end
+        if test.clock >= 0.24 and not test.flags.release then
+            if name == "look_release" or name == "steer" or name == "ground_after" then
+                send("Forward", false)
+            end
+            test.flags.release = true
+        end
+        if test.clock >= 0.32 and not test.flags.action then
+            if name == "steer" then send("Forward", true) end
+            if name == "brake" then send("Brake", true) end
+            test.flags.action = true
+        end
+        if test.left and grounded and test.clock > 0.55 then
+            test.phase, test.clock = "land", 0
+            if name == "ground_after" then send("Forward", true) end
+        end
+    end
+    if test.phase ~= "settle" then
+        table.insert(test.samples, string.format("IRIS_SAMPLE,%s,%s,%.6f,%.6f,%.6f,%.6f,%.6f,%d,%.6f,%.6f",
+            name, test.phase, test.clock, dt, position.x, position.y, position.z, grounded and 1 or 0, forward.x, forward.y))
+    end
+    normalTick(self, dt)
+    test.clock = test.clock + dt
+    if test.phase == "land" and test.clock >= 0.23 then
+        send("Forward", false)
+        send("Brake", false)
+        send("Jump", false)
+        send("Reset", true)
+        test.number = test.number + 1
+        test.clock, test.quiet, test.left, test.flags = 0, 0, false, {}
+        test.phase = trials[test.number] and "settle" or "done"
+        if test.phase == "done" then
+            for _, sample in ipairs(test.samples) do Debug.Log(sample) end
+            test.samples = nil
+            Debug.Log("IRIS_MOTION_DONE")
+        end
+    end
+end

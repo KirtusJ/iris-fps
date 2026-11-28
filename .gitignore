@@ -1,0 +1,9 @@
+/Cache/
+/build/
+/user/
+/.o3de/
+/.vs/
+*.pyc
+__pycache__/
+*.log
+/CMakeUserPresets.json

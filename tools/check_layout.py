@@ -1,0 +1,122 @@
+"""Check the authored O3DE prefab, including its actual collision and asset references."""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import uuid
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def components(entity):
+    return entity["Components"].values()
+
+
+def one(entity, suffix):
+    match, = (c for c in components(entity) if c["$type"].endswith(suffix))
+    return match
+
+
+def source_reference(reference, source, sub_id=0):
+    digest = hashlib.sha1(source.lower().encode()).digest()[:16]
+    assert uuid.UUID(reference["assetId"]["guid"]) == uuid.UUID(bytes=digest, version=5)
+    assert reference["assetId"].get("subId", 0) == sub_id
+    assert (ROOT / (source[0].upper() + source[1:])).is_file(), source
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cache", choices=["pc", "linux"], help="also check the processed asset products")
+    args = parser.parse_args()
+    path, = (ROOT / "Levels").glob("*/*.prefab")
+    prefab = read(path)
+    tree = prefab["Entities"]
+    assert (ROOT / "autoexec.cfg").read_text().split() == ["LoadLevel", path.stem.lower()]
+    names = {entry["Name"]: entry for entry in tree.values()}
+    assert len(names) == len(tree)
+    parent = lambda e: one(e, " TransformComponent")["Parent Entity"]
+    position = lambda e: one(e, " TransformComponent")["Transform Data"]["Translate"]
+    for key, entry in tree.items():
+        assert key == entry["Id"]
+        assert parent(entry) in tree or parent(entry) == prefab["ContainerEntity"]["Id"]
+    assert parent(names["Eye"]) == names["Player"]["Id"]
+    assert one(names["Eye"], " EditorCameraComponent")["Controller"]["Configuration"]["MakeActiveViewOnActivation"]
+    source_reference(one(names["Eye"], "ScriptEditorComponent")["ScriptAsset"], "scripts/walk.lua", 1)
+    input_ref = one(names["Eye"], "GenericComponentWrapper")["m_template"]["Input Event Bindings"]
+    source_reference(input_ref, "input/walk.inputbindings")
+    bindings = ElementTree.parse(ROOT / "Input/walk.inputbindings")
+    actions = {item.get("value") for item in bindings.findall(".//*[@field='Event Name']")}
+    assert {"Forward", "Back", "Left", "Right", "Jump", "Reset", "MouseX", "MouseY"} <= actions
+    brake = next(group for group in bindings.findall(".//Class[@name='InputEventGroup']")
+                 if group.find("Class[@field='Event Name']").get("value") == "Brake")
+    assert brake.find(".//Class[@field='Input Name']").get("value") == "keyboard_key_modifier_shift_l"
+    boxes = {}
+    for name, entry in names.items():
+        if not any(c["$type"] == "EditorColliderComponent" for c in components(entry)):
+            continue
+        shape = one(entry, "EditorColliderComponent")["ShapeConfiguration"]["Box"]["Configuration"]
+        assert all(length > 0 for length in shape)
+        mesh = names[name + " mesh"]
+        assert parent(mesh) == entry["Id"] and position(mesh) == [0, 0, 0]
+        assert one(mesh, " EditorNonUniformScaleComponent")["NonUniformScale"] == shape
+        material = one(mesh, "EditorMaterialComponent")["Controller"]["Configuration"]["materials"]["{}"]["MaterialAsset"]
+        source_reference(material, material["assetHint"].replace(".azmaterial", ".material"))
+        boxes[name] = (*position(entry), *shape)
+
+    def top(name):
+        _, _, z, _, _, h = boxes[name]
+        return round(z + h/2, 4)
+
+    def treads(prefix, count):
+        heights = [top(f"{prefix} {i:02}") for i in range(1, count+1)]
+        assert all(math.isclose(h-prev, 0.24, abs_tol=1e-4) for h, prev in zip(heights, [0]+heights))
+        return heights[-1]
+
+    if path.stem == "Spillway":
+        departure, landing = boxes["Departure deck"], boxes["Receiving ledge"]
+        gap = (landing[1]-landing[4]/2) - (departure[1]+departure[4]/2)
+        assert math.isclose(gap, 2.0) and top("Departure deck") == top("Receiving ledge")
+        assert top("Lower channel") < top("Departure deck")
+        assert treads("Recovery tread", 10) == top("Recovery landing") == top("Receiving ledge")
+        assert math.isclose(position(names["Player"])[2] - top("Departure deck"), 0.05)
+    else:
+        assert path.stem == "Crosscourt" and "SwapEnd" in actions
+        for name, (x, y, z, w, d, h) in boxes.items():
+            if name.startswith("North "):
+                assert boxes["South " + name[6:]] == (-x, -y, z, w, d, h)
+        assert treads("North gallery tread", 6) == top("North outer gallery")
+        assert math.isclose(position(names["Player"])[2] - top("Court floor"), 0.05)
+    if args.cache:
+        cache = ROOT / "Cache" / args.cache
+        level = path.stem.lower()
+        products = [f"levels/{level}/{level}.spawnable", "scripts/walk.luac", "input/walk.inputbindings",
+                    "autoexec.cfg", "game.cfg",
+                    "passes/lowendrenderpipeline.azasset"]
+        products.extend(f"materials/{p.stem}.azmaterial" for p in (ROOT / "Materials").glob("*.material"))
+        # PrimitiveAssets is part of the SDK. Resolve the mesh using the same
+        # asset id as the launcher because product names can change across SDKs.
+        import sqlite3
+        model = one(names[next(iter(boxes)) + " mesh"], "EditorMeshComponent")["Controller"]["Configuration"]["ModelAsset"]["assetId"]
+        with sqlite3.connect((ROOT / "Cache/assetdb.sqlite").as_uri() + "?mode=ro", uri=True) as db:
+            matches = db.execute(
+                "SELECT p.ProductName FROM Products p JOIN Jobs j ON j.JobID=p.JobPK "
+                "JOIN Sources s ON s.SourceID=j.SourcePK WHERE hex(s.SourceGuid)=? AND p.SubID=?",
+                (uuid.UUID(model["guid"]).hex.upper(), model["subId"])
+            ).fetchall()
+            if not matches:
+                built = db.execute("SELECT ProductName, SubID FROM Products WHERE ProductName LIKE '%box_1x1%'").fetchall()
+                raise ValueError(f"Prefab cube {model} missing from build. Related products: {built}")
+        assert any((ROOT / "Cache" / name).is_file() and name.startswith(args.cache + "/") for name, in matches), matches
+        for product in products:
+            assert (cache / product).stat().st_size > 0, product
+    print(f"{path.stem}: {len(boxes)} matching meshes and colliders; checked controls, assets and routes")
+
+
+if __name__ == "__main__":
+    main()

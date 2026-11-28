@@ -1,0 +1,21 @@
+{
+  "project_name": "Iris",
+  "display_name": "Iris",
+  "version": "0.1.0",
+  "project_id": "{DF0E4370-A15C-5A11-8C3C-B254E6D48EEA}",
+  "origin": "https://github.com/KirtusJ/iris-fps",
+  "summary": "Spillway grey-room playtest",
+  "engine": "o3de-sdk",
+  "script_only": true,
+  "canonical_tags": [
+    "Project"
+  ],
+  "gem_names": [
+    "Atom",
+    "CameraFramework",
+    "PhysX5",
+    "PrimitiveAssets",
+    "PrefabBuilder",
+    "StartingPointInput"
+  ]
+}

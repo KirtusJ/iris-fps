@@ -1,0 +1,129 @@
+-- Execute the game's actual controller without a window or a physics scene.
+local actions = {}
+local position = { x = 0, y = -13, z = 0.05 }
+local grounded, view, velocity = true, nil, nil
+local liveConnections = 0
+
+function Vector3(x, y, z) return { x = x, y = y, z = z } end
+
+local rotation = {
+    __mul = function(yaw, pitch) return { yaw = yaw.value, pitch = pitch.value } end
+}
+Quaternion = {
+    CreateRotationZ = function(yaw) return setmetatable({ value = yaw }, rotation) end,
+    CreateRotationX = function(pitch) return { value = pitch } end
+}
+TransformBus = { Event = {
+    GetParentId = function() return 1 end,
+    GetWorldTranslation = function() return position end,
+    SetLocalRotationQuaternion = function(_, orientation) view = orientation end
+} }
+CharacterControllerRequestBus = { Event = {
+    AddVelocityForTick = function(_, value) velocity = value end,
+    GetBasePosition = function() return position end,
+    SetBasePosition = function(_, value) position = value end
+} }
+CharacterGameplayRequestBus = { Event = { IsOnGround = function() return grounded end } }
+Debug = { Log = function() end }
+
+local function connection()
+    liveConnections = liveConnections + 1
+    return { Disconnect = function() liveConnections = liveConnections - 1 end }
+end
+TickBus = { Connect = connection }
+InputEventNotificationId = function(name) return name end
+InputEventNotificationBus = {
+    Connect = function(listener, name)
+        actions[name] = listener
+        return connection()
+    end
+}
+
+local walk = dofile("Scripts/walk.lua")
+walk:OnActivate()
+actions.Forward:OnPressed(1)
+walk:OnTick(1/60)
+assert(velocity.x == 0 and velocity.y == 5 and velocity.z == 0)
+actions.Right:OnPressed(1)
+walk:OnTick(1/60)
+assert(math.abs(velocity.x^2 + velocity.y^2 - 25) < 0.0001)
+actions.Right:OnReleased(0)
+actions.MouseY:OnPressed(100)
+walk:OnTick(1/60)
+assert(view.pitch < 0 and velocity.y == 5 and velocity.z == 0)
+
+actions.Jump:OnPressed(1)
+walk:OnTick(1/60)
+assert(velocity.z > 0)
+grounded = false
+local previous = velocity.z
+for _ = 1, 60 do
+    walk:OnTick(1/60)
+    assert(velocity.z < previous)
+    previous = velocity.z
+end
+assert(velocity.z < 0)
+-- Camera-only changes and releasing the takeoff key must preserve the launch line.
+local function near(actual, expected)
+    assert(math.abs(actual - expected) < 1e-5, tostring(actual) .. " vs " .. tostring(expected))
+end
+actions.MouseX:OnPressed(-math.pi / (2 * 0.0025))
+walk:OnTick(1/60)
+near(view.yaw, math.pi / 2)
+near(velocity.x, 0)
+near(velocity.y, 5)
+actions.Forward:OnReleased(0)
+walk:OnTick(1/60)
+near(velocity.x, 0)
+near(velocity.y, 5)
+
+-- A fresh press at the new yaw steers gradually. Looking again leaves that
+-- steering heading fixed. Releasing it coasts at the attained velocity.
+actions.Forward:OnPressed(1)
+walk:OnTick(1/60)
+assert(velocity.x < 0 and velocity.y > 0 and velocity.y < 5)
+actions.MouseX:OnPressed(math.pi / (2 * 0.0025))
+for _ = 1, 60 do walk:OnTick(1/60) end
+near(velocity.x, -5)
+near(velocity.y, 0)
+actions.Forward:OnReleased(0)
+walk:OnTick(1/60)
+near(velocity.x, -5)
+actions.Brake:OnPressed(1)
+walk:OnTick(1/60)
+assert(velocity.x > -5 and velocity.x < 0 and velocity.z < 0)
+local partial = velocity.x
+actions.Brake:OnReleased(0)
+walk:OnTick(1/60)
+near(velocity.x, partial)
+actions.Brake:OnPressed(1)
+for _ = 1, 30 do walk:OnTick(1/60) end
+near(velocity.x, 0)
+near(velocity.y, 0)
+actions.Brake:OnReleased(0)
+actions.Right:OnPressed(1)
+walk:OnTick(1/60)
+assert(velocity.x > 0)
+actions.Right:OnReleased(0)
+actions.Reset:OnPressed(1)
+walk:OnTick(1/60)
+near(velocity.x, 0)
+near(velocity.y, 0)
+
+-- Contact restores direct ground control. Reset and end selection retain
+-- their normal ground behavior when the player is holding a movement key.
+grounded = true
+actions.Forward:OnPressed(1)
+actions.Reset:OnPressed(1)
+walk:OnTick(1/60)
+assert(view.pitch == 0 and view.yaw == 0)
+if actions.SwapEnd then
+    actions.SwapEnd:OnPressed(1)
+    walk:OnTick(1/60)
+    assert(position.y == 13 and math.abs(velocity.y + 5) < 0.0001)
+    actions.SwapEnd:OnPressed(1)
+    assert(position.y == -13)
+end
+walk:OnDeactivate()
+assert(liveConnections == 0)
+print("Controller input, movement, gravity, reset and lifecycle passed")

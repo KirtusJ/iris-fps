@@ -1,0 +1,56 @@
+name: Windows grey-room package
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare the O3DE 26.10 portable SDK
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'o3de.zip'
+          curl.exe --fail --silent --show-error --location --retry 3 https://o3debinaries.org/main/Latest/Windows/o3de_windows_2610_0-portable.zip -o $archive
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-FileHash $archive).Hash -ne '873414de835c29ba962ca04a3b3b356e14d01b508929e0f93b5eb128abd70370') { throw 'O3DE SDK checksum mismatch' }
+          7z x $archive "-o$env:RUNNER_TEMP" -bso0 -bsp0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $engine = Join-Path $env:RUNNER_TEMP 'o3de_26.10'
+          "ENGINE=$engine" >> $env:GITHUB_ENV
+          & "$engine/python/get_python.bat"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & "$engine/scripts/o3de.bat" register --engine-path $engine
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & "$engine/scripts/o3de.bat" register --project-path $env:GITHUB_WORKSPACE
+      - uses: actions/cache/restore@v4
+        id: assets
+        with:
+          path: Cache
+          key: o3de-2610-windows-v1-${{ hashFiles('project.json', 'Levels/**', 'ShaderLib/**', 'Registry/**', 'Materials/**', 'Scripts/**', 'Config/**', 'Input/**', 'autoexec.cfg', 'game.cfg') }}
+          restore-keys: o3de-2610-windows-v1-
+      - name: Build the launcher and process assets
+        shell: pwsh
+        run: |
+          python tools/check_layout.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/play.py --engine $env:ENGINE --prepare
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/cache/save@v4
+        if: steps.assets.outputs.cache-hit != 'true'
+        with:
+          path: Cache
+          key: o3de-2610-windows-v1-${{ hashFiles('project.json', 'Levels/**', 'ShaderLib/**', 'Registry/**', 'Materials/**', 'Scripts/**', 'Config/**', 'Input/**', 'autoexec.cfg', 'game.cfg') }}
+      - name: Export the game
+        shell: pwsh
+        run: |
+          $package = Join-Path $env:RUNNER_TEMP 'grey-room-playtest'
+          python tools/package_playtest.py --engine $env:ENGINE --output $package
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "PACKAGE=$package" >> $env:GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-grey-room
+          path: ${{ env.PACKAGE }}
+          if-no-files-found: error

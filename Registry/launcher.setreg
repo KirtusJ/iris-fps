@@ -1,0 +1,21 @@
+{
+  "O3DE": {
+    "Autoexec": {
+      "ConsoleCommands": {
+        "bg_ConnectToAssetProcessor": false,
+        "r_renderPipelinePath": "passes/lowendrenderpipeline.azasset",
+        "r_width": 960,
+        "r_height": 540
+      }
+    },
+    "Atom": {
+      "RHI": {
+        "FactoryManager": {
+          "factoriesPriority": [
+            "vulkan"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+name: Build and test the grey room
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  playtest:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_layout.py
+      - name: Get the O3DE 26.10 SDK
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://o3debinaries.org/main/Latest/Linux/o3de_2610_0.deb -o o3de.deb
+          echo "51c51d8c1be72dd22c6ae1c3ce273c91d4e75b03cf0494c3c2fdd60a2774d1cd  o3de.deb" | sha256sum -c -
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ./o3de.deb xvfb xauth libxcb-cursor0 libevdev-dev lua5.4
+          rm o3de.deb
+          engine="$(dirname "$(dpkg -L o3de | grep '/engine.json$' | head -1)")"
+          echo "ENGINE=$engine" >> "$GITHUB_ENV"
+          "$engine/python/get_python.sh"
+          "$engine/scripts/o3de.sh" register --engine-path "$engine"
+      - uses: actions/cache/restore@v4
+        id: assets
+        with:
+          path: Cache
+          key: o3de-2610-linux-v1-${{ hashFiles('project.json', 'Levels/**', 'ShaderLib/**', 'Registry/**', 'Materials/**', 'Scripts/**', 'Config/**', 'Input/**', 'autoexec.cfg', 'game.cfg') }}
+          restore-keys: o3de-2610-linux-v1-
+      - name: Build and process room
+        run: xvfb-run -a python3 tools/play.py --engine "$ENGINE" --prepare
+      - uses: actions/cache/save@v4
+        if: steps.assets.outputs.cache-hit != 'true'
+        with:
+          path: Cache
+          key: o3de-2610-linux-v1-${{ hashFiles('project.json', 'Levels/**', 'ShaderLib/**', 'Registry/**', 'Materials/**', 'Scripts/**', 'Config/**', 'Input/**', 'autoexec.cfg', 'game.cfg') }}
+      - name: Check compiled level, input and Lua assets
+        run: |
+          python3 tools/check_layout.py --cache linux
+          lua5.4 tools/controller.test
