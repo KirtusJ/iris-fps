@@ -48,9 +48,11 @@ def main():
     parent = lambda e: one(e, " TransformComponent")["Parent Entity"]
     position = lambda e: one(e, " TransformComponent")["Transform Data"]["Translate"]
     expedition = {e["Name"]: e for e in district["Entities"].values()}
-    for part in ("Heavy line breech", "Heavy line inner runner", "Heavy line outer runner"):
+    mount = expedition["Expedition instruments"]
+    assert parent(mount) == expedition["Eye"]["Id"]
+    for part in ("Heavy line breech", "Heavy line inner runner", "Heavy line outer runner", "Armored forearm"):
         entity = expedition[part]
-        assert parent(entity) == expedition["Eye"]["Id"]
+        assert parent(entity) == mount["Id"]
         assert one(entity, "EditorMeshComponent")
         assert not any("Collider" in c["$type"] for c in components(entity))
     for key, entry in tree.items():

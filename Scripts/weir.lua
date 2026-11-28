@@ -18,6 +18,7 @@ function Weir:Restart()
 end
 
 function Weir:OnActivate()
+    self.grip = require("Scripts.railpose").new()
     self.eye = TransformBus.Event.GetParentId(self.entityId)
     self.body = TransformBus.Event.GetParentId(self.eye)
     self.pulseListener = { OnPressed = function() self:Pulse() end }
@@ -45,8 +46,10 @@ function Weir:FireHeavyLine()
     local hits = result.HitArray
     local finish = #hits > 0 and hits[1].Position or eye + aim * lineRange
     -- The two visible guides end at this camera-local point in the Weir prefab.
-    local near = eye + view:GetBasisX() * 0.197 + aim * 0.736 - view:GetBasisZ() * 0.119
+    local model = TransformBus.Event.GetWorldTM(self.entityId)
+    local near = model:GetTranslation() + model:GetBasisX()*0.220 + model:GetBasisY()*0.917 - model:GetBasisZ()*0.125
     self.lineCooldown = lineRecovery
+    self.grip:Fire()
     self:ShowHeavyLine(near, finish)
 end
 
@@ -80,6 +83,8 @@ end
 function Weir:OnTick(dt)
     self.lineCooldown = math.max(0, self.lineCooldown - dt)
     local p = CharacterControllerRequestBus.Event.GetBasePosition(self.body)
+    local grounded = CharacterGameplayRequestBus.Event.IsOnGround(self.body)
+    TransformBus.Event.SetLocalTranslation(self.entityId, self.grip:Step(p, grounded, dt))
     local onPad = false
     for _, pad in ipairs(pads) do
         if math.abs(p.x-pad.x) <= 0.95 and math.abs(p.y-pad.y) <= 0.95 and math.abs(p.z-pad.z) <= 0.45 then onPad = true end
