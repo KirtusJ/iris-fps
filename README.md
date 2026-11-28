@@ -50,3 +50,7 @@ python tools/air_scene.py check ../momentum-test/user/log/Game.log
 ```
 
 The test sends actions through the engine input bus and samples the PhysX capsule, ground contact and camera direction. It checks a straight jump, a camera turn with forward held, release to coast, steering on a fresh press, airborne braking and movement after landing. The playable build uses the regular controller.
+
+## Design library
+
+Start with [Iris Game Philosophy](docs/design/Iris%20-%20Game%20Philosophy.pdf) for campaign movement and equipment. The [design library](docs/design) keeps the volumes together so their relative PDF links resolve in a local checkout. The [findings companion](docs/design/Iris%20-%20Findings%20and%20Worked%20Examples.pdf) holds worked examples and playtest measurements. The [complete PDF bundle](docs/design/Iris%20and%20Iris%20Online%20Design%20Library.zip) and the [editable lore document](docs/design/Iris%20Lore%20and%20Continuity.docx) are also available here.
