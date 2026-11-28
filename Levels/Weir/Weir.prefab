@@ -4171,9 +4171,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
                     },
-                    "assetHint": "materials/slate.azmaterial"
+                    "assetHint": "materials/graphite.azmaterial"
                   }
                 }
               }
@@ -4231,9 +4231,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                      "guid": "{914BB681-B4AA-5D0C-810C-0915CBCC1E77}"
                     },
-                    "assetHint": "materials/blue.azmaterial"
+                    "assetHint": "materials/cobalt.azmaterial"
                   }
                 }
               }
@@ -4291,9 +4291,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                      "guid": "{718637A5-509C-5AAF-AB1E-59E4EB56C1F1}"
                     },
-                    "assetHint": "materials/chalk.azmaterial"
+                    "assetHint": "materials/ice.azmaterial"
                   }
                 }
               }
@@ -4351,9 +4351,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
                     },
-                    "assetHint": "materials/slate.azmaterial"
+                    "assetHint": "materials/graphite.azmaterial"
                   }
                 }
               }
@@ -4411,9 +4411,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
                     },
-                    "assetHint": "materials/slate.azmaterial"
+                    "assetHint": "materials/graphite.azmaterial"
                   }
                 }
               }
@@ -4471,9 +4471,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                      "guid": "{718637A5-509C-5AAF-AB1E-59E4EB56C1F1}"
                     },
-                    "assetHint": "materials/chalk.azmaterial"
+                    "assetHint": "materials/ice.azmaterial"
                   }
                 }
               }
@@ -4531,9 +4531,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                      "guid": "{914BB681-B4AA-5D0C-810C-0915CBCC1E77}"
                     },
-                    "assetHint": "materials/blue.azmaterial"
+                    "assetHint": "materials/cobalt.azmaterial"
                   }
                 }
               }
@@ -4591,9 +4591,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                      "guid": "{914BB681-B4AA-5D0C-810C-0915CBCC1E77}"
                     },
-                    "assetHint": "materials/blue.azmaterial"
+                    "assetHint": "materials/cobalt.azmaterial"
                   }
                 }
               }
@@ -4651,9 +4651,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
                     },
-                    "assetHint": "materials/slate.azmaterial"
+                    "assetHint": "materials/graphite.azmaterial"
                   }
                 }
               }
@@ -4716,9 +4716,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                      "guid": "{718637A5-509C-5AAF-AB1E-59E4EB56C1F1}"
                     },
-                    "assetHint": "materials/chalk.azmaterial"
+                    "assetHint": "materials/ice.azmaterial"
                   }
                 }
               }
@@ -4781,9 +4781,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
                     },
-                    "assetHint": "materials/slate.azmaterial"
+                    "assetHint": "materials/graphite.azmaterial"
                   }
                 }
               }
@@ -4846,9 +4846,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{B39A97CB-4A15-598E-8DB3-B70DEAEA4493}"
+                      "guid": "{914BB681-B4AA-5D0C-810C-0915CBCC1E77}"
                     },
-                    "assetHint": "materials/blue.azmaterial"
+                    "assetHint": "materials/cobalt.azmaterial"
                   }
                 }
               }
