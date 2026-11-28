@@ -4171,9 +4171,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
                     },
-                    "assetHint": "materials/graphite.azmaterial"
+                    "assetHint": "materials/gunmetal.azmaterial"
                   }
                 }
               }
@@ -4351,9 +4351,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
                     },
-                    "assetHint": "materials/graphite.azmaterial"
+                    "assetHint": "materials/gunmetal.azmaterial"
                   }
                 }
               }
@@ -4411,9 +4411,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
                     },
-                    "assetHint": "materials/graphite.azmaterial"
+                    "assetHint": "materials/gunmetal.azmaterial"
                   }
                 }
               }
@@ -4552,9 +4552,14 @@
           "Parent Entity": "Entity_[8001]",
           "Transform Data": {
             "Translate": [
-              0.231,
-              0.24,
-              -0.227
+              0.228,
+              0.305,
+              -0.19
+            ],
+            "Rotate": [
+              13,
+              0,
+              0
             ]
           }
         },
@@ -4562,69 +4567,9 @@
           "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
           "Id": 2,
           "NonUniformScale": [
-            0.135,
-            0.16,
-            0.113
-          ]
-        },
-        "Component_[3]": {
-          "$type": "AZ::Render::EditorMeshComponent",
-          "Id": 3,
-          "Controller": {
-            "Configuration": {
-              "ModelAsset": {
-                "assetId": {
-                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
-                  "subId": 284301017
-                },
-                "assetHint": "objects/_primitives/_box_1x1.azmodel"
-              }
-            }
-          }
-        },
-        "Component_[4]": {
-          "$type": "EditorMaterialComponent",
-          "Id": 4,
-          "Controller": {
-            "Configuration": {
-              "materials": {
-                "{}": {
-                  "MaterialAsset": {
-                    "assetId": {
-                      "guid": "{914BB681-B4AA-5D0C-810C-0915CBCC1E77}"
-                    },
-                    "assetHint": "materials/cobalt.azmaterial"
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "Entity_[8108]": {
-      "Id": "Entity_[8108]",
-      "Name": "Grip knuckles",
-      "Components": {
-        "Component_[1]": {
-          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
-          "Id": 1,
-          "Parent Entity": "Entity_[8001]",
-          "Transform Data": {
-            "Translate": [
-              0.232,
-              0.259,
-              -0.243
-            ]
-          }
-        },
-        "Component_[2]": {
-          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
-          "Id": 2,
-          "NonUniformScale": [
-            0.147,
-            0.095,
-            0.083
+            0.115,
+            0.133,
+            0.125
           ]
         },
         "Component_[3]": {
@@ -4662,6 +4607,71 @@
         }
       }
     },
+    "Entity_[8108]": {
+      "Id": "Entity_[8108]",
+      "Name": "Grip knuckles",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8001]",
+          "Transform Data": {
+            "Translate": [
+              0.228,
+              0.344,
+              -0.193
+            ],
+            "Rotate": [
+              12,
+              0,
+              12
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.155,
+            0.124,
+            0.081
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Entity_[8109]": {
       "Id": "Entity_[8109]",
       "Name": "Gauntlet cuff",
@@ -4672,14 +4682,14 @@
           "Parent Entity": "Entity_[8001]",
           "Transform Data": {
             "Translate": [
-              0.26,
-              0.205,
-              -0.256
+              0.265,
+              0.303,
+              -0.189
             ],
             "Rotate": [
-              29,
+              15,
               0,
-              18
+              20
             ]
           }
         },
@@ -4688,7 +4698,7 @@
           "Id": 2,
           "NonUniformScale": [
             0.151,
-            0.116,
+            0.056,
             0.085
           ]
         },
@@ -4737,14 +4747,14 @@
           "Parent Entity": "Entity_[8001]",
           "Transform Data": {
             "Translate": [
-              0.298,
-              0.142,
-              -0.306
+              0.296,
+              0.246,
+              -0.204
             ],
             "Rotate": [
-              29,
+              15,
               0,
-              18
+              20
             ]
           }
         },
@@ -4752,9 +4762,9 @@
           "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
           "Id": 2,
           "NonUniformScale": [
-            0.165,
-            0.215,
-            0.147
+            0.175,
+            0.245,
+            0.134
           ]
         },
         "Component_[3]": {
@@ -4781,9 +4791,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
                     },
-                    "assetHint": "materials/graphite.azmaterial"
+                    "assetHint": "materials/gunmetal.azmaterial"
                   }
                 }
               }
@@ -4802,14 +4812,14 @@
           "Parent Entity": "Entity_[8001]",
           "Transform Data": {
             "Translate": [
-              0.305,
-              0.146,
-              -0.245
+              0.314,
+              0.243,
+              -0.146
             ],
             "Rotate": [
-              29,
+              15,
               0,
-              18
+              20
             ]
           }
         },
@@ -4817,9 +4827,9 @@
           "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
           "Id": 2,
           "NonUniformScale": [
-            0.114,
-            0.175,
-            0.036
+            0.088,
+            0.25,
+            0.03
           ]
         },
         "Component_[3]": {
