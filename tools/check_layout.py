@@ -32,7 +32,7 @@ def source_reference(reference, source, sub_id=0):
     assert (ROOT / (source[0].upper() + source[1:])).is_file(), source
 
 
-def check_cooked_placeholder(path):
+def cooked_bounds(path):
     # O3DE's binary ObjectStream stores the model AABB as two named Vector3s.
     # Check the engine-space product: the source glTF itself is Y-up.
     model = path.read_bytes()
@@ -42,6 +42,11 @@ def check_cooked_placeholder(path):
         field = struct.pack(">I", zlib.crc32(name)) + vector3 + bytes([12])
         assert model.count(field) == 1, f"Expected one {name!r} Vector3 in {path}"
         bounds.append(struct.unpack_from(">fff", model, model.index(field) + len(field)))
+    return bounds
+
+
+def check_cooked_placeholder(path):
+    bounds = cooked_bounds(path)
     (xmin, ymin, zmin), (xmax, ymax, zmax) = bounds
     assert 0 <= zmin < 0.06 and 1.70 < zmax <= 1.78, f"Expected upright foot-origin mesh: {bounds}"
     assert all(-0.32 <= lo < 0 < hi <= 0.32 for lo, hi in ((xmin, xmax), (ymin, ymax)))
@@ -168,7 +173,8 @@ def main():
         products.extend(["scripts/irisbody.luac", "scripts/crownpatrol.luac"])
         for part in ("torsoblock", "thighblock", "shinblock", "bootblock"):
             products.extend([f"objects/irisbody/{part}.gltf.azmodel",
-                             f"objects/irisbody/{part}_lod0_uv0.gltf.azbuffer"])
+                             f"objects/irisbody/{part}_lod0_uv0.gltf.azbuffer",
+                             f"objects/irisbody/{part}_lod0_uv1.gltf.azbuffer"])
         products.extend(["objects/courtpeer.gltf.azmodel", "objects/courtpeer_lod0.gltf.azlod",
                          "objects/courtpeer_lod1.gltf.azlod"])
         products.extend(f"materials/{p.stem}.azmaterial" for p in (ROOT / "Materials").glob("*.material"))
@@ -189,6 +195,11 @@ def main():
         for product in products:
             assert (cache / product).stat().st_size > 0, product
         check_cooked_placeholder(cache / "objects/courtpeer.gltf.azmodel")
+        # In player space +Y is forward. Toes extend forward and the upper body sits aft of the eye.
+        boot, toe = cooked_bounds(cache / "objects/irisbody/bootblock.gltf.azmodel")
+        back, chest = cooked_bounds(cache / "objects/irisbody/torsoblock.gltf.azmodel")
+        assert -0.10 < boot[1] < 0 < 0.18 < toe[1], (boot, toe)
+        assert back[1] < -0.18 and chest[1] < 0.03, (back, chest)
     print(f"{path.stem}: {len(boxes)} matching meshes and colliders; checked controls, assets and routes")
 
 
