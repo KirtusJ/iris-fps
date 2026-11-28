@@ -66,9 +66,21 @@ function Weir:OnTick(dt)
     self.noticeTime = math.max(0, self.noticeTime - dt)
     local target = relays[self.stage]
     if target then DebugDrawRequestBus.Broadcast.DrawTextAtLocation(target + Vector3(0,0,0.7), "RELAY " .. self.stage, violet, 0) end
-    local objective = self.stage <= 2 and ("RELAY " .. self.stage .. " / 2") or (self.stage == 3 and "REACH THE CROWN" or "EXPEDITION COMPLETE")
-    local hint = self.noticeTime > 0 and self.notice or (p.z < 1.5 and "Follow the striped steps on the east side." or "Blue pads recharge the scanner. The west overlook is optional.")
-    DebugDrawRequestBus.Broadcast.DrawTextOnScreen(objective .. "     SCANNER " .. self.charge .. " / 1     E  PULSE\n" .. hint, white, 0)
+    local objective = self.stage <= 2 and ("RELAY " .. self.stage .. "/2") or "CROWN"
+    local status = self.stage == 4 and "WEIR OPEN   R RESTART" or (objective .. "  E PULSE  " .. self.charge .. "/1")
+    local hint = self.noticeTime > 0 and self.notice or
+        (p.z < 1.5 and "East steps lead back up." or "Blue pads refill. West overlook optional.")
+    -- The stock DebugDraw overlay uses a fixed font size and left margin.
+    local lines = {status, ""}
+    for word in hint:gmatch("%S+") do
+        local line = lines[#lines]
+        if #line + #word + 1 > 23 then
+            lines[#lines+1] = word
+        else
+            lines[#lines] = line == "" and word or (line .. " " .. word)
+        end
+    end
+    DebugDrawRequestBus.Broadcast.DrawTextOnScreen(table.concat(lines,"\n"), white, 0)
 end
 
 function Weir:OnDeactivate()
