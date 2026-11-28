@@ -1,0 +1,70 @@
+-- Appended to a scratch copy of the expedition by the live QA runner.
+local productionTick = Weir.OnTick
+local function input(name, down, value)
+    local id = InputEventNotificationId(name)
+    if down then InputEventNotificationBus.Event.OnPressed(id, value or 1)
+    else InputEventNotificationBus.Event.OnReleased(id, 0) end
+end
+local function angle(a) return math.atan(math.sin(a), math.cos(a)) end
+local function aim(self, v)
+    local f = TransformBus.Event.GetWorldTM(self.eye):GetBasisY()
+    local yaw = angle(math.atan(v.x,v.y)-math.atan(f.x,f.y))
+    local pitch = math.atan(v.z,math.sqrt(v.x*v.x+v.y*v.y))-math.asin(math.max(-1,math.min(1,f.z)))
+    if math.abs(yaw) > 0.005 then input("MouseX",true,yaw/0.0025) end
+    if math.abs(pitch) > 0.005 then input("MouseY",true,-pitch/0.0025) end
+    return math.abs(yaw)<0.07 and math.abs(pitch)<0.07
+end
+local function route(self, p, x, y)
+    local v=Vector3(x-p.x,y-p.y,0)
+    if v:GetLength()<0.42 then input("Forward",false); return true end
+    if aim(self,v) then input("Forward",true) else input("Forward",false) end
+end
+function Weir:OnTick(dt)
+    productionTick(self,dt)
+    self.clock=(self.clock or 0)+dt
+    local n=self.step or 1
+    if self.clock<0.8 or n>18 then return end
+    local p=CharacterControllerRequestBus.Event.GetBasePosition(self.body)
+    local done=false
+    if n==1 then input("Pulse",true);done=self.charge==0 and self.stage==1
+    elseif n==2 then done=route(self,p,0,-10) and self.charge==1
+    elseif n==3 or n==9 then
+        local target=relays[n==3 and 1 or 2]
+        if aim(self,target-TransformBus.Event.GetWorldTranslation(self.eye)) then
+            input("Pulse",true); done=self.stage==(n==3 and 2 or 3)
+        end
+    elseif n==4 then done=route(self,p,0,-3)
+    elseif n==5 then done=p.z<0.2 and CharacterGameplayRequestBus.Event.IsOnGround(self.body)
+    elseif n==6 then done=route(self,p,6,-2.8)
+    elseif n==7 then done=route(self,p,6,9) and p.z>2.2
+    elseif n==8 then done=route(self,p,1.3,10) and self.charge==1
+    elseif n==10 then done=route(self,p,0,13)
+    elseif n==11 then done=route(self,p,-5.2,13) and self.quiet
+    elseif n==12 then done=route(self,p,0,13)
+    elseif n==13 then done=route(self,p,0,23) and self.stage==4
+    elseif n==14 then input("Reset",true);done=self.stage==1
+    elseif n==15 then
+        if p.y < -4.98 then
+            if aim(self, Vector3(0,1,0)) then input("Forward",true) end
+        else input("Jump",true); done=true end
+    elseif n==16 then
+        if p.z>2.65 and not CharacterGameplayRequestBus.Event.IsOnGround(self.body) then
+            input("Forward",false)
+            if aim(self,relays[1]-TransformBus.Event.GetWorldTranslation(self.eye)) then
+                input("Pulse",true); done=self.stage==2
+            end
+        end
+    elseif n==17 then
+        done=CharacterGameplayRequestBus.Event.IsOnGround(self.body) and p.y>-2 and p.z>2.2
+    elseif n==18 then
+        input("Reset",true); done=self.stage==1 and self.charge==1
+    end
+    if done then
+        Debug.Log(string.format("WEIR_CHECK %d %.2f %.2f %.2f stage=%d charge=%d",n,p.x,p.y,p.z,self.stage,self.charge))
+        self.step=n+1
+        if n==18 then Debug.Log("WEIR_ROUTE_COMPLETE") end
+    elseif self.clock>(self.nextReport or 5) then
+        self.nextReport=self.clock+5
+        Debug.Log(string.format("WEIR_WAIT %d %.2f %.2f %.2f",n,p.x,p.y,p.z))
+    end
+end

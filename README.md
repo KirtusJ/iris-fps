@@ -6,6 +6,10 @@ The upper walk crosses a gap. A fall leads to a lower channel with a recharge pa
 
 **Spillway** remains available as the original movement test. Enter `LoadLevel spillway` in the game console to visit it, or `LoadLevel weir` to return.
 
+### Expedition playtest
+
+To replay the route, run `python tools/air_scene.py prepare ../weir-test --expedition` from this checkout. Build and launch that scratch project with its own `tools/play.py`. The driver sends ordinary input actions and reads the live PhysX capsule and mission state. Look for `WEIR_ROUTE_COMPLETE` in the game log. The first pass spends a charge on a miss, takes the lower stairs, visits the west overlook and reaches the crown. The second pass turns and uses the scanner in flight, lands on the upper walk, then restarts.
+
 ## Controls
 
 Walk with WASD, look with the mouse or arrow keys, and jump with Space. R returns you to spawn.

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TRIALS = ("straight", "look_held", "look_release", "steer", "brake", "ground_after")
 
 
-def prepare(destination):
+def prepare(destination, expedition=False):
     destination = destination.resolve()
     if destination.exists():
         raise ValueError(f"choose a new directory for the test project: {destination}")
@@ -22,14 +22,18 @@ def prepare(destination):
             target = destination / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, target)
-    (destination / "autoexec.cfg").write_text("LoadLevel spillway\n", encoding="utf-8")
-    script = destination / "Scripts/walk.lua"
-    source = script.read_text(encoding="utf-8")
-    if not source.rstrip().endswith("return Walk"):
-        raise ValueError("controller must export Walk")
-    probe = (ROOT / "tools/air_scene_probe.test").read_text(encoding="utf-8")
-    script.write_text(source.rstrip().removesuffix("return Walk") + probe + "\nreturn Walk\n",
-                      encoding="utf-8")
+    level, module, export, probe_name = (
+        ("weir", "weir", "Weir", "weir_scene.test") if expedition else
+        ("spillway", "walk", "Walk", "air_scene_probe.test")
+    )
+    (destination / "autoexec.cfg").write_text(f"LoadLevel {level}\n", encoding="utf-8")
+    script = destination / "Scripts" / (module + ".lua")
+    source = script.read_text(encoding="utf-8").rstrip()
+    end = "return " + export
+    if not source.endswith(end):
+        raise ValueError(f"{module} must export {export}")
+    probe = (ROOT / "tools" / probe_name).read_text(encoding="utf-8")
+    script.write_text(source.removesuffix(end) + probe + "\n" + end + "\n", encoding="utf-8")
     print(f"Test project ready in {destination}")
 
 
@@ -89,10 +93,12 @@ def check(log):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("prepare").add_argument("destination", type=Path)
+    prep = commands.add_parser("prepare")
+    prep.add_argument("destination", type=Path)
+    prep.add_argument("--expedition", action="store_true")
     commands.add_parser("check").add_argument("log", type=Path)
     args = parser.parse_args()
     if args.command == "prepare":
-        prepare(args.destination)
+        prepare(args.destination, args.expedition)
     else:
         check(args.log)
