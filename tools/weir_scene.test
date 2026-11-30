@@ -1,6 +1,12 @@
 -- Appended to a scratch copy of the expedition by the live QA runner.
 local productionTick = Weir.OnTick
 local showLine = Weir.ShowHeavyLine
+local showImpact = Weir.ShowImpact
+function Weir:ShowImpact(finish)
+    showImpact(self,finish)
+    self.testImpacts = (self.testImpacts or 0) + 1
+    self.impactPoint = finish
+end
 function Weir:ShowHeavyLine(near, finish)
     showLine(self, near, finish)
     self.testShots = (self.testShots or 0) + 1
@@ -89,6 +95,7 @@ function Weir:OnTick(dt)
             if aim(self,Vector3(0,.22,-1)) then
                 input("HeavyLine",true)
                 assert(self.testShots==1 and math.abs(self.testHit.z-2.4)<.02, "line must stop at the start deck")
+                assert(self.testImpacts==1 and (self.testHit-self.impactPoint):GetLength()<.001, "deck contact must flash at the trace endpoint")
                 InputEventNotificationBus.Event.OnHeld(InputEventNotificationId("HeavyLine"),1)
                 input("HeavyLine",false);input("HeavyLine",true);input("HeavyLine",false)
                 assert(self.testShots==1, "recovery must reject the second press")
@@ -99,6 +106,7 @@ function Weir:OnTick(dt)
                 input("HeavyLine",true);input("HeavyLine",false)
                 local span=(self.testHit-TransformBus.Event.GetWorldTranslation(self.eye)):GetLength()
                 assert(self.testShots==2 and math.abs(span-45)<.02, "unobstructed line must stop at its range")
+                assert(self.testImpacts==1, "open sky must not produce a surface flash")
                 assert(self.stage==1 and self.charge==1, "heavy line changed scanner or relay state")
                 Debug.Log(string.format("WEIR_LINE_SKY %.3f",span))
             end

@@ -59,10 +59,11 @@ function Weir:FireHeavyLine()
     local result = scene:QueryScene(ray)
     local hits = result.HitArray
     local nearest, finish = lineRange, eye + aim * lineRange
+    local surface
     for i = 1, #hits do
         local hit = hits[i]
-        if hit.EntityId ~= self.body and not self.kit:IsWornRegion(hit.EntityId) and hit.Distance < nearest then
-            nearest, finish = hit.Distance, hit.Position
+        if hit.EntityId ~= self.body and not self.kit:IsWornRegion(hit.EntityId) and hit.Distance <= nearest then
+            nearest, finish, surface = hit.Distance, hit.Position, hit.EntityId
         end
     end
     -- The two visible guides end at this camera-local point in the Weir prefab.
@@ -71,10 +72,14 @@ function Weir:FireHeavyLine()
     self.lineCooldown = lineRecovery
     self.grip:Fire()
     self:ShowHeavyLine(near, finish)
+    if surface then self:ShowImpact(finish) end
 end
 
 function Weir:ShowHeavyLine(near, finish)
     DebugDrawRequestBus.Broadcast.DrawLineLocationToLocation(near, finish, Color(0.34,0.80,1,1), 0.22)
+end
+
+function Weir:ShowImpact(finish)
     DebugDrawRequestBus.Broadcast.DrawSphereAtLocation(finish, 0.09, Color(0.85,0.96,1,1), 0.22)
 end
 
