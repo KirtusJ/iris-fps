@@ -41,3 +41,4 @@ jobs:
         run: |
           python3 tools/check_layout.py --cache linux
           lua5.4 tools/controller.test
+          lua5.4 tools/pin_flight.test

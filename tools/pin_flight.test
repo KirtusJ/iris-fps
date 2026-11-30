@@ -1,0 +1,40 @@
+-- Integrate the production projectile across a stalled frame and a subdivided frame.
+-- The scene fixture separately checks what live PhysX reports for each query.
+local point = {}
+point.__index = point
+local function at(x) return setmetatable({x=x},point) end
+function point.__sub(a,b) return at(a.x-b.x) end
+function point:GetLength() return math.abs(self.x) end
+function Vector3(x) return at(x) end
+function Color() return {} end
+DebugDrawRequestBus={Broadcast={DrawSphereAtLocation=function() end}}
+
+local Weir=dofile("Scripts/weir.lua")
+local function trial(frames,wall)
+    local scene=setmetatable({pins={{shot=1,travel=0,position=at(0),direction=1}}},{__index=Weir})
+    function scene:TraceFromEye(origin,direction,length)
+        assert(direction==1 and length>0)
+        local nextX=origin.x+length
+        if wall and origin.x<=wall and wall<=nextX then return at(wall),"wall" end
+        return at(nextX)
+    end
+    function scene:EndPin(pin,position,surface)
+        assert(not self.result,"duplicate impact")
+        self.result={distance=pin.travel,x=position.x,contact=surface}
+    end
+    for _,frame in ipairs(frames) do scene:AdvancePins(frame) end
+    assert(#scene.pins==0 and scene.result)
+    return scene.result
+end
+
+local fine={}
+for i=1,256 do fine[i]=1/128 end
+for _,frames in ipairs({{2},fine}) do
+    for _,case in ipairs({{wall=.01,stop=.01},{wall=11.37,stop=11.37},
+                          {wall=36,stop=36},{wall=36.01,stop=36},{stop=36}}) do
+        local result=trial(frames,case.wall)
+        assert(math.abs(result.distance-case.stop)<1e-8 and math.abs(result.x-case.stop)<1e-8)
+        assert((result.contact=="wall")==(case.wall==case.stop))
+    end
+end
+print("Pin travel, first contact and range agree across frame partitions.")

@@ -12,6 +12,8 @@ The placeholder railgun rests on the blue rack ahead of the starting position. A
 
 One enemy placeholder stands on the west overlook. The other patrols across the bright terminal dais behind the eastern crown upright. Both use the slate body and pale rim, with a wider inward edge at distance. The upright cuts off the outline and stops the railgun trace. R returns the patrol to its starting end.
 
+On this feature branch the white rack to your left on the starting terrace holds a second weapon, the placeholder pin gun. Face either rack and press **F**. The last weapon collected becomes active. Once you carry both, press **Q** to switch. Left-click fires once per press. Aim ahead of a crossing target with the pin. Its pale point travels at 24 m/s for up to 36 metres, and the first surface it meets stops it. One pin hit disables the crown emitter. The pin has unlimited test ammunition and a 0.9-second recovery. Switching weapons preserves the recovery and any pin already in flight. **R** clears shots in flight and returns both weapons to their racks.
+
 The lower-channel rack holds one complete field suit. Face it and press **F** to put it on. The first test set has a sealed helmet, a straight plated jacket, covered gloves and boots, and pale bands across dark joints. Look down while running or jumping to see the armored legs follow your stride. The suit has one equipped state and regional hitboxes. **R** returns the complete suit and the railgun to their racks.
 
 The upper walk crosses a gap. A fall leads to a lower channel with a recharge pad and striped recovery stairs. The west overlook is an optional quiet detour. There is no time limit. **R** restarts the expedition. The scanner and stationary relay proxies are provisional.
@@ -25,6 +27,8 @@ On this branch, the moving crown placeholder can fire back. Inside 11 metres, wa
 Iris starts with 100 health. The full field suit supplies 40 protection. Each pulse takes up to 25 points, spending protection first. The HUD shows both pools. The suit stays fitted when its protection runs out. Losing the last point of health returns you to the southern terrace and resets the expedition. These encounter settings are provisional. The Windows release linked above predates this branch.
 
 To replay the damage checks, run `python tools/air_scene.py prepare ../weir-contact-test --damage`, then build and launch the scratch project with its own `tools/play.py`. A passing run writes `WEIR_DAMAGE_COMPLETE` to the game log. [Encounter measurements](docs/playtests/Weir-contact-damage.json)
+
+To check the pin in the live scene, prepare a scratch project with `python tools/air_scene.py prepare ../weir-pin-test --pin`. Build and launch it the same way. The fixture checks the racks, weapon switching, patrol crossings, cover, range and reset. A passing run writes `WEIR_PIN_COMPLETE` to the game log.
 
 To replay the route, run `python tools/air_scene.py prepare ../weir-test --expedition` from this checkout. Build and launch that scratch project with its own `tools/play.py`. The driver sends ordinary input actions and reads the live PhysX capsule and mission state. Look for `WEIR_ROUTE_COMPLETE` in the game log. The first pass spends a charge on a miss, takes the lower stairs, visits the west overlook and reaches the crown. The second pass turns and uses the scanner in flight, lands on the upper walk, then restarts.
 

@@ -135,6 +135,12 @@ def main():
     assert parent(mount) == expedition["Eye"]["Id"]
     gun = expedition["Field railgun"]
     assert parent(gun) == expedition["Railgun rack"]["Id"]
+    pin = expedition["Field pin"]
+    assert parent(pin) == expedition["Pin rack"]["Id"]
+    for name in ("Pin grip","Pin housing","Pin white spine","Pin stem","Pin tip"):
+        part = expedition[name]
+        assert parent(part) == pin["Id"] and one(part,"EditorMeshComponent")
+        assert not any("Collider" in c["$type"] for c in components(part))
     assert parent(expedition["Armored forearm"]) == mount["Id"]
     suit = expedition["Field suit"]
     assert parent(suit) == expedition["Armor rack"]["Id"]
@@ -176,6 +182,9 @@ def main():
     assert line.find(".//Class[@field='Input Name']").get("value") == "mouse_button_left"
     collect = next(g for g in bindings.findall(".//Class[@name='InputEventGroup']") if g.find("Class[@field='Event Name']").get("value") == "Collect")
     assert collect.find(".//Class[@field='Input Name']").get("value") == "keyboard_key_alphanumeric_F"
+    switch = next(g for g in bindings.findall(".//Class[@name='InputEventGroup']")
+                  if g.find("Class[@field='Event Name']").get("value") == "SwitchWeapon")
+    assert switch.find(".//Class[@field='Input Name']").get("value") == "keyboard_key_alphanumeric_Q"
     assert {"Forward", "Back", "Left", "Right", "Jump", "Reset", "MouseX", "MouseY"} <= actions
     brake = next(group for group in bindings.findall(".//Class[@name='InputEventGroup']")
                  if group.find("Class[@field='Event Name']").get("value") == "Brake")

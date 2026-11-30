@@ -1,0 +1,130 @@
+-- Scripted inputs exercise the normal rack, trigger, view and PhysX scene.
+local gameTick, endPin=Weir.OnTick,Weir.EndPin
+local function tap(name,value)
+    local input=InputEventNotificationId(name)
+    InputEventNotificationBus.Event.OnPressed(input,value or 1)
+    InputEventNotificationBus.Event.OnReleased(input,0)
+end
+local function place(self,x,y)
+    CharacterControllerRequestBus.Event.SetBasePosition(self.body,Vector3(x,y,2.42))
+end
+local function look(self,point)
+    local view=TransformBus.Event.GetWorldTM(self.eye)
+    local d=(point-view:GetTranslation()):GetNormalized()
+    local f=view:GetBasisY():GetNormalized()
+    local yaw=math.atan(d.x,d.y)-math.atan(f.x,f.y)
+    yaw=math.atan(math.sin(yaw),math.cos(yaw))
+    local pitch=math.asin(d.z)-math.asin(f.z)
+    if math.abs(yaw)>.001 then tap("MouseX",yaw/.0025) end
+    if math.abs(pitch)>.001 then tap("MouseY",-pitch/.0025) end
+    return math.abs(yaw)<.008 and math.abs(pitch)<.008
+end
+local function phase(self,name)
+    self.testPhase,self.age=name,0
+    Debug.Log("WEIR_PIN_TEST "..name)
+end
+local function visible(item,expected)
+    for i=1,#item.parts do assert(RenderMeshComponentRequestBus.Event.GetVisibility(item.parts[i])==expected,item.name.." visibility") end
+end
+function Weir:EndPin(pin,point,surface)
+    self.resolved={shot=pin.shot,travel=pin.travel,point=point,
+        contact=surface and GameEntityContextRequestBus.Broadcast.GetEntityName(surface) or "clear"}
+    endPin(self,pin,point,surface)
+end
+
+function Weir:OnTick(dt)
+    gameTick(self,dt)
+    if self.testPhase=="done" or not self.kit or not self.emitter then return end
+    self.age=(self.age or 0)+dt
+    local kit=self.kit
+    assert(kit.pin,"pin station missing")
+    assert(self.age<10,"timeout in "..tostring(self.testPhase))
+    local x=TransformBus.Event.GetWorldTranslation(self.emitter).x
+    local left=self.lastPatrolX and x<self.lastPatrolX
+    self.lastPatrolX=x
+    if not self.testPhase and self.age>.6 then
+        tap("HeavyLine");tap("SwitchWeapon")
+        assert(self.shots==0 and not kit.active)
+        place(self,-2.1,-9.8)
+        phase(self,"pin rack")
+    elseif self.testPhase=="pin rack" and self.age>.2 then
+        tap("Collect");tap("SwitchWeapon")
+        assert(kit.pin.equipped and kit.active==kit.pin and not kit.railgun.equipped)
+        visible(kit.pin,true)
+        assert(TransformBus.Event.GetParentId(kit.pin.mesh)==self.entityId)
+        place(self,1.35,-9.8)
+        phase(self,"rail rack")
+    elseif self.testPhase=="rail rack" and self.age>.2 then
+        tap("Collect");visible(kit.pin,false);visible(kit.railgun,true)
+        assert(kit.active==kit.railgun)
+        tap("SwitchWeapon");visible(kit.pin,true);visible(kit.railgun,false)
+        place(self,0,12.75)
+        phase(self,"crossing out")
+    elseif self.testPhase=="crossing out" or self.testPhase=="crossing in" then
+        local view=TransformBus.Event.GetWorldTM(self.eye)
+        local target=Vector3(0,24.85,3.4)
+        if not look(self,target) or self.lineCooldown>0 then return end
+        local _,now=self:TraceFromEye(view:GetTranslation(),view:GetBasisY():GetNormalized(),36)
+        local leaving=self.testPhase=="crossing out"
+        local ready=leaving and left and math.abs(x)<.15 and now==self.emitter
+            or not leaving and left and x>.94 and x<1.12 and now~=self.emitter
+        if ready then
+            self.launchX=x
+            tap("HeavyLine")
+            assert(#self.pins==1 and self.emitterHits==0)
+            self.pendingId=self.pins[1].shot
+            tap("HeavyLine");tap("SwitchWeapon");tap("HeavyLine")
+            assert(self.shots==self.pendingId and kit.active==kit.railgun,"switch bypassed recovery")
+            tap("SwitchWeapon")
+            phase(self,leaving and "expect miss" or "expect contact")
+        end
+    elseif self.testPhase=="expect miss" or self.testPhase=="expect contact" then
+        if self.resolved and self.resolved.shot==self.pendingId then
+            local miss=self.testPhase=="expect miss"
+            assert(self.resolved.contact==(miss and "North sill" or "Crown placeholder"),self.resolved.contact)
+            assert(self.emitterHits==(miss and 0 or 2))
+            assert(self.age>.32 and self.resolved.travel>10)
+            Debug.Log(string.format("WEIR_PIN_CROSS launch_x=%.3f contact_x=%.3f elapsed=%.3f travel=%.3f first=%s",
+                self.launchX,x,self.age,self.resolved.travel,self.resolved.contact))
+            if miss then phase(self,"crossing in")
+            else place(self,1.3,18.25);phase(self,"upright") end
+        end
+    elseif self.testPhase=="upright" then
+        if self.lineCooldown==0 and look(self,Vector3(3.39,24.85,3.4)) then
+            tap("HeavyLine");self.pendingId=self.shots
+            phase(self,"stopped")
+        end
+    elseif self.testPhase=="stopped" and self.resolved.shot==self.pendingId then
+        assert(self.resolved.contact=="Terminal upright 2.8")
+        assert(self.resolved.point.y<=22.68 and self.resolved.travel>3 and #self.pins==0)
+        place(self,0,25.36)
+        phase(self,"inside muzzle reach")
+    elseif self.testPhase=="inside muzzle reach" and self.lineCooldown==0 then
+        if look(self,Vector3(0,32,4)) then
+            tap("HeavyLine")
+            assert(#self.pins==0 and self.resolved.shot==self.shots and self.resolved.travel==0)
+            assert(self.resolved.contact=="North sill" and self.resolved.point.y<=25.751)
+            place(self,0,12.75)
+            phase(self,"sky")
+        end
+    elseif self.testPhase=="sky" and self.lineCooldown==0 then
+        if look(self,Vector3(0,20,30)) then
+            tap("HeavyLine");self.expiring=self.shots
+            phase(self,"overlap")
+        end
+    elseif self.testPhase=="overlap" and self.lineCooldown==0 then
+        assert(#self.pins==1)
+        tap("HeavyLine");assert(#self.pins==2,"second pin did not enter flight")
+        phase(self,"range")
+    elseif self.testPhase=="range" and self.resolved.shot==self.expiring then
+        assert(self.resolved.contact=="clear" and math.abs(self.resolved.travel-36)<.001 and #self.pins==1)
+        tap("Reset")
+        assert(#self.pins==0 and self.shots==0 and not kit.active and self.emitterHits==0)
+        for _,item in ipairs({kit.pin,kit.railgun}) do
+            assert(not item.equipped and TransformBus.Event.GetParentId(item.mesh)==item.rack)
+            visible(item,true)
+        end
+        phase(self,"done")
+        Debug.Log("WEIR_PIN_COMPLETE")
+    end
+end
