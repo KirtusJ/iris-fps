@@ -1,0 +1,33 @@
+{
+  "build": "0d15cf5684159b5ef3fbec57be8d02a8a1818ceb",
+  "windows_package_run": 46385791249,
+  "sha256": "sha256:2b72ece90b879fab8ff638e8ead935726e48bcbecd652daca09ec7ae865741b7",
+  "session": "suit-weir-1796029344",
+  "method": "Packaged Windows Vulkan launcher, instrumented route driving the gameplay input bus. PhysX rays targeted the expected display or wearer joints.",
+  "milestones": 18,
+  "hitboxes": {
+    "rack": 13,
+    "worn": 13,
+    "reset": 13
+  },
+  "jump_height_at_capture_m": 0.71,
+  "rapid_fire": "16 accepted shots across 76 presses in 9.65 seconds.",
+  "camera_test": "Paired 960 x 529 frames at each angle with the same camera pose and railgun. Toggled only the visible suit meshes. Percentage counts pixels with a change greater than 14 in at least one 8-bit RGB channel. The center sample spans 7 x 7 pixels.",
+  "camera": {
+    "horizon": {
+      "change_pct": 0.011,
+      "central_third_pct": 0.011,
+      "reticle_area_changed_px": 0
+    },
+    "slope": {
+      "change_pct": 0.004,
+      "central_third_pct": 0.0,
+      "reticle_area_changed_px": 0
+    },
+    "feet": {
+      "change_pct": 8.807,
+      "central_third_pct": 21.93,
+      "reticle_area_changed_px": 0
+    }
+  }
+}

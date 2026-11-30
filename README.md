@@ -2,7 +2,7 @@
 
 A single-player first-person expedition. Carry your momentum across Weir’s broken upper walk, or drop into the channel to recharge before the climb to the crown.
 
-[Download Weir for Windows x64](https://github.com/KirtusJ/iris-fps/releases/tag/playtest-weir-2026-11-28) · [Playtest films and measurements](docs/playtests/README.md) · [Design library](#design-library) · [Iris Online](https://github.com/KirtusJ/iris-online)
+[Download Weir for Windows x64](https://github.com/KirtusJ/iris-fps/releases/tag/playtest-weir-2026-11-30) · [Playtest films and measurements](docs/playtests/README.md) · [Design library](#design-library) · [Iris Online](https://github.com/KirtusJ/iris-online)
 
 ## Weir
 
