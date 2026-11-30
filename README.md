@@ -20,6 +20,12 @@ The upper walk crosses a gap. A fall leads to a lower channel with a recharge pa
 
 ### Expedition playtest
 
+On this branch, the moving crown placeholder can fire back. Inside 11 metres, watch for **CROWN CHARGING**. Its amber pulse aims at the spot where it first saw you. Move off that line during the 0.85-second charge, break sight behind an upright, or land two railgun hits to disable it. The west overlook placeholder stays passive.
+
+Iris starts with 100 health. The full field suit supplies 40 protection. Each pulse takes up to 25 points, spending protection first. The HUD shows both pools. The suit stays fitted when its protection runs out. Losing the last point of health returns you to the southern terrace and resets the expedition. These encounter settings are provisional. The Windows release linked above predates this branch.
+
+To replay the damage checks, run `python tools/air_scene.py prepare ../weir-contact-test --damage`, then build and launch the scratch project with its own `tools/play.py`. A passing run writes `WEIR_DAMAGE_COMPLETE` to the game log. [Encounter measurements](docs/playtests/Weir-contact-damage.json)
+
 To replay the route, run `python tools/air_scene.py prepare ../weir-test --expedition` from this checkout. Build and launch that scratch project with its own `tools/play.py`. The driver sends ordinary input actions and reads the live PhysX capsule and mission state. Look for `WEIR_ROUTE_COMPLETE` in the game log. The first pass spends a charge on a miss, takes the lower stairs, visits the west overlook and reaches the crown. The second pass turns and uses the scanner in flight, lands on the upper walk, then restarts.
 
 ## Controls

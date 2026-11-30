@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TRIALS = ("straight", "look_held", "look_release", "steer", "brake", "ground_after")
 
 
-def prepare(destination, expedition=False, hops=False, strafes=False):
+def prepare(destination, expedition=False, hops=False, strafes=False, damage=False):
     destination = destination.resolve()
     if destination.exists():
         raise ValueError(f"choose a new directory for the test project: {destination}")
@@ -30,6 +30,8 @@ def prepare(destination, expedition=False, hops=False, strafes=False):
         level, module, export, probe_name = "weir", "walk", "Walk", "hop_scene.test"
     if strafes:
         level, module, export, probe_name = "weir", "walk", "Walk", "strafe_scene.test"
+    if damage:
+        level, module, export, probe_name = "weir", "weir", "Weir", "weir_damage.test"
     (destination / "autoexec.cfg").write_text(f"LoadLevel {level}\n", encoding="utf-8")
     script = destination / "Scripts" / (module + ".lua")
     source = script.read_text(encoding="utf-8").rstrip()
@@ -103,9 +105,10 @@ if __name__ == "__main__":
     trial.add_argument("--expedition", action="store_true")
     trial.add_argument("--hops", action="store_true")
     trial.add_argument("--strafes", action="store_true")
+    trial.add_argument("--damage", action="store_true")
     commands.add_parser("check").add_argument("log", type=Path)
     args = parser.parse_args()
     if args.command == "prepare":
-        prepare(args.destination, args.expedition, args.hops, args.strafes)
+        prepare(args.destination, args.expedition, args.hops, args.strafes, args.damage)
     else:
         check(args.log)

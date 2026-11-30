@@ -1,0 +1,97 @@
+-- Arrange positions in the live level. The patrol, queries, input, inventory
+-- and health transitions all run through the production game.
+local productionTick = Weir.OnTick
+local function tap(name)
+    local id=InputEventNotificationId(name)
+    InputEventNotificationBus.Event.OnPressed(id,1)
+    InputEventNotificationBus.Event.OnReleased(id,0)
+end
+local function place(self,x,y,z)
+    CharacterControllerRequestBus.Event.SetBasePosition(self.body,Vector3(x,y,z))
+end
+local function phase(self,name)
+    self.trial,self.trialAge=name,0
+    Debug.Log("WEIR_DUEL_TEST "..name)
+end
+function Weir:OnTick(dt)
+    productionTick(self,dt)
+    if self.trial=="done" or not self.kit or not self.emitter then return end
+    self.trialAge=(self.trialAge or 0)+dt
+    if self.trial then assert(self.trialAge<12,"timeout in "..self.trial) end
+    if not self.trial and self.trialAge>.8 then
+        assert(self.health==100 and self.protection==0)
+        place(self,0,20,2.42)
+        phase(self,"exposed")
+    elseif self.trial=="exposed" and self.health<100 then
+        assert(self.health==75 and self.contacts==1)
+        phase(self,"dodge")
+    elseif self.trial=="dodge" and self.lockPoint then
+        InputEventNotificationBus.Event.OnPressed(InputEventNotificationId("Right"),1)
+        phase(self,"clear")
+    elseif self.trial=="clear" and self.trialAge>.40 and not self.releasedStrafe then
+        InputEventNotificationBus.Event.OnReleased(InputEventNotificationId("Right"),0)
+        self.releasedStrafe=true
+    elseif self.trial=="clear" and self.trialAge>1.2 then
+        local feet=CharacterControllerRequestBus.Event.GetBasePosition(self.body)
+        assert(feet.x>1.5 and self.health==75 and self.contacts==1 and not self.lockPoint)
+        tap("Reset")
+        place(self,4.6,-2.7,.02)
+        phase(self,"suit")
+    elseif self.trial=="suit" and self.trialAge>.25 then
+        tap("Collect")
+        assert(self.kit.armor.equipped and self.protection==40 and self.health==100)
+        place(self,0,20,2.42)
+        phase(self,"armor")
+    elseif self.trial=="armor" and self.contacts==1 then
+        assert(self.protection==15 and self.health==100)
+        phase(self,"spill")
+    elseif self.trial=="spill" and self.contacts==2 then
+        assert(self.protection==0 and self.health==90 and self.kit.armor.equipped)
+        phase(self,"depleted")
+    elseif self.trial=="depleted" and self.contacts==3 then
+        assert(self.protection==0 and self.health==65 and self.kit.armor.equipped)
+        phase(self,"defeat")
+    elseif self.trial=="defeat" and self.contacts==0 then
+        local feet=CharacterControllerRequestBus.Event.GetBasePosition(self.body)
+        assert(self.health==100 and self.protection==0 and not self.kit.armor.equipped and feet.y < -10)
+        assert(self.stage==1 and self.emitterHits==0)
+        place(self,1.35,-9.75,2.42)
+        phase(self,"collect rail")
+    elseif self.trial=="collect rail" and self.trialAge>.25 then
+        tap("Collect")
+        assert(self.kit.railgun.equipped)
+        place(self,2.8,22.32,2.42)
+        phase(self,"cover")
+    elseif self.trial=="cover" then
+        -- The upright separates the shooter from the tip of the next pulse.
+        -- Only count consecutive samples for which the actual first hit is cover.
+        local origin=TransformBus.Event.GetWorldTranslation(self.emitter)
+        local d=Vector3(2.8,22.32,3.42)-origin
+        local _,surface=self:Trace(origin,d:GetNormalized(),11,self.emitter,false)
+        local covered=surface and GameEntityContextRequestBus.Broadcast.GetEntityName(surface)=="Terminal upright 2.8"
+        if covered and not self.lockPoint then self.coverTime=(self.coverTime or 0)+dt else self.coverTime=0 end
+        if self.coverTime>.32 then
+            assert(self.health==100)
+            place(self,0,20,2.42)
+            -- Fix pitch once. Space and time the shots, independent of patrol position.
+            InputEventNotificationBus.Event.OnPressed(InputEventNotificationId("MouseY"),math.rad(8)/.0025)
+            self.nextTestShot=.24
+            phase(self,"counterfire")
+        end
+    elseif self.trial=="counterfire" then
+        if self.trialAge>=self.nextTestShot then
+            tap("HeavyLine")
+            self.nextTestShot=self.trialAge+.51
+        end
+        if self.emitterHits==2 then
+            self.afterDisable=self.health
+            phase(self,"offline")
+        end
+    elseif self.trial=="offline" and self.trialAge>3.2 then
+        assert(self.health==self.afterDisable and not self.lockPoint)
+        tap("Reset")
+        assert(self.emitterHits==0 and not self.kit.railgun.equipped)
+        phase(self,"done")
+        Debug.Log("WEIR_DAMAGE_COMPLETE")
+    end
+end

@@ -1,0 +1,25 @@
+{
+  "scene": "Weir",
+  "renderer": "Vulkan",
+  "physics": "O3DE PhysX",
+  "run": "weir-damage-1796034851",
+  "method": "Scripted fixture in the packaged Windows level. It places the player to arrange each case, then exercises normal action inputs and the moving patrol. No human duel or balance results.",
+  "fixture": "tools/weir_damage.test",
+  "observations": {
+    "bare_hit_remaining_hp": 75,
+    "sidestep_after_lock": "Right input, pulse missed in clear space",
+    "armor_contact_region": "Waist",
+    "consecutive_hits_absorbed": [25, 15, 0, 0, 0, 0],
+    "consecutive_hits_remaining_hp": [100, 90, 65, 40, 15, 0],
+    "death": "Returned to southern spawn with 100 HP. Railgun and suit returned to racks.",
+    "cover": "Terminal upright 2.8 blocked the incoming sight line",
+    "rail_first_contacts": ["North sill", "North sill", "Crown placeholder", "North sill", "North sill", "Crown placeholder"],
+    "patrol_after_second_rail_hit": "No further charge or health loss during the 3.2-second observation. Restart cleared hit count."
+  },
+  "expedition_regression": {
+    "run": "suit-weir-1796034685",
+    "route_checks_completed": 18,
+    "stair_samples": 70,
+    "unlimited_ammo_shots": 16
+  }
+}
