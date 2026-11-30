@@ -7,3 +7,5 @@ The archive preserves the historical route inputs, capture and review scripts, a
 The historical QA scripts refer to the original Windows test layout. For the current expedition, follow the [project instructions](../../README.md).
 
 Download the [fixtures and measurements](Weir-fixtures-and-measurements.zip) and the [original playtest media](https://github.com/KirtusJ/iris-fps/releases/download/playtest-archive-2026-11/Weir-playtest-media.zip). Each ZIP contains a SHA-256 manifest. The outer ZIP checksums are in [SHA256SUMS](SHA256SUMS).
+
+The [Weir patrol film, still and field notes](https://github.com/KirtusJ/iris-fps/releases/download/playtest-archive-2026-11/Weir-patrol-handoff.zip) follow the placeholder from bright concrete into cover behind the crown upright.

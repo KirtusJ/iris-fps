@@ -1,6 +1,12 @@
-# Iris
+# ![Iris](.github/brand/iris-fps.svg)
 
-**Weir** is a short first-person expedition in O3DE 26.10. Start on the southern terrace with a charged placeholder scanner. Find the southern relay by its single pale band, then the northern relay by its two bands. Face each relay and press **E** within nine metres. The HUD counts how many are awake. Each pulse spends one charge. Blue floor pads refill it, including after a miss. Activate both relays and walk through the northern crown to finish.
+A single-player first-person expedition. Carry your momentum across Weir’s broken upper walk, or drop into the channel to recharge before the climb to the crown.
+
+[Download Weir for Windows x64](https://github.com/KirtusJ/iris-fps/releases/tag/playtest-weir-2026-11-28) · [Playtest films and measurements](docs/playtests/README.md) · [Design library](#design-library) · [Iris Online](https://github.com/KirtusJ/iris-online)
+
+## Weir
+
+Start on the southern terrace with a charged placeholder scanner. Find the southern relay by its single pale band, then the northern relay by its two bands. Face each relay and press **E** within nine metres. The HUD counts how many are awake. Each pulse spends one charge. Blue floor pads refill it, including after a miss. Activate both relays and walk through the northern crown to finish.
 
 The placeholder railgun sits low on the right of the first-person view. Left-click sends a pale-blue line from between its twin guides toward the point under your aim. The line ends at the nearest world surface or placeholder or at 45 metres in clear space. Each press fires once, with half a second of recovery. E operates the relay scanner independently.
 
@@ -32,7 +38,7 @@ Install the O3DE 26.10 prebuilt SDK for Windows x64 or Linux x86-64, register th
 python tools/play.py --engine "/path/to/O3DE"
 ```
 
-The first run prepares the launcher and processes the assets. Use `--launch-only` for subsequent runs with the same build and assets. Open `Levels/Spillway/Spillway.prefab` in the O3DE Editor to edit the scene.
+The first run prepares the launcher and processes the assets. Use `--launch-only` for subsequent runs with the same build and assets. Open `Levels/Weir/Weir.prefab` in the O3DE Editor to edit the expedition or `Levels/Spillway/Spillway.prefab` for the movement test.
 
 ## Validation
 
