@@ -58,7 +58,8 @@
           "Entity_[8400]",
           "Entity_[8402]",
           "Entity_[8600]",
-          "Entity_[8620]"
+          "Entity_[8620]",
+          "Entity_[8900]"
         ]
       }
     }
@@ -9533,6 +9534,634 @@
                       "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
                     },
                     "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8900]": {
+      "Id": "Entity_[8900]",
+      "Name": "Pin rack",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              -2.1,
+              -8.7,
+              2.4
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8901]",
+            "Entity_[8902]",
+            "Entity_[8903]",
+            "Entity_[8904]",
+            "Entity_[8910]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 5
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                1.15,
+                0.46,
+                0.06
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
+              0,
+              0,
+              0.81
+            ]
+          }
+        }
+      }
+    },
+    "Entity_[8901]": {
+      "Id": "Entity_[8901]",
+      "Name": "Pin rack foot 1",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8900]",
+          "Transform Data": {
+            "Translate": [
+              -0.42,
+              0,
+              0.39
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.09,
+            0.38,
+            0.78
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8902]": {
+      "Id": "Entity_[8902]",
+      "Name": "Pin rack foot 2",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8900]",
+          "Transform Data": {
+            "Translate": [
+              0.42,
+              0,
+              0.39
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.09,
+            0.38,
+            0.78
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8903]": {
+      "Id": "Entity_[8903]",
+      "Name": "Pin rack top",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8900]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0.81
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            1.15,
+            0.46,
+            0.06
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{914BB681-B4AA-5D0C-810C-0915CBCC1E77}"
+                    },
+                    "assetHint": "materials/cobalt.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8904]": {
+      "Id": "Entity_[8904]",
+      "Name": "Pin rack front band",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8900]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              -0.231,
+              0.81
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.96,
+            0.006,
+            0.018
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8910]": {
+      "Id": "Entity_[8910]",
+      "Name": "Field pin",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8900]",
+          "Transform Data": {
+            "Translate": [
+              0.44,
+              -0.22,
+              1.045
+            ],
+            "Rotate": [
+              0,
+              0,
+              90
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8911]",
+            "Entity_[8912]",
+            "Entity_[8913]",
+            "Entity_[8914]",
+            "Entity_[8915]"
+          ]
+        }
+      }
+    },
+    "Entity_[8911]": {
+      "Id": "Entity_[8911]",
+      "Name": "Pin grip",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8910]",
+          "Transform Data": {
+            "Translate": [
+              0.228,
+              0.323,
+              -0.18
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.085,
+            0.115,
+            0.145
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8912]": {
+      "Id": "Entity_[8912]",
+      "Name": "Pin housing",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8910]",
+          "Transform Data": {
+            "Translate": [
+              0.223,
+              0.421,
+              -0.147
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.132,
+            0.27,
+            0.088
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8913]": {
+      "Id": "Entity_[8913]",
+      "Name": "Pin white spine",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8910]",
+          "Transform Data": {
+            "Translate": [
+              0.223,
+              0.44,
+              -0.095
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.086,
+            0.23,
+            0.019
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8914]": {
+      "Id": "Entity_[8914]",
+      "Name": "Pin stem",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8910]",
+          "Transform Data": {
+            "Translate": [
+              0.223,
+              0.61,
+              -0.139
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.048,
+            0.22,
+            0.046
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8915]": {
+      "Id": "Entity_[8915]",
+      "Name": "Pin tip",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8910]",
+          "Transform Data": {
+            "Translate": [
+              0.223,
+              0.727,
+              -0.139
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.035,
+            0.026,
+            0.035
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{718637A5-509C-5AAF-AB1E-59E4EB56C1F1}"
+                    },
+                    "assetHint": "materials/ice.azmaterial"
                   }
                 }
               }

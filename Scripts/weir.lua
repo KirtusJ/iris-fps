@@ -7,6 +7,8 @@ local objectives = { "SOUTH / ONE BAND", "NORTH / TWO BANDS", "REACH THE CROWN",
 local pads = { Vector3(0, -10, 2.4), Vector3(6, -1.2, 0), Vector3(1.3, 10, 2.4) }
 local white, cyan, violet = Color(1, 1, 1, 1), Color(0.3, 0.88, 1, 1), Color(0.8, 0.4, 1, 1)
 local lineRange, lineRecovery = 45, 0.5
+local pinRange, pinSpeed, pinRecovery = 36, 24, .9
+local pinColor=Color(.62,1,.84,1)
 -- Provisional encounter values for the neutral field suit and crown emitter.
 local maxHealth, suitProtection, pulseDamage = 100, 40, 25
 local emitterRange, chargeTime, shotInterval = 11, .85, 2.2
@@ -20,6 +22,7 @@ function Weir:Restart()
     self.stage, self.charge, self.quiet, self.onPad = 1, 1, false, false
     if self.kit then self.kit:Reset() end
     self.lineCooldown = 0
+    self.pins={}
     self.health, self.protection, self.contacts = maxHealth, 0, 0
     self.life = (self.life or 0)+1
     self.shots = 0
@@ -33,7 +36,14 @@ function Weir:OnActivate()
     self.eye = TransformBus.Event.GetParentId(self.entityId)
     self.body = TransformBus.Event.GetParentId(self.eye)
     self.pulseListener = { OnPressed = function() self:Pulse() end }
-    self.lineListener = { OnPressed = function() self:FireHeavyLine() end }
+    self.lineListener = { OnPressed = function()
+        if not self.kit or not self.kit.active then return end
+        if self.kit.active==self.kit.pin then self:FirePin() else self:FireHeavyLine() end
+    end }
+    self.switchListener = { OnPressed = function()
+        local selected=self.kit and self.kit:Switch()
+        if selected then self:Notice(selected.name.." ready") end
+    end }
     self.collectListener = { OnPressed = function()
         if not self.kit then return end
         local feet = CharacterControllerRequestBus.Event.GetBasePosition(self.body)
@@ -41,12 +51,13 @@ function Weir:OnActivate()
         if item then
             self.kit:Collect(item)
             if item == self.kit.armor then self.protection = suitProtection end
-            self:Notice(item == self.kit.railgun and "LMB FIRE\nUnlimited ammo" or "Field suit fitted")
+            self:Notice(item==self.kit.armor and "Field suit fitted" or "LMB FIRE\nUnlimited ammo")
         end
     end }
     self.resetListener = { OnPressed = function() self:Restart() end }
     self.pulse = InputEventNotificationBus.Connect(self.pulseListener, InputEventNotificationId("Pulse"))
     self.line = InputEventNotificationBus.Connect(self.lineListener, InputEventNotificationId("HeavyLine"))
+    self.switch = InputEventNotificationBus.Connect(self.switchListener, InputEventNotificationId("SwitchWeapon"))
     self.collect = InputEventNotificationBus.Connect(self.collectListener, InputEventNotificationId("Collect"))
     self.reset = InputEventNotificationBus.Connect(self.resetListener, InputEventNotificationId("Reset"))
     self:Restart()
@@ -145,7 +156,7 @@ function Weir:UpdateEmitter(dt,feet)
 end
 
 function Weir:FireHeavyLine()
-    if self.lineCooldown > 0 or not self.kit or not self.kit.railgun.equipped then return end
+    if self.lineCooldown > 0 or not self.kit or self.kit.active~=self.kit.railgun then return end
     local view = TransformBus.Event.GetWorldTM(self.eye)
     local finish, surface = self:TraceFromEye(view:GetTranslation(), view:GetBasisY():GetNormalized(), lineRange)
     if not finish then return end
@@ -159,13 +170,72 @@ function Weir:FireHeavyLine()
     Debug.Log(string.format("WEIR_RAIL life=%d shot=%d first_contact=%s",self.life,self.shots,
         surface and GameEntityContextRequestBus.Broadcast.GetEntityName(surface) or "clear"))
     if surface then self:ShowImpact(finish) end
+    self:HitEmitter(surface,1)
+end
+
+function Weir:HitEmitter(surface,amount)
     if surface and surface==self.emitter and self.emitterHits<2 then
-        self.emitterHits=self.emitterHits+1
+        self.emitterHits=math.min(2,self.emitterHits+amount)
         Debug.Log("WEIR_EMITTER_HIT " .. self.emitterHits)
         if self.emitterHits==2 then
             self.lockPoint=nil
             self:Notice("Emitter offline")
         else self:Notice("Emitter hit") end
+    end
+end
+
+function Weir:EndPin(pin,point,surface)
+    if surface then
+        DebugDrawRequestBus.Broadcast.DrawSphereAtLocation(point,.10,pinColor,.18)
+        self:HitEmitter(surface,2)
+    end
+    Debug.Log(string.format("WEIR_PIN_END life=%d shot=%d travel=%.3f contact=%s",self.life,pin.shot,pin.travel,
+        surface and GameEntityContextRequestBus.Broadcast.GetEntityName(surface) or "clear"))
+end
+
+function Weir:FirePin()
+    if self.lineCooldown>0 or not self.kit or not self.kit.pin or self.kit.active~=self.kit.pin then return end
+    local view=TransformBus.Event.GetWorldTM(self.eye)
+    local eye,forward=view:GetTranslation(),view:GetBasisY():GetNormalized()
+    local aim=self:TraceFromEye(eye,forward,pinRange)
+    if not aim then return end
+    local mount=TransformBus.Event.GetWorldTM(self.entityId)
+    local muzzle=mount:GetTranslation()+mount:GetBasisX()*.223+mount:GetBasisY()*.740-mount:GetBasisZ()*.139
+    local offset=muzzle-eye
+    local guard,obstruction=self:TraceFromEye(eye,offset:GetNormalized(),offset:GetLength())
+    if not guard then return end
+    -- If the crosshair rests on a surface closer than the tip, launch on the
+    -- sightline so the point can reach it without travelling backwards.
+    local origin=muzzle
+    if (aim-muzzle):Dot(forward)<=0 then origin=eye end
+    local delta=aim-origin
+    self.lineCooldown=pinRecovery
+    self.grip:Fire()
+    self.shots=self.shots+1
+    local pin={shot=self.shots,position=origin,direction=delta:GetLength()>.001 and delta:GetNormalized() or forward,travel=0}
+    Debug.Log(string.format("WEIR_PIN_FIRE life=%d shot=%d",self.life,pin.shot))
+    if obstruction then self:EndPin(pin,guard,obstruction);return end
+    self.pins[#self.pins+1]=pin
+end
+
+function Weir:AdvancePins(dt)
+    for i=#self.pins,1,-1 do
+        local pin=self.pins[i]
+        local remaining=pinRange-pin.travel
+        local step=math.min(remaining,pinSpeed*dt)
+        if step>0 then
+            local point,surface=self:TraceFromEye(pin.position,pin.direction,step)
+            if point then
+                pin.travel=pin.travel+(surface and (point-pin.position):GetLength() or step)
+                if surface or step==remaining then
+                    self:EndPin(pin,point,surface)
+                    table.remove(self.pins,i)
+                else
+                    pin.position=point
+                    DebugDrawRequestBus.Broadcast.DrawSphereAtLocation(point,.045,pinColor,0)
+                end
+            end
+        end
     end
 end
 
@@ -209,6 +279,7 @@ function Weir:OnTick(dt)
     self.kit = self.kit or require("Scripts.fieldkit").new(self.body, self.entityId)
     if self.kit then self.kit:UpdatePose() end
     self.lineCooldown = math.max(0, self.lineCooldown - dt)
+    self:AdvancePins(dt)
     local p = CharacterControllerRequestBus.Event.GetBasePosition(self.body)
     if self:UpdateEmitter(dt,p) then return end
     local grounded = CharacterGameplayRequestBus.Event.IsOnGround(self.body)
@@ -230,6 +301,10 @@ function Weir:OnTick(dt)
     local awake = math.min(self.stage - 1, #relays)
     local lines = { awake .. "/" .. #relays .. " RELAYS AWAKE", objectives[self.stage] }
     lines[#lines+1] = "HP " .. self.health .. (self.kit and self.kit.armor.equipped and "   SUIT " .. self.protection or "")
+    if self.kit and self.kit.active then
+        local switch=self.kit.pin and self.kit.pin.equipped and self.kit.railgun.equipped
+        lines[#lines+1]=self.kit.active.name..(switch and "  /  Q SWITCH" or "")
+    end
     if self.lockPoint and self.stage~=4 then lines[#lines+1]="CROWN CHARGING" end
     if self.stage <= 2 then lines[#lines+1] = "E PULSE  " .. self.charge .. "/1" end
     local item = self.kit and self.kit:Reachable(p, TransformBus.Event.GetWorldTM(self.eye):GetBasisY())
@@ -249,6 +324,7 @@ function Weir:OnDeactivate()
     self.tick:Disconnect()
     self.pulse:Disconnect()
     self.line:Disconnect()
+    self.switch:Disconnect()
     self.collect:Disconnect()
     self.reset:Disconnect()
 end

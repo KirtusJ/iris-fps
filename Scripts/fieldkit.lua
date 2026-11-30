@@ -27,6 +27,7 @@ function Kit.new(body, mount)
     local armor = child(level, "Armor rack")
     local rig = child(body, "Iris body")
     local gun = rackItem(rail, "Field railgun", mount, "RAILGUN")
+    local pin = rackItem(child(level,"Pin rack"), "Field pin", mount, "PIN GUN")
     local suit = rackItem(armor, "Field suit", rig, "FIELD SUIT")
     if not (gun and suit) then return nil end
     local regions, legs = {}, {}
@@ -72,7 +73,13 @@ function Kit.new(body, mount)
         suit.waistMeshes[#suit.waistMeshes+1] = {id=id, rest=TransformBus.Event.GetLocalTranslation(id)}
     end
     showMeshes(hand, false)
-    return setmetatable({items={gun,suit}, railgun=gun, armor=suit, hand=hand}, Kit)
+    local items={gun,suit}
+    gun.parts=TransformBus.Event.GetChildren(gun.mesh)
+    if pin then
+        pin.parts=TransformBus.Event.GetChildren(pin.mesh)
+        items[#items+1]=pin
+    end
+    return setmetatable({items=items, railgun=gun, pin=pin, armor=suit, hand=hand}, Kit)
 end
 
 function Kit:Reachable(feet, facing)
@@ -88,13 +95,27 @@ function Kit:Reachable(feet, facing)
     end
 end
 
+function Kit:Select(item)
+    if not item or not item.parts or not item.equipped then return end
+    if self.active then showMeshes(self.active.parts,false) end
+    showMeshes(item.parts,true)
+    self.active=item
+    showMeshes(self.hand,true)
+    return item
+end
+
+function Kit:Switch()
+    if not self.pin or not self.pin.equipped or not self.railgun.equipped then return end
+    return self:Select(self.active==self.pin and self.railgun or self.pin)
+end
+
 function Kit:Collect(item)
     if not item or item.equipped then return end
     TransformBus.Event.SetParentRelative(item.mesh, item.joint)
     TransformBus.Event.SetLocalTranslation(item.mesh, Vector3(0,0,0))
     TransformBus.Event.SetLocalRotationQuaternion(item.mesh, Quaternion.CreateRotationZ(0))
     item.equipped = true
-    if item == self.railgun then showMeshes(self.hand, true) end
+    if item.parts then self:Select(item) end
     if item == self.armor then
         showMeshes(self.armor.cameraHidden, false)
         RenderMeshComponentRequestBus.Event.SetVisibility(item.joint, false)
@@ -130,6 +151,7 @@ function Kit:Reset()
         if item.equipped then
             TransformBus.Event.SetParentRelative(item.mesh, item.rack)
             TransformBus.Event.SetLocalTM(item.mesh, item.display)
+            if item.parts then showMeshes(item.parts,true) end
             item.equipped = false
         end
     end
@@ -138,6 +160,7 @@ function Kit:Reset()
     end
     showMeshes(self.armor.cameraHidden, true)
     RenderMeshComponentRequestBus.Event.SetVisibility(self.armor.joint, true)
+    self.active=nil
     showMeshes(self.hand, false)
 end
 
