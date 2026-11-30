@@ -1,0 +1,9 @@
+# Weir expedition playtest archive
+
+The November 28 expedition pass records the placeholder railgun along Weir’s traversal route. The original film is 26.833 seconds long. Its matching review and cue timeline are under `takes/film-record-1795866519/` in the fixtures archive.
+
+The archive preserves the historical route inputs, capture and review scripts, and the first and revised input tapes. The shared *Linked Jumps* film cuts from Weir to CourtSession. Its verification file records the cut time, frame count and hashes of the component recordings.
+
+The historical QA scripts refer to the original Windows test layout. For the current expedition, follow the [project instructions](../../README.md).
+
+Download the [fixtures and measurements](Weir-fixtures-and-measurements.zip) and the [original playtest media](https://github.com/KirtusJ/iris-fps/releases/download/playtest-archive-2026-11/Weir-playtest-media.zip). Each ZIP contains a SHA-256 manifest. The outer ZIP checksums are in [SHA256SUMS](SHA256SUMS).
