@@ -9,3 +9,5 @@ The historical QA scripts refer to the original Windows test layout. For the cur
 Download the [fixtures and measurements](Weir-fixtures-and-measurements.zip) and the [original playtest media](https://github.com/KirtusJ/iris-fps/releases/download/playtest-archive-2026-11/Weir-playtest-media.zip). Each ZIP contains a SHA-256 manifest. The outer ZIP checksums are in [SHA256SUMS](SHA256SUMS).
 
 The [Weir patrol film, still and field notes](https://github.com/KirtusJ/iris-fps/releases/download/playtest-archive-2026-11/Weir-patrol-handoff.zip) follow the placeholder from bright concrete into cover behind the crown upright.
+
+The [deck and stair measurements](Weir-deck-joins.json) identify the floor under the return landing, overlook and crown before and after fitting the joins. The same pass measured the ten Spillway treads and the north-wall stop.
