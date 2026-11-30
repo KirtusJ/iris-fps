@@ -56,7 +56,9 @@
           "Entity_[8072]",
           "Entity_[8074]",
           "Entity_[8400]",
-          "Entity_[8402]"
+          "Entity_[8402]",
+          "Entity_[8600]",
+          "Entity_[8620]"
         ]
       }
     }
@@ -282,14 +284,6 @@
           "$type": "EditorEntitySortComponent",
           "Id": 12,
           "Child Entity Order": [
-            "Entity_[8076]",
-            "Entity_[8077]",
-            "Entity_[8078]",
-            "Entity_[8079]",
-            "Entity_[8080]",
-            "Entity_[8081]",
-            "Entity_[8082]",
-            "Entity_[8083]",
             "Entity_[8108]",
             "Entity_[8109]",
             "Entity_[8110]",
@@ -4138,7 +4132,7 @@
         "Component_[1]": {
           "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
           "Id": 1,
-          "Parent Entity": "Entity_[8001]",
+          "Parent Entity": "Entity_[8610]",
           "Transform Data": {
             "Translate": [
               0.22,
@@ -4198,7 +4192,7 @@
         "Component_[1]": {
           "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
           "Id": 1,
-          "Parent Entity": "Entity_[8001]",
+          "Parent Entity": "Entity_[8610]",
           "Transform Data": {
             "Translate": [
               0.22,
@@ -4258,7 +4252,7 @@
         "Component_[1]": {
           "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
           "Id": 1,
-          "Parent Entity": "Entity_[8001]",
+          "Parent Entity": "Entity_[8610]",
           "Transform Data": {
             "Translate": [
               0.22,
@@ -4318,7 +4312,7 @@
         "Component_[1]": {
           "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
           "Id": 1,
-          "Parent Entity": "Entity_[8001]",
+          "Parent Entity": "Entity_[8610]",
           "Transform Data": {
             "Translate": [
               0.157,
@@ -4378,7 +4372,7 @@
         "Component_[1]": {
           "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
           "Id": 1,
-          "Parent Entity": "Entity_[8001]",
+          "Parent Entity": "Entity_[8610]",
           "Transform Data": {
             "Translate": [
               0.283,
@@ -4438,7 +4432,7 @@
         "Component_[1]": {
           "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
           "Id": 1,
-          "Parent Entity": "Entity_[8001]",
+          "Parent Entity": "Entity_[8610]",
           "Transform Data": {
             "Translate": [
               0.157,
@@ -4498,7 +4492,7 @@
         "Component_[1]": {
           "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
           "Id": 1,
-          "Parent Entity": "Entity_[8001]",
+          "Parent Entity": "Entity_[8610]",
           "Transform Data": {
             "Translate": [
               0.283,
@@ -4558,7 +4552,7 @@
         "Component_[1]": {
           "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
           "Id": 1,
-          "Parent Entity": "Entity_[8001]",
+          "Parent Entity": "Entity_[8610]",
           "Transform Data": {
             "Translate": [
               0.228,
@@ -5705,6 +5699,954 @@
                       "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
                     },
                     "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8600]": {
+      "Id": "Entity_[8600]",
+      "Name": "Railgun rack",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              0.38,
+              -8.7,
+              2.4
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8601]",
+            "Entity_[8602]",
+            "Entity_[8603]",
+            "Entity_[8604]",
+            "Entity_[8610]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 5
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                1.15,
+                0.46,
+                0.06
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
+              0,
+              0,
+              0.81
+            ]
+          }
+        }
+      }
+    },
+    "Entity_[8601]": {
+      "Id": "Entity_[8601]",
+      "Name": "Railgun rack foot 1",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8600]",
+          "Transform Data": {
+            "Translate": [
+              -0.42,
+              0,
+              0.39
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.09,
+            0.38,
+            0.78
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8602]": {
+      "Id": "Entity_[8602]",
+      "Name": "Railgun rack foot 2",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8600]",
+          "Transform Data": {
+            "Translate": [
+              0.42,
+              0,
+              0.39
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.09,
+            0.38,
+            0.78
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8603]": {
+      "Id": "Entity_[8603]",
+      "Name": "Railgun rack top",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8600]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0.81
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            1.15,
+            0.46,
+            0.06
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{914BB681-B4AA-5D0C-810C-0915CBCC1E77}"
+                    },
+                    "assetHint": "materials/cobalt.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8604]": {
+      "Id": "Entity_[8604]",
+      "Name": "Railgun rack front band",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8600]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              -0.231,
+              0.81
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.96,
+            0.006,
+            0.018
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{718637A5-509C-5AAF-AB1E-59E4EB56C1F1}"
+                    },
+                    "assetHint": "materials/ice.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8610]": {
+      "Id": "Entity_[8610]",
+      "Name": "Field railgun",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8600]",
+          "Transform Data": {
+            "Translate": [
+              0.55,
+              -0.22,
+              1.045
+            ],
+            "Rotate": [
+              0,
+              0,
+              90
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8076]",
+            "Entity_[8077]",
+            "Entity_[8078]",
+            "Entity_[8079]",
+            "Entity_[8080]",
+            "Entity_[8081]",
+            "Entity_[8082]",
+            "Entity_[8083]"
+          ]
+        }
+      }
+    },
+    "Entity_[8620]": {
+      "Id": "Entity_[8620]",
+      "Name": "Armor rack",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "ContainerEntity",
+          "Transform Data": {
+            "Translate": [
+              4.6,
+              -1.9,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8621]",
+            "Entity_[8622]",
+            "Entity_[8623]",
+            "Entity_[8624]",
+            "Entity_[8630]",
+            "Entity_[8640]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorStaticRigidBodyComponent",
+          "Id": 5
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                1.15,
+                0.46,
+                0.06
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
+              0,
+              0,
+              0.81
+            ]
+          }
+        }
+      }
+    },
+    "Entity_[8621]": {
+      "Id": "Entity_[8621]",
+      "Name": "Armor rack foot 1",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8620]",
+          "Transform Data": {
+            "Translate": [
+              -0.42,
+              0,
+              0.39
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.09,
+            0.38,
+            0.78
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8622]": {
+      "Id": "Entity_[8622]",
+      "Name": "Armor rack foot 2",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8620]",
+          "Transform Data": {
+            "Translate": [
+              0.42,
+              0,
+              0.39
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.09,
+            0.38,
+            0.78
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8623]": {
+      "Id": "Entity_[8623]",
+      "Name": "Armor rack top",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8620]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0.81
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            1.15,
+            0.46,
+            0.06
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{914BB681-B4AA-5D0C-810C-0915CBCC1E77}"
+                    },
+                    "assetHint": "materials/cobalt.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8624]": {
+      "Id": "Entity_[8624]",
+      "Name": "Armor rack front band",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8620]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              -0.231,
+              0.81
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.96,
+            0.006,
+            0.018
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{718637A5-509C-5AAF-AB1E-59E4EB56C1F1}"
+                    },
+                    "assetHint": "materials/ice.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8630]": {
+      "Id": "Entity_[8630]",
+      "Name": "Left field greave",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8620]",
+          "Transform Data": {
+            "Translate": [
+              -0.17,
+              0,
+              1.16
+            ],
+            "Rotate": [
+              0,
+              0,
+              180
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8631]",
+            "Entity_[8632]"
+          ]
+        }
+      }
+    },
+    "Entity_[8631]": {
+      "Id": "Entity_[8631]",
+      "Name": "Left shin plate",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8630]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.087,
+              -0.18
+            ],
+            "Rotate": [
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.155,
+            0.062,
+            0.25
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{914BB681-B4AA-5D0C-810C-0915CBCC1E77}"
+                    },
+                    "assetHint": "materials/cobalt.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8632]": {
+      "Id": "Entity_[8632]",
+      "Name": "Left shin band",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8630]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.12,
+              -0.14
+            ],
+            "Rotate": [
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.115,
+            0.015,
+            0.028
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{718637A5-509C-5AAF-AB1E-59E4EB56C1F1}"
+                    },
+                    "assetHint": "materials/ice.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8640]": {
+      "Id": "Entity_[8640]",
+      "Name": "Right field greave",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8620]",
+          "Transform Data": {
+            "Translate": [
+              0.17,
+              0,
+              1.16
+            ],
+            "Rotate": [
+              0,
+              0,
+              180
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8641]",
+            "Entity_[8642]"
+          ]
+        }
+      }
+    },
+    "Entity_[8641]": {
+      "Id": "Entity_[8641]",
+      "Name": "Right shin plate",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8640]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.087,
+              -0.18
+            ],
+            "Rotate": [
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.155,
+            0.062,
+            0.25
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{914BB681-B4AA-5D0C-810C-0915CBCC1E77}"
+                    },
+                    "assetHint": "materials/cobalt.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8642]": {
+      "Id": "Entity_[8642]",
+      "Name": "Right shin band",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8640]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.12,
+              -0.14
+            ],
+            "Rotate": [
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.115,
+            0.015,
+            0.028
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
+                  "subId": 284301017
+                },
+                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{718637A5-509C-5AAF-AB1E-59E4EB56C1F1}"
+                    },
+                    "assetHint": "materials/ice.azmaterial"
                   }
                 }
               }

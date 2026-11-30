@@ -14,6 +14,7 @@ end
 
 function Weir:Restart()
     self.stage, self.charge, self.quiet, self.onPad = 1, 1, false, false
+    if self.kit then self.kit:Reset() end
     self.lineCooldown = 0
     self:Notice("Follow the causeway. Scan both marked relays, then reach the crown.")
 end
@@ -25,16 +26,23 @@ function Weir:OnActivate()
     self.body = TransformBus.Event.GetParentId(self.eye)
     self.pulseListener = { OnPressed = function() self:Pulse() end }
     self.lineListener = { OnPressed = function() self:FireHeavyLine() end }
+    self.collectListener = { OnPressed = function()
+        if not self.kit then return end
+        local feet = CharacterControllerRequestBus.Event.GetBasePosition(self.body)
+        local item = self.kit:Reachable(feet, TransformBus.Event.GetWorldTM(self.eye):GetBasisY())
+        if item then self.kit:Collect(item); self:Notice(item.name .. " equipped.") end
+    end }
     self.resetListener = { OnPressed = function() self:Restart() end }
     self.pulse = InputEventNotificationBus.Connect(self.pulseListener, InputEventNotificationId("Pulse"))
     self.line = InputEventNotificationBus.Connect(self.lineListener, InputEventNotificationId("HeavyLine"))
+    self.collect = InputEventNotificationBus.Connect(self.collectListener, InputEventNotificationId("Collect"))
     self.reset = InputEventNotificationBus.Connect(self.resetListener, InputEventNotificationId("Reset"))
     self:Restart()
     self.tick = TickBus.Connect(self)
 end
 
 function Weir:FireHeavyLine()
-    if self.lineCooldown > 0 then return end
+    if self.lineCooldown > 0 or not self.kit or not self.kit.railgun.equipped then return end
     local physics = GetPhysicsSystem()
     local scene = physics and physics:GetScene(physics:GetSceneHandle(DefaultPhysicsSceneName))
     if not scene then return end
@@ -90,6 +98,7 @@ function Weir:Pulse()
 end
 
 function Weir:OnTick(dt)
+    self.kit = self.kit or require("Scripts.fieldkit").new(self.body, self.entityId)
     self.lineCooldown = math.max(0, self.lineCooldown - dt)
     local p = CharacterControllerRequestBus.Event.GetBasePosition(self.body)
     local grounded = CharacterGameplayRequestBus.Event.IsOnGround(self.body)
@@ -112,8 +121,13 @@ function Weir:OnTick(dt)
     local hint = self.noticeTime > 0 and self.notice or
         (p.z < 1.5 and "East steps lead back up." or "Blue pads refill. West overlook optional.")
     -- The stock DebugDraw overlay uses a fixed font size and left margin.
-    local lines = { "RELAYS AWAKE  " .. awake .. "/" .. #relays, objectives[self.stage],
-                    "E PULSE  " .. self.charge .. "/1", "LMB  HEAVY LINE", "" }
+    local lines = { "RELAYS AWAKE  " .. awake .. "/" .. #relays, objectives[self.stage], "E PULSE  " .. self.charge .. "/1" }
+    if self.kit then
+        local item = self.kit:Reachable(p, TransformBus.Event.GetWorldTM(self.eye):GetBasisY())
+        if item then lines[#lines+1] = "F  TAKE " .. item.name end
+        if self.kit.railgun.equipped then lines[#lines+1] = "LMB  RAILGUN / UNLIMITED" end
+    end
+    lines[#lines+1] = ""
     for word in hint:gmatch("%S+") do
         local line = lines[#lines]
         if #line + #word + 1 > 23 then
@@ -129,6 +143,7 @@ function Weir:OnDeactivate()
     self.tick:Disconnect()
     self.pulse:Disconnect()
     self.line:Disconnect()
+    self.collect:Disconnect()
     self.reset:Disconnect()
 end
 return Weir

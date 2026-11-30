@@ -133,9 +133,14 @@ def main():
             assert one(child, "EditorMeshComponent")
             joint = child
     assert parent(mount) == expedition["Eye"]["Id"]
-    for part in ("Heavy line breech", "Heavy line inner runner", "Heavy line outer runner", "Armored forearm"):
+    gun = expedition["Field railgun"]
+    assert parent(gun) == expedition["Railgun rack"]["Id"]
+    assert parent(expedition["Armored forearm"]) == mount["Id"]
+    for side in ("Left", "Right"):
+        assert parent(expedition[side + " field greave"]) == expedition["Armor rack"]["Id"]
+    for part in ("Heavy line breech", "Heavy line inner runner", "Heavy line outer runner"):
         entity = expedition[part]
-        assert parent(entity) == mount["Id"]
+        assert parent(entity) == gun["Id"]
         assert one(entity, "EditorMeshComponent")
         assert not any("Collider" in c["$type"] for c in components(entity))
     for key, entry in tree.items():
@@ -151,6 +156,8 @@ def main():
     line = next(group for group in bindings.findall(".//Class[@name='InputEventGroup']")
                 if group.find("Class[@field='Event Name']").get("value") == "HeavyLine")
     assert line.find(".//Class[@field='Input Name']").get("value") == "mouse_button_left"
+    collect = next(g for g in bindings.findall(".//Class[@name='InputEventGroup']") if g.find("Class[@field='Event Name']").get("value") == "Collect")
+    assert collect.find(".//Class[@field='Input Name']").get("value") == "keyboard_key_alphanumeric_F"
     assert {"Forward", "Back", "Left", "Right", "Jump", "Reset", "MouseX", "MouseY"} <= actions
     brake = next(group for group in bindings.findall(".//Class[@name='InputEventGroup']")
                  if group.find("Class[@field='Event Name']").get("value") == "Brake")
@@ -198,7 +205,7 @@ def main():
                     "autoexec.cfg", "game.cfg",
                     "passes/lowendrenderpipeline.azasset"]
         products.extend(["levels/weir/weir.spawnable", "scripts/weir.luac"])
-        products.extend(["scripts/irisbody.luac", "scripts/crownpatrol.luac"])
+        products.extend(["scripts/irisbody.luac", "scripts/crownpatrol.luac", "scripts/fieldkit.luac"])
         for part in ("torsoblock", "thighblock", "shinblock", "bootblock"):
             products.extend([f"objects/irisbody/{part}.gltf.azmodel",
                              f"objects/irisbody/{part}_lod0_uv0.gltf.azbuffer",

@@ -31,6 +31,22 @@ function Weir:OnTick(dt)
     local n=self.step or 1
     if self.clock<0.8 or n>18 then return end
     local p=CharacterControllerRequestBus.Event.GetBasePosition(self.body)
+    if not self.rackChecked then
+        if not self.kit then return end
+        if not self.emptyChecked then
+            input("Collect",true); input("Collect",false)
+            input("HeavyLine",true); input("HeavyLine",false)
+            assert(not self.kit.railgun.equipped and not self.testShots, "spawn granted equipment or a shot")
+            self.emptyChecked=true
+        elseif not self.kit.railgun.equipped then
+            if route(self,p,0,-10.05) and aim(self,Vector3(.38-p.x,-8.7-p.y,0)) then
+                input("Collect",true); input("Collect",false)
+                assert(self.kit.railgun.equipped and TransformBus.Event.GetParentId(self.kit.railgun.pieces[1].mesh)==self.entityId, "railgun stayed on its rack")
+                Debug.Log("WEIR_RAILGUN_COLLECTED")
+            end
+        elseif route(self,p,0,-11.95) and aim(self,Vector3(0,1,0)) then self.rackChecked=true end
+        return
+    end
     if not self.lineChecked then
         if not self.testShots then
             if aim(self,Vector3(0,.22,-1)) then
@@ -62,14 +78,25 @@ function Weir:OnTick(dt)
         end
     elseif n==4 then done=route(self,p,0,-3)
     elseif n==5 then done=p.z<0.2 and CharacterGameplayRequestBus.Event.IsOnGround(self.body)
-    elseif n==6 then done=route(self,p,6,-2.8)
+    elseif n==6 then
+        if route(self,p,6,-2.8) and aim(self,Vector3(4.6-p.x,-1.9-p.y,0)) then
+            input("Collect",true); input("Collect",false)
+            assert(self.kit.greaves.equipped, "armor remained on the lower rack")
+            for _,part in ipairs(self.kit.greaves.pieces) do assert(TransformBus.Event.GetParentId(part.mesh)==part.joint) end
+            Debug.Log("WEIR_GREAVES_COLLECTED"); done=true
+        end
     elseif n==7 then done=route(self,p,6,9) and p.z>2.2
     elseif n==8 then done=route(self,p,1.3,10) and self.charge==1
     elseif n==10 then done=route(self,p,0,13)
     elseif n==11 then done=route(self,p,-5.2,13) and self.quiet
     elseif n==12 then done=route(self,p,0,13)
     elseif n==13 then done=route(self,p,0,23) and self.stage==4
-    elseif n==14 then input("Reset",true);done=self.stage==1
+    elseif n==14 then
+        input("Reset",true);done=self.stage==1
+        for _,item in ipairs(self.kit.items) do
+            assert(not item.equipped)
+            for _,part in ipairs(item.pieces) do assert(TransformBus.Event.GetParentId(part.mesh)==item.rack) end
+        end
     elseif n==15 then
         if p.y < -4.98 then
             if aim(self, Vector3(0,1,0)) then input("Forward",true) end

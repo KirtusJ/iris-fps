@@ -8,11 +8,11 @@ A single-player first-person expedition. Carry your momentum across Weir’s bro
 
 Start on the southern terrace with a charged placeholder scanner. Find the southern relay by its single pale band, then the northern relay by its two bands. Face each relay and press **E** within nine metres. The HUD counts how many are awake. Each pulse spends one charge. Blue floor pads refill it, including after a miss. Activate both relays and walk through the northern crown to finish.
 
-The placeholder railgun sits low on the right of the first-person view. Left-click sends a pale-blue line from between its twin guides toward the point under your aim. The line ends at the nearest world surface or placeholder or at 45 metres in clear space. Each press fires once, with half a second of recovery. E operates the relay scanner independently.
+The placeholder railgun rests on the blue rack ahead of the starting position. Approach, face the rack and press **F** to take it. It sits low on the right of the first-person view and has unlimited ammunition for playtesting. Left-click sends a pale-blue line from between its twin guides toward the point under your aim. The line ends at the nearest world surface or placeholder or at 45 metres in clear space. Each press fires once, with half a second of recovery. E operates the relay scanner independently.
 
 One enemy placeholder stands on the west overlook. The other patrols across the bright terminal dais behind the eastern crown upright. Both use the slate body and pale rim, with a wider inward edge at distance. The upright cuts off the outline and stops the railgun trace. R returns the patrol to its starting end.
 
-Look down to see Iris’s placeholder torso, legs and boots. They turn with the player’s heading, stride with distance travelled, and tuck in flight.
+A second rack in the lower channel holds a pair of placeholder field greaves. Press **F** within reach to fit them to both shins. Look down to see them move with Iris’s legs. Restarting the expedition returns both pickups to their racks. They turn with the player’s heading, stride with distance travelled, and tuck in flight.
 
 The upper walk crosses a gap. A fall leads to a lower channel with a recharge pad and striped recovery stairs. The west overlook is an optional quiet detour. There is no time limit. **R** restarts the expedition. The scanner and stationary relay proxies are provisional.
 
