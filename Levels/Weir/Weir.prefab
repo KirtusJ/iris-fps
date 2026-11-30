@@ -149,7 +149,10 @@
           "$type": "{F361E19D-34C7-4E70-BF1B-909F48305702} EditorCharacterControllerComponent",
           "Id": 2,
           "Configuration": {
-            "StepHeight": 0.31
+            "StepHeight": 0.31,
+            "CollisionGroupId": {
+              "GroupId": "{8B9242AB-4112-4D01-BD1A-E8BF0CCC805F}"
+            }
           },
           "ShapeConfig": {
             "ShapeType": 2,
@@ -6428,7 +6431,10 @@
             "CollisionGroupId": {
               "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
             },
-            "ColliderTag": "Helmet"
+            "ColliderTag": "Helmet",
+            "CollisionLayer": {
+              "Index": 1
+            }
           }
         }
       }
@@ -6741,7 +6747,10 @@
             "CollisionGroupId": {
               "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
             },
-            "ColliderTag": "Cuirass"
+            "ColliderTag": "Cuirass",
+            "CollisionLayer": {
+              "Index": 1
+            }
           }
         }
       }
@@ -7052,7 +7061,10 @@
             "CollisionGroupId": {
               "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
             },
-            "ColliderTag": "Waist"
+            "ColliderTag": "Waist",
+            "CollisionLayer": {
+              "Index": 1
+            }
           }
         }
       }
@@ -7233,7 +7245,10 @@
             "CollisionGroupId": {
               "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
             },
-            "ColliderTag": "Left upper arm"
+            "ColliderTag": "Left upper arm",
+            "CollisionLayer": {
+              "Index": 1
+            }
           }
         }
       }
@@ -7420,7 +7435,10 @@
             "CollisionGroupId": {
               "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
             },
-            "ColliderTag": "Left lower arm"
+            "ColliderTag": "Left lower arm",
+            "CollisionLayer": {
+              "Index": 1
+            }
           }
         }
       }
@@ -7662,7 +7680,10 @@
             "CollisionGroupId": {
               "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
             },
-            "ColliderTag": "Left suit thigh"
+            "ColliderTag": "Left suit thigh",
+            "CollisionLayer": {
+              "Index": 1
+            }
           }
         }
       }
@@ -7846,7 +7867,10 @@
             "CollisionGroupId": {
               "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
             },
-            "ColliderTag": "Left suit shin"
+            "ColliderTag": "Left suit shin",
+            "CollisionLayer": {
+              "Index": 1
+            }
           }
         }
       }
@@ -8153,7 +8177,10 @@
             "CollisionGroupId": {
               "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
             },
-            "ColliderTag": "Left suit boot"
+            "ColliderTag": "Left suit boot",
+            "CollisionLayer": {
+              "Index": 1
+            }
           }
         }
       }
@@ -8394,7 +8421,10 @@
             "CollisionGroupId": {
               "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
             },
-            "ColliderTag": "Right upper arm"
+            "ColliderTag": "Right upper arm",
+            "CollisionLayer": {
+              "Index": 1
+            }
           }
         }
       }
@@ -8581,7 +8611,10 @@
             "CollisionGroupId": {
               "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
             },
-            "ColliderTag": "Right lower arm"
+            "ColliderTag": "Right lower arm",
+            "CollisionLayer": {
+              "Index": 1
+            }
           }
         }
       }
@@ -8823,7 +8856,10 @@
             "CollisionGroupId": {
               "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
             },
-            "ColliderTag": "Right suit thigh"
+            "ColliderTag": "Right suit thigh",
+            "CollisionLayer": {
+              "Index": 1
+            }
           }
         }
       }
@@ -9007,7 +9043,10 @@
             "CollisionGroupId": {
               "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
             },
-            "ColliderTag": "Right suit shin"
+            "ColliderTag": "Right suit shin",
+            "CollisionLayer": {
+              "Index": 1
+            }
           }
         }
       }
@@ -9314,7 +9353,10 @@
             "CollisionGroupId": {
               "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
             },
-            "ColliderTag": "Right suit boot"
+            "ColliderTag": "Right suit boot",
+            "CollisionLayer": {
+              "Index": 1
+            }
           }
         }
       }

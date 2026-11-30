@@ -25,6 +25,42 @@ local function route(self, p, x, y)
     if v:GetLength()<0.42 then input("Forward",false); return true end
     if aim(self,v) then input("Forward",true) else input("Forward",false) end
 end
+local function checkSuitPose(self, worn)
+    local suit = self.kit.armor
+    local root = TransformBus.Event.GetWorldTM(suit.mesh)
+    local scene = GetPhysicsSystem():GetScene(GetPhysicsSystem():GetSceneHandle(DefaultPhysicsSceneName))
+    self.suitRest = self.suitRest or {}
+    for _, id in ipairs(suit.regions) do
+        local world = TransformBus.Event.GetWorldTM(id)
+        local name = GameEntityContextRequestBus.Broadcast.GetEntityName(id)
+        self.suitRest[name] = self.suitRest[name] or root:GetInverse() * world
+        local expected = root * self.suitRest[name]
+        -- The legs articulate independently on the wearer. Compare with the base rig.
+        if worn and name:find("suit ") then
+            local joint = name:find("thigh") and "hip" or name:find("shin") and "knee" or "boot"
+            local boneName = name:match("^%a+") .. " " .. joint
+            local bones = TransformBus.Event.GetAllDescendants(suit.joint)
+            local bone
+            for i=1,#bones do
+                if GameEntityContextRequestBus.Broadcast.GetEntityName(bones[i]) == boneName then bone=bones[i];break end
+            end
+            assert(bone, boneName)
+            expected = TransformBus.Event.GetWorldTM(bone)
+        end
+        assert((world:GetTranslation()-expected:GetTranslation()):GetLength()<.05, name .. " detached")
+        local offset = name:find("thigh") and Vector3(0,.006,-.173) or name:find("shin") and Vector3(0,.008,-.174)
+            or name:find("boot") and Vector3(0,.057,.093) or Vector3(0,0,0)
+        local centre = expected:GetTranslation() + expected:GetBasisY()*offset.y + expected:GetBasisZ()*offset.z
+        local ray = RayCastRequest()
+        ray.Start,ray.Direction,ray.Distance = centre+expected:GetBasisY()*.45, -expected:GetBasisY(), .9
+        ray.ReportMultipleHits = true
+        local hits = scene:QueryScene(ray).HitArray
+        local found = false
+        for i=1,#hits do if hits[i].EntityId==id then found=true end end
+        assert(found, "missing PhysX hit on " .. name)
+    end
+    assert(RenderMeshComponentRequestBus.Event.GetVisibility(suit.cameraHidden[1]) == (not worn))
+end
 function Weir:OnTick(dt)
     productionTick(self,dt)
     self.clock=(self.clock or 0)+dt
@@ -37,6 +73,7 @@ function Weir:OnTick(dt)
             input("Collect",true); input("Collect",false)
             input("HeavyLine",true); input("HeavyLine",false)
             assert(not self.kit.railgun.equipped and not self.kit.armor.equipped and not self.testShots, "spawn granted equipment or a shot")
+            checkSuitPose(self,false)
             self.emptyChecked=true
         elseif not self.kit.railgun.equipped then
             if route(self,p,1.05,-9.82) and aim(self,Vector3(1.35-p.x,-8.7-p.y,0)) then
@@ -87,7 +124,11 @@ function Weir:OnTick(dt)
             Debug.Log("WEIR_SUIT_COLLECTED"); done=true
         end
     elseif n==7 then done=route(self,p,6,9) and p.z>2.2
-    elseif n==8 then done=route(self,p,1.3,10) and self.charge==1
+    elseif n==8 then
+        if not self.checkedWorn then
+            self.wornSettle=(self.wornSettle or 0)+dt
+            if self.wornSettle>.3 then checkSuitPose(self,true);self.checkedWorn=true end
+        else done=route(self,p,1.3,10) and self.charge==1 end
     elseif n==10 then done=route(self,p,0,13)
     elseif n==11 then done=route(self,p,-5.2,13) and self.quiet
     elseif n==12 then done=route(self,p,0,13)
@@ -99,6 +140,11 @@ function Weir:OnTick(dt)
             assert(TransformBus.Event.GetParentId(item.mesh)==item.rack)
         end
     elseif n==15 then
+        if not self.checkedReset then
+            self.resetSettleTime=(self.resetSettleTime or 0)+dt
+            if self.resetSettleTime>.3 then checkSuitPose(self,false);self.checkedReset=true end
+            return
+        end
         if p.y < -4.98 then
             if aim(self, Vector3(0,1,0)) then input("Forward",true) end
         else input("Jump",true); done=true end

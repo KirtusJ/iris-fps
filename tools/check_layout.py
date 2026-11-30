@@ -138,6 +138,12 @@ def main():
     assert parent(expedition["Armored forearm"]) == mount["Id"]
     suit = expedition["Field suit"]
     assert parent(suit) == expedition["Armor rack"]["Id"]
+    filters = read(ROOT / "Registry/iris_collision.setreg")["Amazon"]["Gems"]["PhysX5"]["PhysXSystemConfiguration"]["CollisionConfig"]
+    movement, = (g for g in filters["Groups"]["GroupPresets"] if g["Name"] == "Player movement")
+    controller = one(expedition["Player"], "EditorCharacterControllerComponent")["Configuration"]
+    assert controller["CollisionGroupId"] == movement["Id"]
+    armor_layer = filters["Layers"]["LayerNames"].index("Suit hitbox")
+    assert movement["Group"]["Mask"] & 1 and not (movement["Group"]["Mask"] & (1 << armor_layer))
     armor_regions = ["Helmet", "Cuirass", "Waist"]
     for side in ("Left", "Right"):
         armor_regions.extend(side + " " + part for part in ("upper arm", "lower arm", "suit thigh", "suit shin", "suit boot"))
@@ -148,6 +154,7 @@ def main():
         assert parent(entity) == joint["Id"]
         collider = one(entity, "EditorColliderComponent")["ColliderConfiguration"]
         assert collider["InSceneQueries"] and not collider["Simulated"] and collider["ColliderTag"] == region
+        assert collider["CollisionLayer"]["Index"] == armor_layer
         assert one(entity, "EditorRigidBodyComponent")["Configuration"]["Kinematic"]
     for part in ("Heavy line breech", "Heavy line inner runner", "Heavy line outer runner"):
         entity = expedition[part]

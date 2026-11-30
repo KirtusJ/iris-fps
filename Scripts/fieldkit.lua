@@ -53,18 +53,23 @@ function Kit.new(body, mount)
         if not id then return nil end
         hand[#hand+1] = id
     end
-    suit.regions, suit.legs, suit.torsoMeshes = regions, legs, {}
-    local cuirass = child(suit.mesh, "Cuirass")
-    suit.helmetMeshes = TransformBus.Event.GetChildren(child(suit.mesh, "Helmet"))
-    suit.collar = child(cuirass, "Cuirass collar")
-    suit.gunArmMeshes = TransformBus.Event.GetChildren(child(suit.mesh, "Right lower arm"))
-    if not suit.collar then return nil end
-    for _, region in ipairs({cuirass, child(suit.mesh, "Waist")}) do
-        local meshes = TransformBus.Event.GetChildren(region)
-        for i = 1, #meshes do
-            local id = meshes[i]
-            suit.torsoMeshes[#suit.torsoMeshes+1] = {id=id, rest=TransformBus.Event.GetLocalTranslation(id)}
-        end
+    suit.regions, suit.legs, suit.waistMeshes = regions, legs, {}
+    suit.cameraHidden = {}
+    -- The close camera uses the weapon's grip and forearm when armed.
+    for _, name in ipairs({"Helmet", "Cuirass", "Left upper arm", "Right upper arm", "Left lower arm", "Right lower arm"}) do
+        local meshes = TransformBus.Event.GetChildren(child(suit.mesh, name))
+        for i = 1, #meshes do suit.cameraHidden[#suit.cameraHidden+1] = meshes[i] end
+    end
+    -- Query-only kinematic bodies normally preserve their world pose on a
+    -- parent move. These hitboxes must follow the suit from rack to wearer.
+    local updateFromParent = 0 -- AZ::OnParentChangedBehavior::Update
+    for _, region in ipairs(regions) do
+        TransformBus.Event.SetOnParentChangedBehavior(region, updateFromParent)
+    end
+    local waist = TransformBus.Event.GetChildren(child(suit.mesh, "Waist"))
+    for i = 1, #waist do
+        local id = waist[i]
+        suit.waistMeshes[#suit.waistMeshes+1] = {id=id, rest=TransformBus.Event.GetLocalTranslation(id)}
     end
     showMeshes(hand, false)
     return setmetatable({items={gun,suit}, railgun=gun, armor=suit, hand=hand}, Kit)
@@ -91,17 +96,14 @@ function Kit:Collect(item)
     item.equipped = true
     if item == self.railgun then showMeshes(self.hand, true) end
     if item == self.armor then
-        showMeshes(self.armor.helmetMeshes, false)
-        RenderMeshComponentRequestBus.Event.SetVisibility(self.armor.collar, false)
-        -- Give the eye room above the jacket when looking steeply downhill.
-        -- Only the owner's visual plates move. Hitboxes stay on the rig.
-        for _, plate in ipairs(self.armor.torsoMeshes) do
+        showMeshes(self.armor.cameraHidden, false)
+        RenderMeshComponentRequestBus.Event.SetVisibility(item.joint, false)
+        -- Recess the visible belt when the owner looks down through the jacket.
+        for _, plate in ipairs(self.armor.waistMeshes) do
             TransformBus.Event.SetLocalTranslation(plate.id, plate.rest + Vector3(0,-0.07,0))
         end
         self:UpdatePose()
     end
-    -- The railgun already draws the firing forearm at the grip.
-    if self.armor.equipped and self.railgun.equipped then showMeshes(self.armor.gunArmMeshes, false) end
 end
 
 function Kit:UpdatePose()
@@ -122,7 +124,7 @@ end
 
 function Kit:Reset()
     if self.armor.equipped then
-        for _, plate in ipairs(self.armor.torsoMeshes) do TransformBus.Event.SetLocalTranslation(plate.id, plate.rest) end
+        for _, plate in ipairs(self.armor.waistMeshes) do TransformBus.Event.SetLocalTranslation(plate.id, plate.rest) end
     end
     for _, item in ipairs(self.items) do
         if item.equipped then
@@ -134,9 +136,8 @@ function Kit:Reset()
     for _, leg in ipairs(self.armor.legs) do
         TransformBus.Event.SetLocalRotationQuaternion(leg.shell, Quaternion.CreateRotationZ(0))
     end
-    showMeshes(self.armor.helmetMeshes, true)
-    RenderMeshComponentRequestBus.Event.SetVisibility(self.armor.collar, true)
-    showMeshes(self.armor.gunArmMeshes, true)
+    showMeshes(self.armor.cameraHidden, true)
+    RenderMeshComponentRequestBus.Event.SetVisibility(self.armor.joint, true)
     showMeshes(self.hand, false)
 end
 
