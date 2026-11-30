@@ -12,7 +12,7 @@ The placeholder railgun rests on the blue rack ahead of the starting position. A
 
 One enemy placeholder stands on the west overlook. The other patrols across the bright terminal dais behind the eastern crown upright. Both use the slate body and pale rim, with a wider inward edge at distance. The upright cuts off the outline and stops the railgun trace. R returns the patrol to its starting end.
 
-A second rack in the lower channel holds a pair of placeholder field greaves. Press **F** within reach to fit them to both shins. Look down to see them move with Iris’s legs. Restarting the expedition returns both pickups to their racks. They turn with the player’s heading, stride with distance travelled, and tuck in flight.
+The lower-channel rack holds one complete field suit. Face it and press **F** to put it on. The first test set has a sealed helmet, a straight plated jacket, covered gloves and boots, and pale bands across dark joints. Look down while running or jumping to see the armored legs follow your stride. The suit has one equipped state and regional hitboxes. **R** returns the complete suit and the railgun to their racks.
 
 The upper walk crosses a gap. A fall leads to a lower channel with a recharge pad and striped recovery stairs. The west overlook is an optional quiet detour. There is no time limit. **R** restarts the expedition. The scanner and stationary relay proxies are provisional.
 

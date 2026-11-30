@@ -58,7 +58,7 @@ function Weir:FireHeavyLine()
     local nearest, finish = lineRange, eye + aim * lineRange
     for i = 1, #hits do
         local hit = hits[i]
-        if hit.EntityId ~= self.body and hit.Distance < nearest then
+        if hit.EntityId ~= self.body and not self.kit:IsWornRegion(hit.EntityId) and hit.Distance < nearest then
             nearest, finish = hit.Distance, hit.Position
         end
     end
@@ -99,6 +99,7 @@ end
 
 function Weir:OnTick(dt)
     self.kit = self.kit or require("Scripts.fieldkit").new(self.body, self.entityId)
+    if self.kit then self.kit:UpdatePose() end
     self.lineCooldown = math.max(0, self.lineCooldown - dt)
     local p = CharacterControllerRequestBus.Event.GetBasePosition(self.body)
     local grounded = CharacterGameplayRequestBus.Event.IsOnGround(self.body)

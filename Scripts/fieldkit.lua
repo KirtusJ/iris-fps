@@ -17,8 +17,8 @@ local function piece(rack, name, joint)
     end
 end
 
-local function showHand(hand, visible)
-    for _, mesh in ipairs(hand) do RenderMeshComponentRequestBus.Event.SetVisibility(mesh, visible) end
+local function showMeshes(meshes, visible)
+    for i = 1, #meshes do RenderMeshComponentRequestBus.Event.SetVisibility(meshes[i], visible) end
 end
 
 function Kit.new(body, mount)
@@ -27,19 +27,37 @@ function Kit.new(body, mount)
     local armor = child(level, "Armor rack")
     local rig = child(body, "Iris body")
     local gun = piece(rail, "Field railgun", mount)
-    local left = piece(armor, "Left field greave", child(child(rig, "Left hip"), "Left knee"))
-    local right = piece(armor, "Right field greave", child(child(rig, "Right hip"), "Right knee"))
-    if not (gun and left and right) then return nil end
+    local suit = piece(armor, "Field suit", rig)
+    if not (gun and suit) then return nil end
+    local regions, legs = {}, {}
+    for _, name in ipairs({"Helmet", "Cuirass", "Waist", "Left upper arm", "Right upper arm",
+                           "Left lower arm", "Right lower arm"}) do
+        local region = child(suit.mesh, name)
+        if not region then return nil end
+        regions[#regions+1] = region
+    end
+    for _, side in ipairs({"Left", "Right"}) do
+        local hip = child(suit.mesh, side .. " suit thigh")
+        local knee = child(hip, side .. " suit shin")
+        local foot = child(knee, side .. " suit boot")
+        local bodyHip = child(rig, side .. " hip")
+        local bodyKnee = child(bodyHip, side .. " knee")
+        if not (hip and knee and foot and bodyHip and bodyKnee) then return nil end
+        for _, id in ipairs({hip, knee, foot}) do regions[#regions+1] = id end
+        legs[#legs+1] = {shell=hip, joint=bodyHip}
+        legs[#legs+1] = {shell=knee, joint=bodyKnee}
+    end
     local hand = {}
     for _, name in ipairs({"Grip knuckles", "Gauntlet cuff", "Armored forearm", "Forearm plate"}) do
         local id = child(mount, name)
         if not id then return nil end
         hand[#hand+1] = id
     end
-    showHand(hand, false)
+    showMeshes(hand, false)
     local railgun = {name="RAILGUN", rack=rail, pieces={gun}}
-    local greaves = {name="FIELD GREAVES", rack=armor, pieces={left,right}}
-    return setmetatable({items={railgun,greaves}, railgun=railgun, greaves=greaves, hand=hand}, Kit)
+    local fieldSuit = {name="FIELD SUIT", rack=armor, pieces={suit}, regions=regions, legs=legs,
+                       helmetMeshes=TransformBus.Event.GetChildren(regions[1])}
+    return setmetatable({items={railgun,fieldSuit}, railgun=railgun, armor=fieldSuit, hand=hand}, Kit)
 end
 
 function Kit:Reachable(feet, facing)
@@ -63,7 +81,27 @@ function Kit:Collect(item)
         TransformBus.Event.SetLocalRotationQuaternion(part.mesh, Quaternion.CreateRotationZ(0))
     end
     item.equipped = true
-    if item == self.railgun then showHand(self.hand, true) end
+    if item == self.railgun then showMeshes(self.hand, true) end
+    if item == self.armor then
+        showMeshes(self.armor.helmetMeshes, false)
+        self:UpdatePose()
+    end
+end
+
+function Kit:UpdatePose()
+    if not self.armor.equipped then return end
+    for _, leg in ipairs(self.armor.legs) do
+        TransformBus.Event.SetLocalRotationQuaternion(leg.shell, TransformBus.Event.GetLocalRotationQuaternion(leg.joint))
+    end
+end
+
+function Kit:IsWornRegion(id)
+    if self.armor.equipped then
+        for _, region in ipairs(self.armor.regions) do
+            if id == region then return true end
+        end
+    end
+    return false
 end
 
 function Kit:Reset()
@@ -76,7 +114,11 @@ function Kit:Reset()
             item.equipped = false
         end
     end
-    showHand(self.hand, false)
+    for _, leg in ipairs(self.armor.legs) do
+        TransformBus.Event.SetLocalRotationQuaternion(leg.shell, Quaternion.CreateRotationZ(0))
+    end
+    showMeshes(self.armor.helmetMeshes, true)
+    showMeshes(self.hand, false)
 end
 
 return Kit

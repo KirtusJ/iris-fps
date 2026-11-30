@@ -136,8 +136,19 @@ def main():
     gun = expedition["Field railgun"]
     assert parent(gun) == expedition["Railgun rack"]["Id"]
     assert parent(expedition["Armored forearm"]) == mount["Id"]
+    suit = expedition["Field suit"]
+    assert parent(suit) == expedition["Armor rack"]["Id"]
+    armor_regions = ["Helmet", "Cuirass", "Waist"]
     for side in ("Left", "Right"):
-        assert parent(expedition[side + " field greave"]) == expedition["Armor rack"]["Id"]
+        armor_regions.extend(side + " " + part for part in ("upper arm", "lower arm", "suit thigh", "suit shin", "suit boot"))
+    for region in armor_regions:
+        entity = expedition[region]
+        joint = suit if "suit shin" not in region and "suit boot" not in region else expedition[
+            region.replace("shin", "thigh") if "shin" in region else region.replace("boot", "shin")]
+        assert parent(entity) == joint["Id"]
+        collider = one(entity, "EditorColliderComponent")["ColliderConfiguration"]
+        assert collider["InSceneQueries"] and not collider["Simulated"] and collider["ColliderTag"] == region
+        assert one(entity, "EditorRigidBodyComponent")["Configuration"]["Kinematic"]
     for part in ("Heavy line breech", "Heavy line inner runner", "Heavy line outer runner"):
         entity = expedition[part]
         assert parent(entity) == gun["Id"]
@@ -206,7 +217,7 @@ def main():
                     "passes/lowendrenderpipeline.azasset"]
         products.extend(["levels/weir/weir.spawnable", "scripts/weir.luac"])
         products.extend(["scripts/irisbody.luac", "scripts/crownpatrol.luac", "scripts/fieldkit.luac"])
-        for part in ("torsoblock", "thighblock", "shinblock", "bootblock"):
+        for part in ("torsoblock", "thighblock", "shinblock", "bootblock", "fieldshell"):
             products.extend([f"objects/irisbody/{part}.gltf.azmodel",
                              f"objects/irisbody/{part}_lod0_uv0.gltf.azbuffer",
                              f"objects/irisbody/{part}_lod0_uv1.gltf.azbuffer"])

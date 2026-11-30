@@ -6062,8 +6062,7 @@
             "Entity_[8622]",
             "Entity_[8623]",
             "Entity_[8624]",
-            "Entity_[8630]",
-            "Entity_[8640]"
+            "Entity_[8700]"
           ]
         },
         "Component_[5]": {
@@ -6333,9 +6332,9 @@
         }
       }
     },
-    "Entity_[8630]": {
-      "Id": "Entity_[8630]",
-      "Name": "Left field greave",
+    "Entity_[8700]": {
+      "Id": "Entity_[8700]",
+      "Name": "Field suit",
       "Components": {
         "Component_[1]": {
           "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
@@ -6343,14 +6342,14 @@
           "Parent Entity": "Entity_[8620]",
           "Transform Data": {
             "Translate": [
-              -0.17,
               0,
-              1.16
+              0,
+              0.85
             ],
             "Rotate": [
               0,
               0,
-              180
+              110
             ]
           }
         },
@@ -6358,28 +6357,93 @@
           "$type": "EditorEntitySortComponent",
           "Id": 2,
           "Child Entity Order": [
-            "Entity_[8631]",
-            "Entity_[8632]"
+            "Entity_[8701]",
+            "Entity_[8706]",
+            "Entity_[8711]",
+            "Entity_[8714]",
+            "Entity_[8717]",
+            "Entity_[8721]",
+            "Entity_[8733]",
+            "Entity_[8736]",
+            "Entity_[8740]"
           ]
         }
       }
     },
-    "Entity_[8631]": {
-      "Id": "Entity_[8631]",
-      "Name": "Left shin plate",
+    "Entity_[8701]": {
+      "Id": "Entity_[8701]",
+      "Name": "Helmet",
       "Components": {
         "Component_[1]": {
           "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
           "Id": 1,
-          "Parent Entity": "Entity_[8630]",
+          "Parent Entity": "Entity_[8700]",
           "Transform Data": {
             "Translate": [
               0,
-              0.087,
-              -0.18
+              -0.09,
+              1.625
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8702]",
+            "Entity_[8703]",
+            "Entity_[8704]",
+            "Entity_[8705]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorRigidBodyComponent",
+          "Id": 5,
+          "Configuration": {
+            "Kinematic": true,
+            "Gravity Enabled": false
+          }
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.289,
+                0.283,
+                0.314
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
+              0,
+              0,
+              0
             ],
-            "Rotate": [
-              5,
+            "Simulated": false,
+            "InSceneQueries": true,
+            "CollisionGroupId": {
+              "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
+            },
+            "ColliderTag": "Helmet"
+          }
+        }
+      }
+    },
+    "Entity_[8702]": {
+      "Id": "Entity_[8702]",
+      "Name": "Helmet shell",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8701]",
+          "Transform Data": {
+            "Translate": [
+              0,
               0,
               0
             ]
@@ -6389,9 +6453,9 @@
           "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
           "Id": 2,
           "NonUniformScale": [
-            0.155,
-            0.062,
-            0.25
+            0.289,
+            0.283,
+            0.314
           ]
         },
         "Component_[3]": {
@@ -6401,10 +6465,200 @@
             "Configuration": {
               "ModelAsset": {
                 "assetId": {
-                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
-                  "subId": 284301017
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
                 },
-                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8703]": {
+      "Id": "Entity_[8703]",
+      "Name": "Helmet visor",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8701]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.12,
+              0.01
+            ],
+            "Rotate": [
+              -8,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.266,
+            0.074,
+            0.122
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8704]": {
+      "Id": "Entity_[8704]",
+      "Name": "Helmet brow",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8701]",
+          "Transform Data": {
+            "Translate": [
+              -0.016,
+              0.142,
+              0.07
+            ],
+            "Rotate": [
+              -8,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.21,
+            0.033,
+            0.02
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8705]": {
+      "Id": "Entity_[8705]",
+      "Name": "Helmet beacon",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8701]",
+          "Transform Data": {
+            "Translate": [
+              0.107,
+              0.13,
+              0.059
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.025,
+            0.031,
+            0.036
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
               }
             }
           }
@@ -6429,22 +6683,80 @@
         }
       }
     },
-    "Entity_[8632]": {
-      "Id": "Entity_[8632]",
-      "Name": "Left shin band",
+    "Entity_[8706]": {
+      "Id": "Entity_[8706]",
+      "Name": "Cuirass",
       "Components": {
         "Component_[1]": {
           "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
           "Id": 1,
-          "Parent Entity": "Entity_[8630]",
+          "Parent Entity": "Entity_[8700]",
           "Transform Data": {
             "Translate": [
               0,
-              0.12,
-              -0.14
+              -0.109,
+              1.235
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8707]",
+            "Entity_[8708]",
+            "Entity_[8709]",
+            "Entity_[8710]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorRigidBodyComponent",
+          "Id": 5,
+          "Configuration": {
+            "Kinematic": true,
+            "Gravity Enabled": false
+          }
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.411,
+                0.269,
+                0.489
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
+              0,
+              0,
+              0
             ],
-            "Rotate": [
-              5,
+            "Simulated": false,
+            "InSceneQueries": true,
+            "CollisionGroupId": {
+              "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
+            },
+            "ColliderTag": "Cuirass"
+          }
+        }
+      }
+    },
+    "Entity_[8707]": {
+      "Id": "Entity_[8707]",
+      "Name": "Cuirass shell",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8706]",
+          "Transform Data": {
+            "Translate": [
+              0,
               0,
               0
             ]
@@ -6454,9 +6766,9 @@
           "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
           "Id": 2,
           "NonUniformScale": [
-            0.115,
-            0.015,
-            0.028
+            0.411,
+            0.269,
+            0.489
           ]
         },
         "Component_[3]": {
@@ -6466,10 +6778,10 @@
             "Configuration": {
               "ModelAsset": {
                 "assetId": {
-                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
-                  "subId": 284301017
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
                 },
-                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
               }
             }
           }
@@ -6483,9 +6795,9 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{718637A5-509C-5AAF-AB1E-59E4EB56C1F1}"
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
                     },
-                    "assetHint": "materials/ice.azmaterial"
+                    "assetHint": "materials/slate.azmaterial"
                   }
                 }
               }
@@ -6494,50 +6806,19 @@
         }
       }
     },
-    "Entity_[8640]": {
-      "Id": "Entity_[8640]",
-      "Name": "Right field greave",
+    "Entity_[8708]": {
+      "Id": "Entity_[8708]",
+      "Name": "Cuirass front",
       "Components": {
         "Component_[1]": {
           "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
           "Id": 1,
-          "Parent Entity": "Entity_[8620]",
-          "Transform Data": {
-            "Translate": [
-              0.17,
-              0,
-              1.16
-            ],
-            "Rotate": [
-              0,
-              0,
-              180
-            ]
-          }
-        },
-        "Component_[2]": {
-          "$type": "EditorEntitySortComponent",
-          "Id": 2,
-          "Child Entity Order": [
-            "Entity_[8641]",
-            "Entity_[8642]"
-          ]
-        }
-      }
-    },
-    "Entity_[8641]": {
-      "Id": "Entity_[8641]",
-      "Name": "Right shin plate",
-      "Components": {
-        "Component_[1]": {
-          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
-          "Id": 1,
-          "Parent Entity": "Entity_[8640]",
+          "Parent Entity": "Entity_[8706]",
           "Transform Data": {
             "Translate": [
               0,
-              0.087,
-              -0.18
+              0.125,
+              0.025
             ],
             "Rotate": [
               5,
@@ -6550,9 +6831,9 @@
           "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
           "Id": 2,
           "NonUniformScale": [
-            0.155,
-            0.062,
-            0.25
+            0.389,
+            0.083,
+            0.324
           ]
         },
         "Component_[3]": {
@@ -6562,10 +6843,1235 @@
             "Configuration": {
               "ModelAsset": {
                 "assetId": {
-                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
-                  "subId": 284301017
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
                 },
-                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8709]": {
+      "Id": "Entity_[8709]",
+      "Name": "Cuirass yoke",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8706]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.161,
+              0.131
+            ],
+            "Rotate": [
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.325,
+            0.032,
+            0.053
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8710]": {
+      "Id": "Entity_[8710]",
+      "Name": "Cuirass collar",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8706]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.015,
+              0.247
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.235,
+            0.221,
+            0.119
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8711]": {
+      "Id": "Entity_[8711]",
+      "Name": "Waist",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8700]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              -0.075,
+              0.914
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8712]",
+            "Entity_[8713]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorRigidBodyComponent",
+          "Id": 5,
+          "Configuration": {
+            "Kinematic": true,
+            "Gravity Enabled": false
+          }
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.371,
+                0.246,
+                0.229
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Simulated": false,
+            "InSceneQueries": true,
+            "CollisionGroupId": {
+              "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
+            },
+            "ColliderTag": "Waist"
+          }
+        }
+      }
+    },
+    "Entity_[8712]": {
+      "Id": "Entity_[8712]",
+      "Name": "Waist shell",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8711]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.371,
+            0.246,
+            0.229
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8713]": {
+      "Id": "Entity_[8713]",
+      "Name": "Waist belt",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8711]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.004,
+              -0.009
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.38,
+            0.26,
+            0.067
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8714]": {
+      "Id": "Entity_[8714]",
+      "Name": "Left upper arm",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8700]",
+          "Transform Data": {
+            "Translate": [
+              -0.254,
+              -0.094,
+              1.267
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8715]",
+            "Entity_[8716]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorRigidBodyComponent",
+          "Id": 5,
+          "Configuration": {
+            "Kinematic": true,
+            "Gravity Enabled": false
+          }
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.13,
+                0.173,
+                0.295
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Simulated": false,
+            "InSceneQueries": true,
+            "CollisionGroupId": {
+              "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
+            },
+            "ColliderTag": "Left upper arm"
+          }
+        }
+      }
+    },
+    "Entity_[8715]": {
+      "Id": "Entity_[8715]",
+      "Name": "Left upper arm shell",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8714]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.13,
+            0.173,
+            0.295
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8716]": {
+      "Id": "Entity_[8716]",
+      "Name": "Left upper arm cap",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8714]",
+          "Transform Data": {
+            "Translate": [
+              -0.014,
+              0,
+              0.073
+            ],
+            "Rotate": [
+              0,
+              -8,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.168,
+            0.206,
+            0.167
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8717]": {
+      "Id": "Entity_[8717]",
+      "Name": "Left lower arm",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8700]",
+          "Transform Data": {
+            "Translate": [
+              -0.27,
+              -0.053,
+              1.002
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8718]",
+            "Entity_[8719]",
+            "Entity_[8720]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorRigidBodyComponent",
+          "Id": 5,
+          "Configuration": {
+            "Kinematic": true,
+            "Gravity Enabled": false
+          }
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.132,
+                0.158,
+                0.263
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Simulated": false,
+            "InSceneQueries": true,
+            "CollisionGroupId": {
+              "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
+            },
+            "ColliderTag": "Left lower arm"
+          }
+        }
+      }
+    },
+    "Entity_[8718]": {
+      "Id": "Entity_[8718]",
+      "Name": "Left lower arm shell",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8717]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.132,
+            0.158,
+            0.263
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8719]": {
+      "Id": "Entity_[8719]",
+      "Name": "Left lower arm wrist",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8717]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.016,
+              -0.047
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.141,
+            0.17,
+            0.038
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8720]": {
+      "Id": "Entity_[8720]",
+      "Name": "Left lower arm glove",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8717]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.026,
+              -0.143
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.118,
+            0.143,
+            0.132
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8721]": {
+      "Id": "Entity_[8721]",
+      "Name": "Left suit thigh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8700]",
+          "Transform Data": {
+            "Translate": [
+              -0.115,
+              -0.038,
+              0.84
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8722]",
+            "Entity_[8723]",
+            "Entity_[8724]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorRigidBodyComponent",
+          "Id": 5,
+          "Configuration": {
+            "Kinematic": true,
+            "Gravity Enabled": false
+          }
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.19,
+                0.216,
+                0.373
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
+              0,
+              0.006,
+              -0.173
+            ],
+            "Simulated": false,
+            "InSceneQueries": true,
+            "CollisionGroupId": {
+              "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
+            },
+            "ColliderTag": "Left suit thigh"
+          }
+        }
+      }
+    },
+    "Entity_[8722]": {
+      "Id": "Entity_[8722]",
+      "Name": "Left suit thigh joint",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8721]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.004,
+              -0.18
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.188,
+            0.208,
+            0.389
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8723]": {
+      "Id": "Entity_[8723]",
+      "Name": "Left suit thigh shell",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8721]",
+          "Transform Data": {
+            "Translate": [
+              -0.009,
+              0.031,
+              -0.171
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.197,
+            0.201,
+            0.296
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8724]": {
+      "Id": "Entity_[8724]",
+      "Name": "Left suit shin",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8721]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.023,
+              -0.38
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8725]",
+            "Entity_[8726]",
+            "Entity_[8727]",
+            "Entity_[8728]",
+            "Entity_[8729]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorRigidBodyComponent",
+          "Id": 5,
+          "Configuration": {
+            "Kinematic": true,
+            "Gravity Enabled": false
+          }
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.166,
+                0.188,
+                0.388
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
+              0,
+              0.008,
+              -0.174
+            ],
+            "Simulated": false,
+            "InSceneQueries": true,
+            "CollisionGroupId": {
+              "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
+            },
+            "ColliderTag": "Left suit shin"
+          }
+        }
+      }
+    },
+    "Entity_[8725]": {
+      "Id": "Entity_[8725]",
+      "Name": "Left suit shin liner",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8724]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.002,
+              -0.177
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.157,
+            0.163,
+            0.395
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8726]": {
+      "Id": "Entity_[8726]",
+      "Name": "Left suit shin shell",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8724]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.039,
+              -0.181
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.171,
+            0.163,
+            0.309
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8727]": {
+      "Id": "Entity_[8727]",
+      "Name": "Left suit shin knee",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8724]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.079,
+              -0.032
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.165,
+            0.107,
+            0.116
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8728]": {
+      "Id": "Entity_[8728]",
+      "Name": "Left suit shin stripe",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8724]",
+          "Transform Data": {
+            "Translate": [
+              -0.041,
+              0.112,
+              -0.147
+            ],
+            "Rotate": [
+              4,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.041,
+            0.036,
+            0.17
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
               }
             }
           }
@@ -6590,24 +8096,81 @@
         }
       }
     },
-    "Entity_[8642]": {
-      "Id": "Entity_[8642]",
-      "Name": "Right shin band",
+    "Entity_[8729]": {
+      "Id": "Entity_[8729]",
+      "Name": "Left suit boot",
       "Components": {
         "Component_[1]": {
           "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
           "Id": 1,
-          "Parent Entity": "Entity_[8640]",
+          "Parent Entity": "Entity_[8724]",
           "Transform Data": {
             "Translate": [
               0,
-              0.12,
-              -0.14
-            ],
-            "Rotate": [
-              5,
+              0.004,
+              -0.46
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8730]",
+            "Entity_[8731]",
+            "Entity_[8732]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorRigidBodyComponent",
+          "Id": 5,
+          "Configuration": {
+            "Kinematic": true,
+            "Gravity Enabled": false
+          }
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.193,
+                0.316,
+                0.177
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
               0,
-              0
+              0.057,
+              0.093
+            ],
+            "Simulated": false,
+            "InSceneQueries": true,
+            "CollisionGroupId": {
+              "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
+            },
+            "ColliderTag": "Left suit boot"
+          }
+        }
+      }
+    },
+    "Entity_[8730]": {
+      "Id": "Entity_[8730]",
+      "Name": "Left suit boot sole",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8729]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.059,
+              0.068
             ]
           }
         },
@@ -6615,9 +8178,9 @@
           "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
           "Id": 2,
           "NonUniformScale": [
-            0.115,
-            0.015,
-            0.028
+            0.198,
+            0.327,
+            0.118
           ]
         },
         "Component_[3]": {
@@ -6627,10 +8190,10 @@
             "Configuration": {
               "ModelAsset": {
                 "assetId": {
-                  "guid": "{C15CD465-9589-56ED-945F-8416FA4798A3}",
-                  "subId": 284301017
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
                 },
-                "assetHint": "objects/_primitives/_box_1x1.azmodel"
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
               }
             }
           }
@@ -6644,9 +8207,1290 @@
                 "{}": {
                   "MaterialAsset": {
                     "assetId": {
-                      "guid": "{718637A5-509C-5AAF-AB1E-59E4EB56C1F1}"
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
                     },
-                    "assetHint": "materials/ice.azmaterial"
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8731]": {
+      "Id": "Entity_[8731]",
+      "Name": "Left suit boot toe",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8729]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.094,
+              0.114
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.183,
+            0.259,
+            0.116
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8732]": {
+      "Id": "Entity_[8732]",
+      "Name": "Left suit boot heel",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8729]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              -0.002,
+              0.156
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.148,
+            0.164,
+            0.141
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8733]": {
+      "Id": "Entity_[8733]",
+      "Name": "Right upper arm",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8700]",
+          "Transform Data": {
+            "Translate": [
+              0.254,
+              -0.094,
+              1.267
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8734]",
+            "Entity_[8735]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorRigidBodyComponent",
+          "Id": 5,
+          "Configuration": {
+            "Kinematic": true,
+            "Gravity Enabled": false
+          }
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.13,
+                0.173,
+                0.295
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Simulated": false,
+            "InSceneQueries": true,
+            "CollisionGroupId": {
+              "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
+            },
+            "ColliderTag": "Right upper arm"
+          }
+        }
+      }
+    },
+    "Entity_[8734]": {
+      "Id": "Entity_[8734]",
+      "Name": "Right upper arm shell",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8733]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.13,
+            0.173,
+            0.295
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8735]": {
+      "Id": "Entity_[8735]",
+      "Name": "Right upper arm cap",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8733]",
+          "Transform Data": {
+            "Translate": [
+              0.014,
+              0,
+              0.073
+            ],
+            "Rotate": [
+              0,
+              8,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.168,
+            0.206,
+            0.167
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8736]": {
+      "Id": "Entity_[8736]",
+      "Name": "Right lower arm",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8700]",
+          "Transform Data": {
+            "Translate": [
+              0.27,
+              -0.053,
+              1.002
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8737]",
+            "Entity_[8738]",
+            "Entity_[8739]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorRigidBodyComponent",
+          "Id": 5,
+          "Configuration": {
+            "Kinematic": true,
+            "Gravity Enabled": false
+          }
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.132,
+                0.158,
+                0.263
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
+              0,
+              0,
+              0
+            ],
+            "Simulated": false,
+            "InSceneQueries": true,
+            "CollisionGroupId": {
+              "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
+            },
+            "ColliderTag": "Right lower arm"
+          }
+        }
+      }
+    },
+    "Entity_[8737]": {
+      "Id": "Entity_[8737]",
+      "Name": "Right lower arm shell",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8736]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.132,
+            0.158,
+            0.263
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8738]": {
+      "Id": "Entity_[8738]",
+      "Name": "Right lower arm wrist",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8736]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.016,
+              -0.047
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.141,
+            0.17,
+            0.038
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8739]": {
+      "Id": "Entity_[8739]",
+      "Name": "Right lower arm glove",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8736]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.026,
+              -0.143
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.118,
+            0.143,
+            0.132
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8740]": {
+      "Id": "Entity_[8740]",
+      "Name": "Right suit thigh",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8700]",
+          "Transform Data": {
+            "Translate": [
+              0.115,
+              -0.038,
+              0.84
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8741]",
+            "Entity_[8742]",
+            "Entity_[8743]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorRigidBodyComponent",
+          "Id": 5,
+          "Configuration": {
+            "Kinematic": true,
+            "Gravity Enabled": false
+          }
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.19,
+                0.216,
+                0.373
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
+              0,
+              0.006,
+              -0.173
+            ],
+            "Simulated": false,
+            "InSceneQueries": true,
+            "CollisionGroupId": {
+              "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
+            },
+            "ColliderTag": "Right suit thigh"
+          }
+        }
+      }
+    },
+    "Entity_[8741]": {
+      "Id": "Entity_[8741]",
+      "Name": "Right suit thigh joint",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8740]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.004,
+              -0.18
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.188,
+            0.208,
+            0.389
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8742]": {
+      "Id": "Entity_[8742]",
+      "Name": "Right suit thigh shell",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8740]",
+          "Transform Data": {
+            "Translate": [
+              0.009,
+              0.031,
+              -0.171
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.197,
+            0.201,
+            0.296
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8743]": {
+      "Id": "Entity_[8743]",
+      "Name": "Right suit shin",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8740]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.023,
+              -0.38
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8744]",
+            "Entity_[8745]",
+            "Entity_[8746]",
+            "Entity_[8747]",
+            "Entity_[8748]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorRigidBodyComponent",
+          "Id": 5,
+          "Configuration": {
+            "Kinematic": true,
+            "Gravity Enabled": false
+          }
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.166,
+                0.188,
+                0.388
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
+              0,
+              0.008,
+              -0.174
+            ],
+            "Simulated": false,
+            "InSceneQueries": true,
+            "CollisionGroupId": {
+              "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
+            },
+            "ColliderTag": "Right suit shin"
+          }
+        }
+      }
+    },
+    "Entity_[8744]": {
+      "Id": "Entity_[8744]",
+      "Name": "Right suit shin liner",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8743]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.002,
+              -0.177
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.157,
+            0.163,
+            0.395
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8745]": {
+      "Id": "Entity_[8745]",
+      "Name": "Right suit shin shell",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8743]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.039,
+              -0.181
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.171,
+            0.163,
+            0.309
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8746]": {
+      "Id": "Entity_[8746]",
+      "Name": "Right suit shin knee",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8743]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.079,
+              -0.032
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.165,
+            0.107,
+            0.116
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{632955F3-3AB3-5E82-979A-C4C5194F3300}"
+                    },
+                    "assetHint": "materials/chalk.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8747]": {
+      "Id": "Entity_[8747]",
+      "Name": "Right suit shin stripe",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8743]",
+          "Transform Data": {
+            "Translate": [
+              0.041,
+              0.112,
+              -0.147
+            ],
+            "Rotate": [
+              4,
+              0,
+              0
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.041,
+            0.036,
+            0.17
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{914BB681-B4AA-5D0C-810C-0915CBCC1E77}"
+                    },
+                    "assetHint": "materials/cobalt.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8748]": {
+      "Id": "Entity_[8748]",
+      "Name": "Right suit boot",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8743]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.004,
+              -0.46
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "EditorEntitySortComponent",
+          "Id": 2,
+          "Child Entity Order": [
+            "Entity_[8749]",
+            "Entity_[8750]",
+            "Entity_[8751]"
+          ]
+        },
+        "Component_[5]": {
+          "$type": "EditorRigidBodyComponent",
+          "Id": 5,
+          "Configuration": {
+            "Kinematic": true,
+            "Gravity Enabled": false
+          }
+        },
+        "Component_[6]": {
+          "$type": "EditorColliderComponent",
+          "Id": 6,
+          "ShapeConfiguration": {
+            "ShapeType": 1,
+            "Box": {
+              "Configuration": [
+                0.193,
+                0.316,
+                0.177
+              ]
+            }
+          },
+          "ColliderConfiguration": {
+            "Position": [
+              0,
+              0.057,
+              0.093
+            ],
+            "Simulated": false,
+            "InSceneQueries": true,
+            "CollisionGroupId": {
+              "GroupId": "{CDB6B8D8-5CD0-40A8-874D-839B00A92EBB}"
+            },
+            "ColliderTag": "Right suit boot"
+          }
+        }
+      }
+    },
+    "Entity_[8749]": {
+      "Id": "Entity_[8749]",
+      "Name": "Right suit boot sole",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8748]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.059,
+              0.068
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.198,
+            0.327,
+            0.118
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{D261838D-20A7-5917-9A66-574533F4E337}"
+                    },
+                    "assetHint": "materials/graphite.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8750]": {
+      "Id": "Entity_[8750]",
+      "Name": "Right suit boot toe",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8748]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              0.094,
+              0.114
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.183,
+            0.259,
+            0.116
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{B693479E-1788-53E0-A44B-0D018A60049C}"
+                    },
+                    "assetHint": "materials/slate.azmaterial"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Entity_[8751]": {
+      "Id": "Entity_[8751]",
+      "Name": "Right suit boot heel",
+      "Components": {
+        "Component_[1]": {
+          "$type": "{27F1E1A1-8D9D-4C3B-BD3A-AFB9762449C0} TransformComponent",
+          "Id": 1,
+          "Parent Entity": "Entity_[8748]",
+          "Transform Data": {
+            "Translate": [
+              0,
+              -0.002,
+              0.156
+            ]
+          }
+        },
+        "Component_[2]": {
+          "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
+          "Id": 2,
+          "NonUniformScale": [
+            0.148,
+            0.164,
+            0.141
+          ]
+        },
+        "Component_[3]": {
+          "$type": "AZ::Render::EditorMeshComponent",
+          "Id": 3,
+          "Controller": {
+            "Configuration": {
+              "ModelAsset": {
+                "assetId": {
+                  "guid": "{55F768DE-ED1E-54FB-8596-B358C55F5605}",
+                  "subId": 276540252
+                },
+                "assetHint": "objects/irisbody/fieldshell.gltf.azmodel"
+              }
+            }
+          }
+        },
+        "Component_[4]": {
+          "$type": "EditorMaterialComponent",
+          "Id": 4,
+          "Controller": {
+            "Configuration": {
+              "materials": {
+                "{}": {
+                  "MaterialAsset": {
+                    "assetId": {
+                      "guid": "{05507286-736F-5F33-9B3C-7F294C7F9230}"
+                    },
+                    "assetHint": "materials/gunmetal.azmaterial"
                   }
                 }
               }

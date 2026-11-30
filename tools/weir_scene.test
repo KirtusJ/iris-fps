@@ -36,7 +36,7 @@ function Weir:OnTick(dt)
         if not self.emptyChecked then
             input("Collect",true); input("Collect",false)
             input("HeavyLine",true); input("HeavyLine",false)
-            assert(not self.kit.railgun.equipped and not self.testShots, "spawn granted equipment or a shot")
+            assert(not self.kit.railgun.equipped and not self.kit.armor.equipped and not self.testShots, "spawn granted equipment or a shot")
             self.emptyChecked=true
         elseif not self.kit.railgun.equipped then
             if route(self,p,0,-10.05) and aim(self,Vector3(.38-p.x,-8.7-p.y,0)) then
@@ -79,11 +79,13 @@ function Weir:OnTick(dt)
     elseif n==4 then done=route(self,p,0,-3)
     elseif n==5 then done=p.z<0.2 and CharacterGameplayRequestBus.Event.IsOnGround(self.body)
     elseif n==6 then
-        if route(self,p,6,-2.8) and aim(self,Vector3(4.6-p.x,-1.9-p.y,0)) then
+        if route(self,p,6,-2.8) and aim(self,Vector3(4.55-p.x,-3.2-p.y,0)) then
             input("Collect",true); input("Collect",false)
-            assert(self.kit.greaves.equipped, "armor remained on the lower rack")
-            for _,part in ipairs(self.kit.greaves.pieces) do assert(TransformBus.Event.GetParentId(part.mesh)==part.joint) end
-            Debug.Log("WEIR_GREAVES_COLLECTED"); done=true
+            local armor = self.kit.armor
+            assert(armor.equipped and #armor.pieces == 1 and #armor.regions == 13)
+            local suit = armor.pieces[1]
+            assert(TransformBus.Event.GetParentId(suit.mesh) == suit.joint)
+            Debug.Log("WEIR_SUIT_COLLECTED"); done=true
         end
     elseif n==7 then done=route(self,p,6,9) and p.z>2.2
     elseif n==8 then done=route(self,p,1.3,10) and self.charge==1
