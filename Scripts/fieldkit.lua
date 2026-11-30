@@ -56,7 +56,10 @@ function Kit.new(body, mount)
     showMeshes(hand, false)
     local railgun = {name="RAILGUN", rack=rail, pieces={gun}}
     local fieldSuit = {name="FIELD SUIT", rack=armor, pieces={suit}, regions=regions, legs=legs,
-                       helmetMeshes=TransformBus.Event.GetChildren(regions[1])}
+                       helmetMeshes=TransformBus.Event.GetChildren(regions[1]),
+                       collar=child(regions[2], "Cuirass collar"),
+                       gunArmMeshes=TransformBus.Event.GetChildren(child(suit.mesh, "Right lower arm"))}
+    if not fieldSuit.collar then return nil end
     return setmetatable({items={railgun,fieldSuit}, railgun=railgun, armor=fieldSuit, hand=hand}, Kit)
 end
 
@@ -84,8 +87,11 @@ function Kit:Collect(item)
     if item == self.railgun then showMeshes(self.hand, true) end
     if item == self.armor then
         showMeshes(self.armor.helmetMeshes, false)
+        RenderMeshComponentRequestBus.Event.SetVisibility(self.armor.collar, false)
         self:UpdatePose()
     end
+    -- The railgun already draws the firing forearm at the grip.
+    if self.armor.equipped and self.railgun.equipped then showMeshes(self.armor.gunArmMeshes, false) end
 end
 
 function Kit:UpdatePose()
@@ -118,6 +124,8 @@ function Kit:Reset()
         TransformBus.Event.SetLocalRotationQuaternion(leg.shell, Quaternion.CreateRotationZ(0))
     end
     showMeshes(self.armor.helmetMeshes, true)
+    RenderMeshComponentRequestBus.Event.SetVisibility(self.armor.collar, true)
+    showMeshes(self.armor.gunArmMeshes, true)
     showMeshes(self.hand, false)
 end
 

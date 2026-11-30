@@ -39,7 +39,7 @@ function Weir:OnTick(dt)
             assert(not self.kit.railgun.equipped and not self.kit.armor.equipped and not self.testShots, "spawn granted equipment or a shot")
             self.emptyChecked=true
         elseif not self.kit.railgun.equipped then
-            if route(self,p,0,-10.05) and aim(self,Vector3(.38-p.x,-8.7-p.y,0)) then
+            if route(self,p,1.05,-9.82) and aim(self,Vector3(1.35-p.x,-8.7-p.y,0)) then
                 input("Collect",true); input("Collect",false)
                 assert(self.kit.railgun.equipped and TransformBus.Event.GetParentId(self.kit.railgun.pieces[1].mesh)==self.entityId, "railgun stayed on its rack")
                 Debug.Log("WEIR_RAILGUN_COLLECTED")
@@ -79,7 +79,7 @@ function Weir:OnTick(dt)
     elseif n==4 then done=route(self,p,0,-3)
     elseif n==5 then done=p.z<0.2 and CharacterGameplayRequestBus.Event.IsOnGround(self.body)
     elseif n==6 then
-        if route(self,p,6,-2.8) and aim(self,Vector3(4.55-p.x,-3.2-p.y,0)) then
+        if route(self,p,5.88,-2.64) and aim(self,Vector3(4.6-p.x,-1.9-p.y,0)) then
             input("Collect",true); input("Collect",false)
             local armor = self.kit.armor
             assert(armor.equipped and #armor.pieces == 1 and #armor.regions == 13)
