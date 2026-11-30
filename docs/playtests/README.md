@@ -1,5 +1,7 @@
 # Weir expedition playtest archive
 
+The [bunny hopping study](bunny-hopping.md) compares timed runs, runner interviews and engine movement code with the measured Weir landing lines.
+
 The November 28 expedition pass records the placeholder railgun along Weir’s traversal route. The original film is 26.833 seconds long. Its matching review and cue timeline are under `takes/film-record-1795866519/` in the fixtures archive.
 
 The archive preserves the historical route inputs, capture and review scripts, and the first and revised input tapes. The shared *Linked Jumps* film cuts from Weir to CourtSession. Its verification file records the cut time, frame count and hashes of the component recordings.

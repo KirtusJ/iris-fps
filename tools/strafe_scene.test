@@ -1,0 +1,96 @@
+-- All trials launch north from the same spot on the Weir channel floor.
+local normalTick = Walk.OnTick
+local trials = {"look", "fixed", "opposed", "matched", "switch", "unprepared", "linked"}
+local function action(name, pressed, value)
+    local bus, id = InputEventNotificationBus.Event, InputEventNotificationId(name)
+    if pressed then bus.OnPressed(id, value or 1) else bus.OnReleased(id, 0) end
+end
+function Walk:OnTick(dt)
+    if self.strafeComplete then return normalTick(self,dt) end
+    local s = self.strafeTrial
+    if not s then
+        s = {index=1, time=0, phase="setup", results={}}
+        self.strafeTrial = s
+    end
+    local name = trials[s.index]
+    local doubleJump = name == "linked" or name == "unprepared"
+    local p = CharacterControllerRequestBus.Event.GetBasePosition(self.body)
+    local ground = CharacterGameplayRequestBus.Event.IsOnGround(self.body)
+    if s.phase == "setup" and s.time > .8 then
+        action("Reset",true)
+        CharacterControllerRequestBus.Event.SetBasePosition(self.body,Vector3(-8.85,-3.2,.02))
+        s.phase, s.time = "settle", 0
+    elseif s.phase == "settle" and s.time > .35 and ground then
+        action("Forward",true)
+        s.phase,s.time = "run",0
+    elseif s.phase == "run" and s.time > .22 then
+        action("Jump",true)
+        action("Jump",false)
+        s.phase,s.time,s.x,s.y = "flight",0,p.x,p.y
+    elseif s.phase == "flight" then
+        if s.time >= .08 and not s.armed then
+            action("Forward",false)
+            if name ~= "look" then action(s.second and "Left" or "Right",true) end
+            s.armed = true
+        end
+        if name == "switch" and s.time >= .36 and not s.changed then
+            action("Right",false)
+            action("Left",true)
+            s.changed = true
+        end
+        if s.armed and s.time < .64 and name ~= "fixed" then
+            local sign = (name == "opposed" or s.changed or s.second) and -1 or 1
+            action("MouseX",true,sign * math.rad(75) * dt / .0025)
+        end
+        if s.time >= .64 and not s.measureAt then
+            action("Right",false)
+            action("Left",false)
+            s.measureAt,s.measureX,s.measureY = s.time,p.x,p.y
+            s.speeds = {}
+        elseif s.measureAt and not ground and s.time-s.measureAt > .04 then
+            local v = CharacterControllerRequestBus.Event.GetVelocity(self.body)
+            table.insert(s.speeds, math.sqrt(v.x*v.x+v.y*v.y))
+        end
+        if name == "linked" and not s.second and s.measureAt then
+            -- A finite mouse sweep opens the return bend while the player coasts.
+            local turn = math.min(210*dt,35-(s.preparation or 0))
+            action("MouseX",true,math.rad(turn)/.0025)
+            s.preparation = (s.preparation or 0) + turn
+        end
+        if doubleJump and not s.second and s.time > .70 and self.vertical < 0 and p.z < .33 and not s.buffered then
+            action("Jump",true)
+            action("Jump",false)
+            s.buffered = true
+        end
+        if s.time > .5 and ground and doubleJump and not s.second then
+            assert(s.buffered, "second jump missed the input window")
+            s.second,s.time,s.measureAt,s.armed = true,0,nil,false
+        elseif s.time > .5 and ground then
+            assert(s.measureAt and s.time-s.measureAt > .12, "short physics interval")
+            local vx,vy = (p.x-s.measureX)/(s.time-s.measureAt),(p.y-s.measureY)/(s.time-s.measureAt)
+            assert(#s.speeds >= 3, "missing coast velocity samples")
+            table.sort(s.speeds)
+            local pace = s.speeds[math.ceil(#s.speeds/2)]
+            assert(math.abs(pace-math.sqrt(vx*vx+vy*vy))<.85, "coast displacement disagrees with velocity")
+            s.results[name] = {pace=pace, x=p.x-s.x, y=p.y-s.y}
+            local row = s.results[name]
+            Debug.Log(string.format("STRAFE_ROUTE %s %.3f %.3f %.3f %.3f",name,row.pace,row.x,row.y,s.time))
+            s.index = s.index+1
+            s.phase,s.time,s.armed,s.changed,s.measureAt = "setup",0,false,false,nil
+            s.second,s.buffered = false,false
+            if not trials[s.index] then
+                local a = s.results
+                assert(math.abs(a.look.x)<.08 and math.abs(a.look.pace-5)<.50)
+                assert(a.matched.pace>a.fixed.pace+.25 and a.matched.pace>a.opposed.pace+.25)
+                assert(a.matched.x>a.fixed.x+.35 and a.matched.x>a.opposed.x+.35)
+                assert(a.switch.x<a.matched.x-.50 and a.switch.y>3)
+                assert(a.linked.pace>6.2 and a.linked.pace<=7.41, "alternating links should exceed the straight ceiling")
+                assert(a.linked.pace>a.unprepared.pace+1, "return-bend setup should affect exit speed")
+                self.strafeComplete = true
+                Debug.Log("STRAFE_SCENE_COMPLETE")
+            end
+        end
+    end
+    normalTick(self,dt)
+    s.time = s.time+dt
+end

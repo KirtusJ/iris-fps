@@ -26,9 +26,9 @@ To replay the route, run `python tools/air_scene.py prepare ../weir-test --exped
 
 Walk with WASD, look with the mouse or arrow keys, and jump with Space. R returns you to spawn.
 
-Jump while moving and turn your view. Holding or releasing the takeoff direction carries you along the original line. Press a new WASD direction, or release and press the same key again, to steer toward the heading you are looking at when you press it. Let go of all directions to coast. Hold **Left Shift** in the air to slow down. Releasing the brake preserves the speed you have left. On landing, WASD follows the camera again.
+Jump while moving and turn your view. Holding or releasing the takeoff direction carries you along the original line. For a curved jump, release W, press D in the air and sweep the mouse right. Mirror it with A and a left sweep. Release the strafe to coast while aiming anywhere. For a correction toward a fixed heading, press W or S in the air. Hold **Left Shift** to brake and release it to carry the remaining speed.
 
-The default movement speed is **5 m/s**. To bunny hop, keep moving along your landing line and tap Space again near touchdown. A fresh press within 120 ms on either side of landing adds up to **0.8 m/s** to the horizontal speed you carry, up to **7.4 m/s**. Turn your view in flight to check the landing, or use Left Shift to brake. Waiting on the ground starts the next jump at walking speed.
+Walking speed is **5 m/s**. Keep moving along your landing line and tap Space again near touchdown to chain jumps. A well-aligned straight link adds up to **0.4 m/s** until you reach **6.2 m/s**. Air strafing can take you to **7.4 m/s**. A fresh jump press has 120 ms of leeway on either side of touchdown. You can release all directions to carry your speed through a quick landing jump. Waiting on the ground restores ordinary ground control.
 
 To replay the chain, run `python tools/air_scene.py prepare ../hop-test --hops`, build and launch the disposable project, and look for `HOP_SCENE_COMPLETE` in the game log. The route measures five takeoffs in the west channel, then checks braking, wall contact, held Space and standing jumps.
 

@@ -6,7 +6,8 @@ local airBraking = 18.0
 local gravity = 13.0
 local jumpSpeed = 5.6
 local jumpWindow = 0.12
-local hopGain, hopLimit = 0.8, 7.4
+local hopGain, straightLimit, hopLimit = 0.4, 6.2, 7.4
+local sideComponentLimit = 2.4
 local mouseRate = 0.0025
 local keyTurnRate = math.rad(95)
 
@@ -86,15 +87,21 @@ function Walk:OnTick(dt)
         self.velocityX, self.velocityY = wishX, wishY
         if self.landingWindow > 0 then
             local carry = math.sqrt(self.landX*self.landX + self.landY*self.landY)
-            local aligned = self.landX*wishX + self.landY*wishY >= 0.85*carry*speed
-            if carry >= 0.9*speed and aligned and self.down.Brake ~= 1 then
-                local pace = math.min(hopLimit, carry + (self.jumpBuffer > 0 and hopGain or 0))
+            local alignment = self.landX*wishX + self.landY*wishY
+            local aligned = alignment >= 0.85*carry*speed
+            if carry >= 0.9*speed and alignment >= -0.15*carry*speed and self.down.Brake ~= 1 then
+                local pace = math.min(hopLimit, carry)
+                if aligned and self.jumpBuffer > 0 then
+                    pace = math.max(pace, math.min(straightLimit, carry + hopGain))
+                end
                 self.velocityX, self.velocityY = self.landX*pace/carry, self.landY*pace/carry
             else
                 self.landingWindow = 0
             end
         end
-        self.steerYaw = nil
+        if self.jumpBuffer <= 0 or forward ~= 0 or right == 0 or self.landingWindow <= 0 then
+            self.steerYaw = nil
+        end
         self.vertical = 0
         if self.jumpBuffer > 0 then
             self.vertical, self.inJump = jumpSpeed, true
@@ -102,13 +109,23 @@ function Walk:OnTick(dt)
         end
     else
         self.vertical = self.vertical - gravity * dt
-        -- A new directional press picks a world-space heading. Looking around or
-        -- releasing the last direction leaves the existing horizontal speed alone.
+        -- Takeoff keys do not engage air steering. A fresh side strafe can
+        -- rotate with the view while a forward correction holds its heading.
         local braking = self.down.Brake == 1
         if braking or (forward == 0 and right == 0) then
             self.steerYaw = nil
         end
-        if braking or self.steerYaw then
+        if self.steerYaw and forward == 0 and right ~= 0 then
+            local sideX, sideY = right * math.cos(self.yaw), right * math.sin(self.yaw)
+            local component = self.velocityX * sideX + self.velocityY * sideY
+            local impulse = math.max(0, math.min(airAcceleration * dt, sideComponentLimit - component))
+            self.velocityX = self.velocityX + impulse * sideX
+            self.velocityY = self.velocityY + impulse * sideY
+            local pace = math.sqrt(self.velocityX^2 + self.velocityY^2)
+            if pace > hopLimit then
+                self.velocityX, self.velocityY = self.velocityX * hopLimit / pace, self.velocityY * hopLimit / pace
+            end
+        elseif braking or self.steerYaw then
             local targetX, targetY = 0, 0
             if not braking then
                 local cos, sin = math.cos(self.steerYaw), math.sin(self.steerYaw)

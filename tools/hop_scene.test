@@ -46,14 +46,21 @@ function Walk:OnTick(dt)
     local t=now-self.launchAt
     if t>.10 and not self.sampleAt then
         self.sampleAt,self.sampleY=now,p.y
+        self.hopSpeeds={}
     elseif self.sampleAt and now-self.sampleAt>.24 and not self.measured then
-        local actual=(p.y-self.sampleY)/(now-self.sampleAt)
+        table.sort(self.hopSpeeds)
+        assert(#self.hopSpeeds>=3,"missing physical velocity samples")
+        local actual=self.hopSpeeds[math.ceil(#self.hopSpeeds/2)]
+        local displacementSpeed=(p.y-self.sampleY)/(now-self.sampleAt)
+        assert(math.abs(actual-displacementSpeed)<.85,"coast velocity disagrees with travel")
         local expected=0
-        if self.caseName=="chain" then expected=math.min(7.4,5+.8*(self.hopCount-1))
+        if self.caseName=="chain" then expected=math.min(6.2,5+.4*(self.hopCount-1))
         elseif self.caseName=="held" then expected=5 end
         Debug.Log(string.format("HOP_SPEED %s %d %.3f %.3f",self.caseName,self.hopCount,actual,expected))
         assert(math.abs(actual-expected)<.40,"unexpected physical hop speed")
         self.measured=true
+    elseif self.sampleAt and not self.measured then
+        table.insert(self.hopSpeeds,CharacterControllerRequestBus.Event.GetVelocity(self.body).y)
     end
     if self.caseName=="chain" and self.hopCount==5 then
         if t>.08 and not self.turned then

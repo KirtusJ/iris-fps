@@ -153,8 +153,37 @@ for _, hz in ipairs({30, 60, 144}) do
     for _=1,math.floor(.07*hz) do walk:OnTick(dt) end
     grounded=true
     walk:OnTick(dt)
-    near(velocity.y,5.8)
+    near(velocity.y,5.4)
     assert(velocity.z>0)
+end
+-- Mirror the same sweep at three render steps and compare its physical input
+-- velocity. The scene fixture independently measures capsule travel.
+local function sweep(side, hz)
+    actions.Reset:OnPressed(1)
+    grounded = true
+    actions.Forward:OnPressed(1)
+    actions.Jump:OnPressed(1)
+    walk:OnTick(1/hz)
+    grounded = false
+    actions.Forward:OnReleased(0)
+    local strafe = side == 1 and actions.Right or actions.Left
+    strafe:OnPressed(1)
+    for _ = 1,hz/2 do
+        actions.MouseX:OnPressed(side*math.rad(75)/(.0025*hz))
+        walk:OnTick(1/hz)
+    end
+    strafe:OnReleased(0)
+    local vx,vy = velocity.x,velocity.y
+    actions.MouseX:OnPressed(120)
+    walk:OnTick(1/hz)
+    near(velocity.x,vx)
+    near(velocity.y,vy)
+    return vx,vy
+end
+local baseX,baseY = sweep(1,60)
+for _,hz in ipairs({30,60,144}) do
+    local x,y = sweep(-1,hz)
+    assert(math.abs(baseX+x)<.10 and math.abs(baseY-y)<.10)
 end
 walk:OnDeactivate()
 assert(liveConnections == 0)
