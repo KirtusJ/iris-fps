@@ -6,7 +6,7 @@ A single-player first-person expedition. Carry your momentum across Weir’s bro
 
 ## Weir
 
-Start on the southern terrace with a charged placeholder scanner. Find the southern relay by its single pale band, then the northern relay by its two bands. Face each relay and press **E** within nine metres. The HUD counts how many are awake. Each pulse spends one charge. Blue floor pads refill it, including after a miss. Activate both relays and walk through the northern crown to finish.
+Start on the southern terrace with a charged placeholder scanner. Find the southern relay by its single pale band, then the northern relay by its two bands. Get a clear view of each relay and press **E** within nine metres. The pulse stops at the first obstruction. The HUD counts how many are awake. Each pulse spends one charge. Blue floor pads refill it, including after a miss. Activate both relays and walk through the northern crown to finish.
 
 The placeholder railgun rests on the blue rack ahead of the starting position. Approach, face the rack and press **F** to take it. It sits low on the right of the first-person view and has unlimited ammunition for playtesting. Left-click sends a pale-blue line from between its twin guides toward the point under your aim. The line ends at the nearest world surface or placeholder or at 45 metres in clear space. Each press fires once, with half a second of recovery. E operates the relay scanner independently.
 

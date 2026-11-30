@@ -26,9 +26,9 @@ local function aim(self, v)
     if math.abs(pitch) > 0.005 then input("MouseY",true,-pitch/0.0025) end
     return math.abs(yaw)<0.07 and math.abs(pitch)<0.07
 end
-local function route(self, p, x, y)
+local function route(self, p, x, y, radius)
     local v=Vector3(x-p.x,y-p.y,0)
-    if v:GetLength()<0.42 then input("Forward",false); return true end
+    if v:GetLength()<(radius or 0.42) then input("Forward",false); return true end
     if aim(self,v) then input("Forward",true) else input("Forward",false) end
 end
 local function checkSuitPose(self, worn)
@@ -116,6 +116,24 @@ function Weir:OnTick(dt)
     local done=false
     if n==1 then input("Pulse",true);done=self.charge==0 and self.stage==1
     elseif n==2 then done=route(self,p,0,-10) and self.charge==1
+    elseif n==9 and not self.coverChecked then
+        local leg=self.coverLeg or 1
+        if leg==1 and route(self,p,0,24.35) then self.coverLeg=2
+        elseif leg==2 and route(self,p,2.8,24.35,.13) then self.coverLeg=3
+        elseif leg==3 then
+            local eye=TransformBus.Event.GetWorldTranslation(self.eye)
+            local delta=relays[2]-eye
+            if aim(self,delta) then
+                assert(self.stage==2 and self.charge==1 and delta:GetLength()<9)
+                input("HeavyLine",true);input("HeavyLine",false)
+                assert(math.abs(self.testHit.y-23.325)<.04, "fixture must face the near side of the crown upright")
+                input("Pulse",true);input("Pulse",false)
+                Debug.Log(string.format("WEIR_COVER_SCAN range=%.3f cover_y=%.3f stage=%d charge=%d",delta:GetLength(),self.testHit.y,self.stage,self.charge))
+                assert(self.stage==2 and self.charge==0, "the scanner reached through the crown upright")
+                self.coverLeg=4
+            end
+        elseif leg==4 and route(self,p,0,24.35) then self.coverLeg=5
+        elseif leg==5 and route(self,p,1.3,10) and self.charge==1 then self.coverChecked=true end
     elseif n==3 or n==9 then
         local target=relays[n==3 and 1 or 2]
         if aim(self,target-TransformBus.Event.GetWorldTranslation(self.eye)) then

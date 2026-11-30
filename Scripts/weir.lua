@@ -2,6 +2,7 @@ local Weir = { Properties = {} }
 
 -- Scanner targets are deliberately short-range. Both are on exposed posts.
 local relays = { Vector3(-2.8, -2.4, 4.0), Vector3(2.8, 17, 4.25) }
+local relayBodies = { "South proxy", "North proxy" }
 local objectives = { "SOUTH / ONE BAND", "NORTH / TWO BANDS", "REACH THE CROWN", "OPEN / R RESTART" }
 local pads = { Vector3(0, -10, 2.4), Vector3(6, -1.2, 0), Vector3(1.3, 10, 2.4) }
 local white, cyan, violet = Color(1, 1, 1, 1), Color(0.3, 0.88, 1, 1), Color(0.8, 0.4, 1, 1)
@@ -44,28 +45,32 @@ function Weir:OnActivate()
     self.tick = TickBus.Connect(self)
 end
 
-function Weir:FireHeavyLine()
-    if self.lineCooldown > 0 or not self.kit or not self.kit.railgun.equipped then return end
+function Weir:TraceFromEye(eye, direction, distance)
     local physics = GetPhysicsSystem()
     local scene = physics and physics:GetScene(physics:GetSceneHandle(DefaultPhysicsSceneName))
     if not scene then return end
-    local view = TransformBus.Event.GetWorldTM(self.eye)
-    local eye = view:GetTranslation()
-    local aim = view:GetBasisY():GetNormalized()
     local ray = RayCastRequest()
-    ray.Start, ray.Direction, ray.Distance = eye, aim, lineRange
+    ray.Start, ray.Direction, ray.Distance = eye, direction, distance
     -- Include the kinematic patrol. The eye begins inside Iris's own capsule.
     ray.ReportMultipleHits = true
     local result = scene:QueryScene(ray)
     local hits = result.HitArray
-    local nearest, finish = lineRange, eye + aim * lineRange
+    local nearest, finish = distance, eye + direction * distance
     local surface
     for i = 1, #hits do
         local hit = hits[i]
-        if hit.EntityId ~= self.body and not self.kit:IsWornRegion(hit.EntityId) and hit.Distance <= nearest then
+        if hit.EntityId ~= self.body and hit.Distance <= nearest and not (self.kit and self.kit:IsWornRegion(hit.EntityId)) then
             nearest, finish, surface = hit.Distance, hit.Position, hit.EntityId
         end
     end
+    return finish, surface
+end
+
+function Weir:FireHeavyLine()
+    if self.lineCooldown > 0 or not self.kit or not self.kit.railgun.equipped then return end
+    local view = TransformBus.Event.GetWorldTM(self.eye)
+    local finish, surface = self:TraceFromEye(view:GetTranslation(), view:GetBasisY():GetNormalized(), lineRange)
+    if not finish then return end
     -- The two visible guides end at this camera-local point in the Weir prefab.
     local model = TransformBus.Event.GetWorldTM(self.entityId)
     local near = model:GetTranslation() + model:GetBasisX()*0.220 + model:GetBasisY()*0.917 - model:GetBasisZ()*0.125
@@ -89,19 +94,25 @@ function Weir:Pulse()
         self:Notice("Empty scanner\nFind a blue pad")
         return
     end
-    self.charge = 0
     local view = TransformBus.Event.GetWorldTM(self.eye)
     local origin = view:GetTranslation()
     local delta = relays[self.stage] - origin
     local range = delta:GetLength()
     local facing = view:GetBasisY():GetNormalized()
-    if range > 0.01 and range <= 9 and facing:Dot(delta / range) >= 0.989 then
-        DebugDrawRequestBus.Broadcast.DrawLineLocationToLocation(origin + facing * 0.4, relays[self.stage], cyan, 0.3)
+    local aligned = range > 0.01 and range <= 9 and facing:Dot(delta / range) >= 0.989
+    local direction = aligned and delta / range or facing
+    local finish, surface = self:TraceFromEye(origin, direction, aligned and range or 4)
+    if not finish then return end
+    self.charge = 0
+    local scanned = aligned and surface and GameEntityContextRequestBus.Broadcast.GetEntityName(surface) == relayBodies[self.stage]
+    -- A very close hit must not start the visible pulse beyond the obstacle.
+    local start = origin + direction * math.min(0.4, (finish-origin):GetLength())
+    DebugDrawRequestBus.Broadcast.DrawLineLocationToLocation(start, finish, scanned and cyan or violet, scanned and 0.3 or 0.22)
+    if scanned then
         self.stage = self.stage + 1
         self:Notice(self.stage == 2 and "Recharge on blue" or "Both relays awake")
     else
-        DebugDrawRequestBus.Broadcast.DrawLineLocationToLocation(origin + facing * 0.4, origin + facing * 4, violet, 0.22)
-        self:Notice("Pulse missed\nRecharge on blue")
+        self:Notice(aligned and surface and "Signal blocked\nRecharge on blue" or "Pulse missed\nRecharge on blue")
     end
 end
 
