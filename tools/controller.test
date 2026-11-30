@@ -21,6 +21,7 @@ TransformBus = { Event = {
 CharacterControllerRequestBus = { Event = {
     AddVelocityForTick = function(_, value) velocity = value end,
     GetBasePosition = function() return position end,
+    GetVelocity = function() return velocity end,
     SetBasePosition = function(_, value) position = value end
 } }
 CharacterGameplayRequestBus = { Event = { IsOnGround = function() return grounded end } }
@@ -123,6 +124,37 @@ if actions.SwapEnd then
     assert(position.y == 13 and math.abs(velocity.y + 5) < 0.0001)
     actions.SwapEnd:OnPressed(1)
     assert(position.y == -13)
+end
+-- Timing bounds apply in seconds at both low and high input rates.
+for _, hz in ipairs({30, 60, 144}) do
+    local dt=1/hz
+    local function jumpAndDescend()
+        actions.Reset:OnPressed(1)
+        grounded=true
+        actions.Forward:OnPressed(1)
+        actions.Jump:OnPressed(1)
+        walk:OnTick(dt)
+        grounded=false
+        for _=1,hz do walk:OnTick(dt) end
+    end
+    jumpAndDescend()
+    actions.Jump:OnPressed(1)
+    for _=1,math.ceil(.16*hz) do walk:OnTick(dt) end
+    grounded=true
+    walk:OnTick(dt)
+    near(velocity.z,0) -- stale presses do not trigger a landing jump
+    for _=1,math.ceil(.16*hz) do walk:OnTick(dt) end
+    actions.Jump:OnPressed(1)
+    walk:OnTick(dt)
+    near(velocity.y,5) -- waiting on the ground starts a fresh chain
+
+    jumpAndDescend()
+    actions.Jump:OnPressed(1)
+    for _=1,math.floor(.07*hz) do walk:OnTick(dt) end
+    grounded=true
+    walk:OnTick(dt)
+    near(velocity.y,5.8)
+    assert(velocity.z>0)
 end
 walk:OnDeactivate()
 assert(liveConnections == 0)

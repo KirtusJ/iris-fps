@@ -1,0 +1,118 @@
+-- The setup places the player in Weir's open west channel. All movement uses the normal input bus.
+local tickWalk = Walk.OnTick
+local function key(name, pressed, value)
+    local id = InputEventNotificationId(name)
+    if pressed then InputEventNotificationBus.Event.OnPressed(id,value or 1)
+    else InputEventNotificationBus.Event.OnReleased(id,0) end
+end
+local function tapJump()
+    key("Jump",true)
+    key("Jump",false)
+end
+function Walk:OnTick(dt)
+    local previousVertical = self.vertical
+    tickWalk(self,dt)
+    if self.hopDone then return end
+    self.hopClock=(self.hopClock or 0)+dt
+    local now=self.hopClock
+    if not self.hopStart then
+        self.hopStart=now
+        return
+    end
+    if now-self.hopStart<.8 then return end
+    if not self.caseName then
+        self.caseName="chain"
+        CharacterControllerRequestBus.Event.SetBasePosition(self.body,Vector3(-8.85,-3.2,.02))
+        self.runAt=now+.4
+        self.hopCount=0
+    end
+    if now<self.runAt then return end
+    if not self.running then
+        if self.caseName~="standing" then key("Forward",true) end
+        self.running=true
+        self.startJump=now+.18
+    end
+    if now>=self.startJump and not self.firstPressed then
+        if self.caseName=="held" then key("Jump",true) else tapJump() end
+        self.firstPressed=true
+    end
+    local p=CharacterControllerRequestBus.Event.GetBasePosition(self.body)
+    local grounded=CharacterGameplayRequestBus.Event.IsOnGround(self.body)
+    if self.vertical>5.5 and previousVertical<=0 then
+        self.hopCount=self.hopCount+1
+        self.launchAt,self.sampleAt,self.nextPressed,self.landedAt=now,nil,false,nil
+    end
+    if not self.launchAt then return end
+    local t=now-self.launchAt
+    if t>.10 and not self.sampleAt then
+        self.sampleAt,self.sampleY=now,p.y
+    elseif self.sampleAt and now-self.sampleAt>.24 and not self.measured then
+        local actual=(p.y-self.sampleY)/(now-self.sampleAt)
+        local expected=0
+        if self.caseName=="chain" then expected=math.min(7.4,5+.8*(self.hopCount-1))
+        elseif self.caseName=="held" then expected=5 end
+        Debug.Log(string.format("HOP_SPEED %s %d %.3f %.3f",self.caseName,self.hopCount,actual,expected))
+        assert(math.abs(actual-expected)<.40,"unexpected physical hop speed")
+        self.measured=true
+    end
+    if self.caseName=="chain" and self.hopCount==5 then
+        if t>.08 and not self.turned then
+            key("Forward",false)
+            key("MouseX",true,math.pi/(2*.0025))
+            self.turned=true
+            self.coastX=p.x
+        elseif t>.45 and not self.braking then
+            assert(math.abs(p.x-self.coastX)<.08 and self.measured)
+            key("Brake",true)
+            self.braking=true
+        elseif t>.75 and not self.slowAt then
+            self.slowAt,self.slowY=now,p.y
+        elseif self.slowAt and now-self.slowAt>.13 then
+            local slowed=(p.y-self.slowY)/(now-self.slowAt)
+            assert(slowed<3,"brake did not slow chained momentum")
+            Debug.Log(string.format("HOP_BRAKE %.3f",slowed))
+            key("Brake",false)
+            self:Reset()
+            CharacterControllerRequestBus.Event.SetBasePosition(self.body,Vector3(-8.85,25.35,.02))
+            self.caseName,self.hopCount,self.runAt="wall",0,now+.55
+            self.running,self.firstPressed,self.launchAt,self.measured=false,false,nil,false
+        end
+        return
+    end
+    if self.caseName=="wall" and self.hopCount==2 and self.measured then
+        assert(math.abs(self.velocityY)<=5.01,"wall contact awarded speed")
+        key("Forward",false)
+        self:Reset()
+        CharacterControllerRequestBus.Event.SetBasePosition(self.body,Vector3(-8.85,-3.2,.02))
+        self.caseName,self.hopCount,self.runAt="held",0,now+.55
+        self.running,self.firstPressed,self.launchAt,self.measured=false,false,nil,false
+        return
+    end
+    if self.caseName=="held" then
+        assert(self.hopCount==1,"holding jump repeated a takeoff")
+        if t>1.25 then
+            assert(grounded and self.vertical==0)
+            key("Jump",false)
+            key("Forward",false)
+            self.caseName,self.hopCount,self.runAt="standing",0,now+.4
+            self.running,self.firstPressed,self.launchAt,self.measured=false,false,nil,false
+        end
+        return
+    end
+    if self.caseName=="standing" and self.hopCount==2 and self.measured then
+        assert(self.velocityX==0 and self.velocityY==0)
+        self.hopDone=true
+        Debug.Log("HOP_SCENE_COMPLETE")
+        return
+    end
+    if self.nextPressed or not self.measured then return end
+    local late=self.hopCount==2
+    if late and grounded and self.vertical<=0 then self.landedAt=self.landedAt or now end
+    if (late and self.landedAt and now-self.landedAt>=.035) or
+       (not late and self.vertical<0 and not grounded and p.z<.33) then
+        tapJump()
+        self.nextPressed=true
+        self.measured=false
+        self.sampleAt=nil
+    end
+end

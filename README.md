@@ -28,7 +28,11 @@ Walk with WASD, look with the mouse or arrow keys, and jump with Space. R return
 
 Jump while moving and turn your view. Holding or releasing the takeoff direction carries you along the original line. Press a new WASD direction, or release and press the same key again, to steer toward the heading you are looking at when you press it. Let go of all directions to coast. Hold **Left Shift** in the air to slow down. Releasing the brake preserves the speed you have left. On landing, WASD follows the camera again.
 
-The default movement speed is **5 m/s**. In three PhysX jumps from about one metre before the deck edge, the capsule first touched down 1.33 m inside the receiving ledge. From about 2.5 m before the edge, 4 m/s dropped Iris into the channel, 5 m/s caught the lip, and 6 m/s cleared it by 0.70 m. A quarter-turn of the camera and release of forward followed every takeoff.
+The default movement speed is **5 m/s**. To bunny hop, keep moving along your landing line and tap Space again near touchdown. A fresh press within 120 ms on either side of landing adds up to **0.8 m/s** to the horizontal speed you carry, up to **7.4 m/s**. Turn your view in flight to check the landing, or use Left Shift to brake. Waiting on the ground starts the next jump at walking speed.
+
+To replay the chain, run `python tools/air_scene.py prepare ../hop-test --hops`, build and launch the disposable project, and look for `HOP_SCENE_COMPLETE` in the game log. The route measures five takeoffs in the west channel, then checks braking, wall contact, held Space and standing jumps.
+
+In three single-jump PhysX trials from about one metre before the deck edge, the capsule first touched down 1.33 m inside the receiving ledge. From about 2.5 m before the edge, 4 m/s dropped Iris into the channel, 5 m/s caught the lip, and 6 m/s cleared it by 0.70 m. A quarter-turn of the camera and release of forward followed every takeoff.
 
 ## Run from source
 

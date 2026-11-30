@@ -5,6 +5,8 @@ local airAcceleration = 10.0
 local airBraking = 18.0
 local gravity = 13.0
 local jumpSpeed = 5.6
+local jumpWindow = 0.12
+local hopGain, hopLimit = 0.8, 7.4
 local mouseRate = 0.0025
 local keyTurnRate = math.rad(95)
 
@@ -24,7 +26,7 @@ function Walk:Reset()
     self.vertical = 0
     self.velocityX, self.velocityY = 0, 0
     self.steerYaw = nil
-    self.jumpRequested = false
+    self.jumpBuffer, self.landingWindow, self.inJump = 0, 0, false
     CharacterControllerRequestBus.Event.SetBasePosition(self.body, point)
 end
 
@@ -36,7 +38,7 @@ function Walk:OnActivate()
     self.yaw, self.pitch, self.vertical = 0, 0, 0
     self.velocityX, self.velocityY = 0, 0
     self.steerYaw = nil
-    self.jumpRequested = false
+    self.jumpBuffer, self.landingWindow, self.inJump = 0, 0, false
     for _, name in ipairs({ "Forward", "Back", "Left", "Right" }) do
         self:Bind(name, function()
             if self.down[name] ~= 1 then
@@ -52,7 +54,7 @@ function Walk:OnActivate()
     local mouseY = function(_, pixels) self.pitch = self.pitch - pixels * mouseRate end
     self:Bind("MouseX", mouseX, nil, mouseX)
     self:Bind("MouseY", mouseY, nil, mouseY)
-    self:Bind("Jump", function() self.jumpRequested = true end)
+    self:Bind("Jump", function() self.jumpBuffer = jumpWindow end)
     self:Bind("Reset", function() self:Reset() end)
 
     self.tick = TickBus.Connect(self)
@@ -63,6 +65,7 @@ function Walk:OnTick(dt)
     local function axis(positive, negative)
         return (self.down[positive] or 0) - (self.down[negative] or 0)
     end
+    local elapsed = dt
     dt = math.min(dt, 0.1)
     self.yaw = self.yaw + keyTurnRate * dt * axis("LookLeft", "LookRight")
     self.pitch = math.max(-1.45, math.min(1.45, self.pitch + keyTurnRate * dt * axis("LookUp", "LookDown")))
@@ -74,10 +77,29 @@ function Walk:OnTick(dt)
     local grounded = CharacterGameplayRequestBus.Event.IsOnGround(self.body)
     if grounded and self.vertical <= 0 then
         local cos, sin = math.cos(self.yaw), math.sin(self.yaw)
-        self.velocityX = (right * cos - forward * sin) * scale
-        self.velocityY = (forward * cos + right * sin) * scale
+        local wishX, wishY = (right * cos - forward * sin) * scale, (forward * cos + right * sin) * scale
+        if self.inJump then
+            local actual = CharacterControllerRequestBus.Event.GetVelocity(self.body)
+            self.landX, self.landY = actual.x, actual.y
+            self.landingWindow, self.inJump = jumpWindow, false
+        end
+        self.velocityX, self.velocityY = wishX, wishY
+        if self.landingWindow > 0 then
+            local carry = math.sqrt(self.landX*self.landX + self.landY*self.landY)
+            local aligned = self.landX*wishX + self.landY*wishY >= 0.85*carry*speed
+            if carry >= 0.9*speed and aligned and self.down.Brake ~= 1 then
+                local pace = math.min(hopLimit, carry + (self.jumpBuffer > 0 and hopGain or 0))
+                self.velocityX, self.velocityY = self.landX*pace/carry, self.landY*pace/carry
+            else
+                self.landingWindow = 0
+            end
+        end
         self.steerYaw = nil
-        self.vertical = self.jumpRequested and jumpSpeed or 0
+        self.vertical = 0
+        if self.jumpBuffer > 0 then
+            self.vertical, self.inJump = jumpSpeed, true
+            self.jumpBuffer, self.landingWindow = 0, 0
+        end
     else
         self.vertical = self.vertical - gravity * dt
         -- A new directional press picks a world-space heading. Looking around or
@@ -90,8 +112,10 @@ function Walk:OnTick(dt)
             local targetX, targetY = 0, 0
             if not braking then
                 local cos, sin = math.cos(self.steerYaw), math.sin(self.steerYaw)
-                targetX = (right * cos - forward * sin) * scale
-                targetY = (forward * cos + right * sin) * scale
+                local pace = math.max(speed, math.sqrt(self.velocityX^2 + self.velocityY^2))
+                local steerScale = scale * pace / speed
+                targetX = (right * cos - forward * sin) * steerScale
+                targetY = (forward * cos + right * sin) * steerScale
             end
             local dx, dy = targetX - self.velocityX, targetY - self.velocityY
             local distance = math.sqrt(dx * dx + dy * dy)
@@ -104,7 +128,8 @@ function Walk:OnTick(dt)
             end
         end
     end
-    self.jumpRequested = false
+    self.jumpBuffer = math.max(0, self.jumpBuffer - elapsed)
+    self.landingWindow = math.max(0, self.landingWindow - elapsed)
     local velocity = Vector3(self.velocityX, self.velocityY, self.vertical)
     CharacterControllerRequestBus.Event.AddVelocityForTick(self.body, velocity)
 end
