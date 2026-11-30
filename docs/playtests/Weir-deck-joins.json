@@ -1,0 +1,102 @@
+{
+  "method": "Downward PhysX rays through the 2.4 m deck top during the full Weir expedition. Names identify every hit at the walking surface. Normal input drove the route from the channel up the recovery stairs, across the overlook and into the crown.",
+  "points_xy_m": {
+    "return_landing": [
+      0.2,
+      9.55
+    ],
+    "step_10": [
+      6,
+      7.535
+    ],
+    "terminal_dais": [
+      0,
+      22.15
+    ],
+    "bay": [
+      -2.6,
+      13
+    ],
+    "chalk": [
+      -1.8,
+      13
+    ]
+  },
+  "runs": {
+    "before": {
+      "take": "before-weir-1796025046",
+      "source": "aca2e3ebcaf8b80ba2d99cbcb118afd76c066119",
+      "hits": {
+        "return_landing": [
+          "North causeway",
+          "Return landing"
+        ],
+        "step_10": [
+          "Recovery step 10",
+          "Return landing"
+        ],
+        "terminal_dais": [
+          "North causeway",
+          "Terminal dais"
+        ],
+        "bay": [
+          "West connecting step",
+          "West quiet bay"
+        ],
+        "chalk": [
+          "North causeway",
+          "West connecting step"
+        ]
+      },
+      "completed_route_stages": 18,
+      "recovery_stair_samples": 64,
+      "stair_exit_xyz_m": [
+        5.99,
+        8.64,
+        2.4
+      ]
+    },
+    "after": {
+      "take": "after-weir-1796026464",
+      "source": "be76b1ffcdedb752b50d2cce0878a9f1b22e07e8",
+      "hits": {
+        "return_landing": [
+          "North causeway"
+        ],
+        "step_10": [
+          "Return landing"
+        ],
+        "terminal_dais": [
+          "Terminal dais"
+        ],
+        "bay": [
+          "West connecting step"
+        ],
+        "chalk": [
+          "North causeway"
+        ]
+      },
+      "completed_route_stages": 18,
+      "recovery_stair_samples": 65,
+      "stair_exit_xyz_m": [
+        5.99,
+        8.63,
+        2.4
+      ]
+    }
+  },
+  "spillway": {
+    "take": "spillway-1796026688",
+    "method": "One move to the foot of the stairs for setup, then ordinary forward and left inputs. The live capsule passed all ten 0.24 m rises, crossed to the receiving ledge and stopped at the north wall.",
+    "landing_xyz_m": [
+      5.0,
+      12.35,
+      2.4
+    ],
+    "wall_contact_xyz_m": [
+      1.4167,
+      12.58,
+      2.4
+    ]
+  }
+}
