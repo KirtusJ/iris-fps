@@ -41,7 +41,7 @@ function Weir:OnTick(dt)
         elseif not self.kit.railgun.equipped then
             if route(self,p,1.05,-9.82) and aim(self,Vector3(1.35-p.x,-8.7-p.y,0)) then
                 input("Collect",true); input("Collect",false)
-                assert(self.kit.railgun.equipped and TransformBus.Event.GetParentId(self.kit.railgun.pieces[1].mesh)==self.entityId, "railgun stayed on its rack")
+                assert(self.kit.railgun.equipped and TransformBus.Event.GetParentId(self.kit.railgun.mesh)==self.entityId, "railgun stayed on its rack")
                 Debug.Log("WEIR_RAILGUN_COLLECTED")
             end
         elseif route(self,p,0,-11.95) and aim(self,Vector3(0,1,0)) then self.rackChecked=true end
@@ -82,9 +82,8 @@ function Weir:OnTick(dt)
         if route(self,p,5.88,-2.64) and aim(self,Vector3(4.6-p.x,-1.9-p.y,0)) then
             input("Collect",true); input("Collect",false)
             local armor = self.kit.armor
-            assert(armor.equipped and #armor.pieces == 1 and #armor.regions == 13)
-            local suit = armor.pieces[1]
-            assert(TransformBus.Event.GetParentId(suit.mesh) == suit.joint)
+            assert(armor.equipped and #armor.regions == 13)
+            assert(TransformBus.Event.GetParentId(armor.mesh) == armor.joint)
             Debug.Log("WEIR_SUIT_COLLECTED"); done=true
         end
     elseif n==7 then done=route(self,p,6,9) and p.z>2.2
@@ -97,7 +96,7 @@ function Weir:OnTick(dt)
         input("Reset",true);done=self.stage==1
         for _,item in ipairs(self.kit.items) do
             assert(not item.equipped)
-            for _,part in ipairs(item.pieces) do assert(TransformBus.Event.GetParentId(part.mesh)==item.rack) end
+            assert(TransformBus.Event.GetParentId(item.mesh)==item.rack)
         end
     elseif n==15 then
         if p.y < -4.98 then

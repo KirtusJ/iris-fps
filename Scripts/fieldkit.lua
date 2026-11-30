@@ -10,10 +10,10 @@ local function child(parent, name)
     end
 end
 
-local function piece(rack, name, joint)
+local function rackItem(rack, name, joint, label)
     local mesh = child(rack, name)
     if mesh and joint then
-        return {mesh=mesh, joint=joint, display=TransformBus.Event.GetLocalTM(mesh)}
+        return {mesh=mesh, joint=joint, rack=rack, name=label, display=TransformBus.Event.GetLocalTM(mesh)}
     end
 end
 
@@ -26,8 +26,8 @@ function Kit.new(body, mount)
     local rail = child(level, "Railgun rack")
     local armor = child(level, "Armor rack")
     local rig = child(body, "Iris body")
-    local gun = piece(rail, "Field railgun", mount)
-    local suit = piece(armor, "Field suit", rig)
+    local gun = rackItem(rail, "Field railgun", mount, "RAILGUN")
+    local suit = rackItem(armor, "Field suit", rig, "FIELD SUIT")
     if not (gun and suit) then return nil end
     local regions, legs = {}, {}
     for _, name in ipairs({"Helmet", "Cuirass", "Waist", "Left upper arm", "Right upper arm",
@@ -53,14 +53,21 @@ function Kit.new(body, mount)
         if not id then return nil end
         hand[#hand+1] = id
     end
+    suit.regions, suit.legs, suit.torsoMeshes = regions, legs, {}
+    local cuirass = child(suit.mesh, "Cuirass")
+    suit.helmetMeshes = TransformBus.Event.GetChildren(child(suit.mesh, "Helmet"))
+    suit.collar = child(cuirass, "Cuirass collar")
+    suit.gunArmMeshes = TransformBus.Event.GetChildren(child(suit.mesh, "Right lower arm"))
+    if not suit.collar then return nil end
+    for _, region in ipairs({cuirass, child(suit.mesh, "Waist")}) do
+        local meshes = TransformBus.Event.GetChildren(region)
+        for i = 1, #meshes do
+            local id = meshes[i]
+            suit.torsoMeshes[#suit.torsoMeshes+1] = {id=id, rest=TransformBus.Event.GetLocalTranslation(id)}
+        end
+    end
     showMeshes(hand, false)
-    local railgun = {name="RAILGUN", rack=rail, pieces={gun}}
-    local fieldSuit = {name="FIELD SUIT", rack=armor, pieces={suit}, regions=regions, legs=legs,
-                       helmetMeshes=TransformBus.Event.GetChildren(regions[1]),
-                       collar=child(regions[2], "Cuirass collar"),
-                       gunArmMeshes=TransformBus.Event.GetChildren(child(suit.mesh, "Right lower arm"))}
-    if not fieldSuit.collar then return nil end
-    return setmetatable({items={railgun,fieldSuit}, railgun=railgun, armor=fieldSuit, hand=hand}, Kit)
+    return setmetatable({items={gun,suit}, railgun=gun, armor=suit, hand=hand}, Kit)
 end
 
 function Kit:Reachable(feet, facing)
@@ -78,16 +85,19 @@ end
 
 function Kit:Collect(item)
     if not item or item.equipped then return end
-    for _, part in ipairs(item.pieces) do
-        TransformBus.Event.SetParentRelative(part.mesh, part.joint)
-        TransformBus.Event.SetLocalTranslation(part.mesh, Vector3(0,0,0))
-        TransformBus.Event.SetLocalRotationQuaternion(part.mesh, Quaternion.CreateRotationZ(0))
-    end
+    TransformBus.Event.SetParentRelative(item.mesh, item.joint)
+    TransformBus.Event.SetLocalTranslation(item.mesh, Vector3(0,0,0))
+    TransformBus.Event.SetLocalRotationQuaternion(item.mesh, Quaternion.CreateRotationZ(0))
     item.equipped = true
     if item == self.railgun then showMeshes(self.hand, true) end
     if item == self.armor then
         showMeshes(self.armor.helmetMeshes, false)
         RenderMeshComponentRequestBus.Event.SetVisibility(self.armor.collar, false)
+        -- Give the eye room above the jacket when looking steeply downhill.
+        -- Only the owner's visual plates move. Hitboxes stay on the rig.
+        for _, plate in ipairs(self.armor.torsoMeshes) do
+            TransformBus.Event.SetLocalTranslation(plate.id, plate.rest + Vector3(0,-0.07,0))
+        end
         self:UpdatePose()
     end
     -- The railgun already draws the firing forearm at the grip.
@@ -111,12 +121,13 @@ function Kit:IsWornRegion(id)
 end
 
 function Kit:Reset()
+    if self.armor.equipped then
+        for _, plate in ipairs(self.armor.torsoMeshes) do TransformBus.Event.SetLocalTranslation(plate.id, plate.rest) end
+    end
     for _, item in ipairs(self.items) do
         if item.equipped then
-            for _, part in ipairs(item.pieces) do
-                TransformBus.Event.SetParentRelative(part.mesh, item.rack)
-                TransformBus.Event.SetLocalTM(part.mesh, part.display)
-            end
+            TransformBus.Event.SetParentRelative(item.mesh, item.rack)
+            TransformBus.Event.SetLocalTM(item.mesh, item.display)
             item.equipped = false
         end
     end
