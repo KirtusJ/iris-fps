@@ -52,6 +52,27 @@ def check_cooked_placeholder(path):
     assert all(-0.32 <= lo < 0 < hi <= 0.32 for lo, hi in ((xmin, xmax), (ymin, ymax)))
 
 
+def check_deck_joins(entries, joins):
+    """Walkable boxes must meet at a shared edge in both the mesh and PhysX."""
+    bounds = {}
+    for name in {name for a, b, _ in joins for name in (a, b)}:
+        deck, mesh = entries[name], entries[name + " mesh"]
+        transform = one(deck, " TransformComponent")
+        assert transform["Parent Entity"] == "ContainerEntity"
+        position = transform["Transform Data"]["Translate"]
+        size = one(deck, "EditorColliderComponent")["ShapeConfiguration"]["Box"]["Configuration"]
+        child = one(mesh, " TransformComponent")
+        assert child["Parent Entity"] == deck["Id"] and child["Transform Data"] == {"Translate": [0, 0, 0]}
+        assert one(mesh, " EditorNonUniformScaleComponent")["NonUniformScale"] == size
+        bounds[name] = [(c - s / 2, c + s / 2) for c, s in zip(position, size)]
+    for before, after, axis in joins:
+        a, b = bounds[before], bounds[after]
+        lateral = 1 - axis
+        width = min(a[lateral][1], b[lateral][1]) - max(a[lateral][0], b[lateral][0])
+        assert math.isclose(a[axis][1], b[axis][0], abs_tol=1e-5), (before, after, "gap or overlap")
+        assert width >= 0.7 and math.isclose(a[2][1], b[2][1], abs_tol=1e-5), (before, after, "crossing")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", choices=["pc", "linux"], help="also check the processed asset products")
@@ -70,6 +91,13 @@ def main():
     parent = lambda e: one(e, " TransformComponent")["Parent Entity"]
     position = lambda e: one(e, " TransformComponent")["Transform Data"]["Translate"]
     expedition = {e["Name"]: e for e in district["Entities"].values()}
+    check_deck_joins(expedition, [
+        ("Recovery step 10", "Return landing", 1), ("Receiving walk", "Return landing", 0),
+        ("North causeway", "Return landing", 0), ("Receiving walk", "North causeway", 1),
+        ("West quiet bay", "West connecting step", 0), ("West connecting step", "North causeway", 0),
+        ("North causeway", "Terminal dais", 1),
+    ])
+    check_deck_joins(names, [("Recovery tread 10", "Recovery landing", 1), ("Receiving ledge", "Recovery landing", 0)])
     for stand_in, platform in (("Overlook placeholder", "West quiet bay"), ("Crown placeholder", "Terminal dais")):
         body, mesh = expedition[stand_in], expedition[stand_in + " mesh"]
         shape = one(body, "EditorColliderComponent")["ShapeConfiguration"]["Capsule"]

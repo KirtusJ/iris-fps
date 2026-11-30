@@ -433,7 +433,7 @@
           "Transform Data": {
             "Translate": [
               0,
-              5.55,
+              5.5,
               1.2
             ]
           }
@@ -450,7 +450,7 @@
             "Box": {
               "Configuration": [
                 5,
-                15.1,
+                15,
                 2.4
               ]
             }
@@ -486,7 +486,7 @@
           "Id": 2,
           "NonUniformScale": [
             5,
-            15.1,
+            15,
             2.4
           ]
         },
@@ -1771,8 +1771,8 @@
           "Parent Entity": "ContainerEntity",
           "Transform Data": {
             "Translate": [
-              4.0,
-              12.25,
+              4.4,
+              12.5,
               1.2
             ]
           }
@@ -1788,8 +1788,8 @@
             "ShapeType": 1,
             "Box": {
               "Configuration": [
-                3.0,
-                1.5,
+                3.8,
+                1,
                 2.4
               ]
             }
@@ -1824,8 +1824,8 @@
           "$type": "{2933FB4F-B3DA-4CD1-8106-F37300730777} EditorNonUniformScaleComponent",
           "Id": 2,
           "NonUniformScale": [
-            3.0,
-            1.5,
+            3.8,
+            1,
             2.4
           ]
         },
