@@ -35,14 +35,15 @@ end
 function Weir:OnTick(dt)
     gameTick(self,dt)
     if self.testPhase=="done" or not self.kit or not self.emitter then return end
-    self.age=(self.age or 0)+dt
+    if not self.testPhase then phase(self,"settle");return end
+    self.age=self.age+dt
     local kit=self.kit
     assert(kit.pin,"pin station missing")
     assert(self.age<10,"timeout in "..tostring(self.testPhase))
     local x=TransformBus.Event.GetWorldTranslation(self.emitter).x
     local left=self.lastPatrolX and x<self.lastPatrolX
     self.lastPatrolX=x
-    if not self.testPhase and self.age>.6 then
+    if self.testPhase=="settle" and self.age>.6 then
         tap("HeavyLine");tap("SwitchWeapon")
         assert(self.shots==0 and not kit.active)
         place(self,-2.1,-9.8)

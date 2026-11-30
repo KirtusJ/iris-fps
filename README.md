@@ -30,6 +30,8 @@ To replay the damage checks, run `python tools/air_scene.py prepare ../weir-cont
 
 To check the pin in the live scene, prepare a scratch project with `python tools/air_scene.py prepare ../weir-pin-test --pin`. Build and launch it the same way. The fixture checks the racks, weapon switching, patrol crossings, cover, range and reset. A passing run writes `WEIR_PIN_COMPLETE` to the game log.
 
+From the approach to the crown, a shot fired directly at the crossing patrol missed and struck the sill behind it. Shooting ahead on the same bearing hit the patrol after 0.47 seconds of flight. A separate shot into the upright stopped after 3.85 metres. [Packaged playtest measurements](docs/playtests/Weir-pin.json)
+
 To replay the route, run `python tools/air_scene.py prepare ../weir-test --expedition` from this checkout. Build and launch that scratch project with its own `tools/play.py`. The driver sends ordinary input actions and reads the live PhysX capsule and mission state. Look for `WEIR_ROUTE_COMPLETE` in the game log. The first pass spends a charge on a miss, takes the lower stairs, visits the west overlook and reaches the crown. The second pass turns and uses the scanner in flight, lands on the upper walk, then restarts.
 
 ## Controls

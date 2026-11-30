@@ -1,0 +1,63 @@
+{
+  "build": {
+    "repo": "iris-fps",
+    "revision": "f644625c241473046f960befd739967369475669",
+    "run": 46414009769,
+    "artifact": 15377687390,
+    "sha256": "sha256:1db5885e072b8bff62791586f76f3f1177c6ef6ceebf104c8c6a541d895a8853",
+    "bytes": 548277392
+  },
+  "method": "Packaged Windows Weir on Vulkan. Each check appends a driver to the production expedition script. The crossing check places Iris and uses action inputs at a fixed camera bearing. The moving patrol and PhysX determine first contact. This is a scripted mechanics check.",
+  "runs": {
+    "pin": {
+      "run": "weir-pin-pin-1796041655",
+      "log_sha256": "43238cc59cad1fc2679fdc46ffb4cf7538369750105c5d1a75f70873b120f29a",
+      "completion": "WEIR_PIN_COMPLETE"
+    },
+    "damage": {
+      "run": "weir-pin-damage-1796041685",
+      "log_sha256": "ce8200897bf8a57e195d2400d8641c8f2b270a036a4230245d6c452028c67986",
+      "completion": "WEIR_DAMAGE_COMPLETE"
+    },
+    "route": {
+      "run": "weir-pin-route-1796041724",
+      "log_sha256": "433779f5c7b13d007ba37b1d7de239add11ff7a22cafce4af8bb07921833c008",
+      "completion": "WEIR_ROUTE_COMPLETE"
+    }
+  },
+  "crossings": [
+    {
+      "patrol_x_at_fire_m": 0.094,
+      "patrol_x_at_resolution_m": -1.065,
+      "seconds": 0.526,
+      "travel_m": 12.193,
+      "first_contact": "North sill"
+    },
+    {
+      "patrol_x_at_fire_m": 1.065,
+      "patrol_x_at_resolution_m": 0.021,
+      "seconds": 0.474,
+      "travel_m": 10.972,
+      "first_contact": "Crown placeholder"
+    }
+  ],
+  "flight_endpoints": [
+    "life=1 shot=1 travel=12.193 contact=North sill",
+    "life=1 shot=2 travel=10.972 contact=Crown placeholder",
+    "life=1 shot=3 travel=3.849 contact=Terminal upright 2.8",
+    "life=1 shot=4 travel=0.000 contact=North sill",
+    "life=1 shot=5 travel=36.000 contact=clear"
+  ],
+  "inventory": "Collected the pin before the rail, verified mesh visibility through both switches, shared recovery, and both items back on the racks after reset. Reset also cleared a second live pin.",
+  "incoming_contacts": [
+    "life=1 region=Player absorbed=0 health_lost=25 hp=75 protection=0 contacts=1",
+    "life=2 region=Waist absorbed=25 health_lost=0 hp=100 protection=15 contacts=1",
+    "life=2 region=Waist absorbed=15 health_lost=10 hp=90 protection=0 contacts=2",
+    "life=2 region=Waist absorbed=0 health_lost=25 hp=65 protection=0 contacts=3",
+    "life=2 region=Waist absorbed=0 health_lost=25 hp=40 protection=0 contacts=4",
+    "life=2 region=Waist absorbed=0 health_lost=25 hp=15 protection=0 contacts=5",
+    "life=2 region=Waist absorbed=0 health_lost=15 hp=0 protection=0 contacts=6",
+    "life=3 region=Player absorbed=0 health_lost=25 hp=75 protection=0 contacts=1"
+  ],
+  "expedition_checks": 18
+}
