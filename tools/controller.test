@@ -54,12 +54,13 @@ assert(view.pitch < 0 and velocity.y == 5 and velocity.z == 0)
 
 actions.Jump:OnPressed(1)
 walk:OnTick(1/60)
-assert(velocity.z > 0)
+assert(velocity.z == 5.6, "jump speed")
 grounded = false
 local previous = velocity.z
 for _ = 1, 60 do
     walk:OnTick(1/60)
-    assert(velocity.z < previous)
+    -- Gravity is 13 m/s^2: the jump apex and every gap measurement depend on it.
+    assert(math.abs(previous - velocity.z - 13/60) < 1e-9, "gravity")
     previous = velocity.z
 end
 assert(velocity.z < 0)
